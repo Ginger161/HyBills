@@ -18,3 +18,5 @@
 .fade-in { animation: fadeIn .35s ease-out both }
 .pin-key { transition: background-color .12s, transform .12s var(--ease) }
 .pin-key:active { background: var(--raised) !important; transform: scale(.94) }
+@keyframes stepIn { from { transform: translateX(24px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes stepBack { from { transform: translateX(-24px); opacity: 0 } to { transform: none; opacity: 1 } }

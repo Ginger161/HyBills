@@ -144,6 +144,8 @@ export const useDemo = create<Demo>()((set, get) => {
   }
 })
 
+if (import.meta.env.DEV) (window as unknown as { __demo: typeof useDemo }).__demo = useDemo
+
 useDemo.subscribe(s => {
   try {
     const { pay, fund, addToCart, setQty, checkout, advanceOrder, withdrawPayout, markRead, setBalance, setFee, setOutcome, setLatency, sendTransfer, reset, ...data } = s
