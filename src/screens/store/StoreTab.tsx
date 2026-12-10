@@ -28,7 +28,7 @@ export function StoreTab() {
       </div>
       {!q && cat === 'All' && (<>
         <div className="section-h"><h2>Shops on HyBills</h2></div>
-        <div style={{ display: 'flex', gap: 10, overflowX: 'auto', margin: '0 -20px', padding: '0 20px 2px' }}>
+        <div tabIndex={0} role="region" aria-label="Shops on HyBills" style={{ display: 'flex', gap: 10, overflowX: 'auto', margin: '0 -20px', padding: '0 20px 2px' }}>
           {vendors.map(v => (
             <div key={v.v} className="card" style={{ minWidth: 150, padding: 12, display: 'flex', gap: 10, alignItems: 'center' }}>
               <ProductArt art={v.art} size={40} radius={10} />

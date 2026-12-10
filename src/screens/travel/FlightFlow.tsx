@@ -119,9 +119,9 @@ export function FlightFlow() {
         )}
         {step === 'passenger' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <div className="field"><label>Full name, as on your ID</label><input className="input" defaultValue="Tolu Adebayo" /></div>
-            <div className="field"><label>Email for your e-ticket</label><input className="input" defaultValue="tolu.adebayo@mail.ng" /></div>
-            <div className="field"><label>Phone</label><input className="input mono" defaultValue="0803 412 7781" /></div>
+            <div className="field"><label>Full name, as on your ID</label><input aria-label="Full name, as on your ID" className="input" defaultValue="Tolu Adebayo" /></div>
+            <div className="field"><label>Email for your e-ticket</label><input aria-label="Email for your e-ticket" className="input" defaultValue="tolu.adebayo@mail.ng" /></div>
+            <div className="field"><label>Phone</label><input aria-label="Phone" className="input mono" defaultValue="0803 412 7781" /></div>
             <p className="faint" style={{ fontSize: 12, margin: 0 }}>Saved from your profile. Changes apply to this booking only.</p>
           </div>
         )}

@@ -10,11 +10,14 @@ import { formatNaira } from '../../lib/money'
 
 type Tab = 'transfer' | 'card' | 'ussd'
 
+const USSD: Record<string, string> = { GTBank: '*737*000*Amount#', Access: '*901*000*Amount#', Zenith: '*966*000*Amount#', 'First Bank': '*894*000*Amount#', UBA: '*919*000*Amount#', Wema: '*945*000*Amount#' }
+
 export function AddMoney() {
   const [tab, setTab] = useState<Tab>('transfer')
   const balance = useDemo(s => s.balance)
   const fund = useDemo(s => s.fund)
   const [copied, setCopied] = useState(false)
+  const [bank, setBank] = useState('GTBank')
   const [arrived, setArrived] = useState(false)
   const [shownBal, setShownBal] = useState(balance)
   const [wave, setWave] = useState(0)
@@ -89,8 +92,8 @@ export function AddMoney() {
       {tab === 'ussd' && (
         <div key="u" className="rise-sm" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div className="label">Your bank</div>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{['GTBank', 'Access', 'Zenith', 'First Bank', 'UBA', 'Wema'].map((b, i) => <button key={b} className="chip" aria-pressed={i === 0}>{b}</button>)}</div>
-          <div className="card" style={{ textAlign: 'center' }}><span className="label">Dial</span><div className="mono" style={{ fontSize: 24, fontWeight: 600, marginTop: 6 }}>*737*000*Amount#</div></div>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{Object.keys(USSD).map(b => <button key={b} className="chip" aria-pressed={bank === b} onClick={() => setBank(b)}>{b}</button>)}</div>
+          <div className="card" style={{ textAlign: 'center' }}><span className="label">Dial</span><div className="mono" style={{ fontSize: 24, fontWeight: 600, marginTop: 6 }}>{USSD[bank]}</div></div>
           <Button block onClick={() => setSoon('ussd')}>I’ve dialled the code</Button>
         </div>
       )}

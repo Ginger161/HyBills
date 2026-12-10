@@ -18,10 +18,10 @@ export function Profile() {
   return (
     <Screen title="Profile" footer={<Button block onClick={() => { setSaved(true); setTimeout(() => setSaved(false), 1600) }}>{saved ? 'Saved' : 'Save changes'}</Button>}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 4 }}>
-        <div className="field"><label>Full name</label><input className="input" defaultValue="Tolu Adebayo" /></div>
-        <div className="field"><label>Phone</label><input className="input mono" defaultValue="0803 412 7781" disabled style={{ opacity: .6 }} /></div>
-        <div className="field"><label>Email</label><input className="input" defaultValue="tolu.adebayo@mail.ng" /></div>
-        <div className="field"><label>Home address</label><input className="input" defaultValue="12 Allen Avenue, Ikeja, Lagos" /></div>
+        <div className="field"><label>Full name</label><input aria-label="Full name" className="input" defaultValue="Tolu Adebayo" /></div>
+        <div className="field"><label>Phone</label><input aria-label="Phone" className="input mono" defaultValue="0803 412 7781" disabled style={{ opacity: .6 }} /></div>
+        <div className="field"><label>Email</label><input aria-label="Email" className="input" defaultValue="tolu.adebayo@mail.ng" /></div>
+        <div className="field"><label>Home address</label><input aria-label="Home address" className="input" defaultValue="12 Allen Avenue, Ikeja, Lagos" /></div>
         <p className="faint" style={{ fontSize: 12, margin: 0 }}>Your phone number is your login. Changing it needs a call with support.</p>
       </div>
     </Screen>
@@ -32,6 +32,7 @@ export function Security() {
   const [bio, setBio] = usePref('bio', true)
   const [hide, setHide] = usePref('hide-balance', false)
   const [soon, setSoon] = useState(false)
+  const [ipad, setIpad] = useState(true)
   return (
     <Screen title="Security">
       <ListRow icon={<Lock size={18} />} title="Change PIN" sub="Last changed 2 Nov" chevron onClick={() => setSoon(true)} />
@@ -39,7 +40,7 @@ export function Security() {
       <ListRow icon={<Lock size={18} />} title="Hide balance on open" sub="Tap the eye to show it" end={<Switch on={hide} onChange={setHide} label="Hide balance on open" />} />
       <div className="section-h"><h2>Signed-in devices</h2></div>
       <ListRow icon={<Phone size={18} />} title="This phone" sub="Lagos · active now" end={<span className="mint" style={{ fontSize: 12 }}>Current</span>} />
-      <ListRow icon={<Phone size={18} />} title="iPad" sub="Lagos · 3 days ago" end={<button className="btn btn-ghost" style={{ height: 32, fontSize: 13, color: 'var(--amber)' }}>Sign out</button>} />
+      {ipad && <ListRow icon={<Phone size={18} />} title="iPad" sub="Lagos · 3 days ago" end={<button className="btn btn-ghost" style={{ height: 32, fontSize: 13, color: 'var(--amber)' }} onClick={() => setIpad(false)}>Sign out</button>} />}
       <SoonSheet feature="PIN change" blurb="Change your PIN with a code sent to your phone, without calling support." open={soon} onClose={() => setSoon(false)} />
     </Screen>
   )

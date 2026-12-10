@@ -72,7 +72,7 @@ export function SalesChart({ days, title = 'Sales' }: { days: number[]; title?: 
           <path d={A.d} fill="none" stroke="#8AE2B9" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
           {idx != null && <><line x1={px} y1="8" x2={px} y2="128" stroke="#E9F1ED" strokeWidth="1" /><circle cx={px} cy={py} r="5" fill="#06100C" stroke="#8AE2B9" strokeWidth="2" /></>}
           {(range === 7 ? [['Mon', 0, 'start'], ['', 0, 'middle'], ['Today', W, 'end']] : [[new Date(Date.now() - 29 * 86_400_000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), 0, 'start'], [new Date(Date.now() - 15 * 86_400_000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), W / 2, 'middle'], ['Today', W, 'end']]).map(([t, x, a], i) =>
-            <text key={i} x={x as number} y="146" textAnchor={a as 'start'} fontSize="11" fill="#6F8378" fontFamily="Schibsted Grotesk, sans-serif">{i === 0 && range === 7 ? new Date(Date.now() - 6 * 86_400_000).toLocaleDateString('en-GB', { weekday: 'short' }) : t}</text>)}
+            <text key={i} x={x as number} y="146" textAnchor={a as 'start'} fontSize="11" fill="#7A8E83" fontFamily="Schibsted Grotesk, sans-serif">{i === 0 && range === 7 ? new Date(Date.now() - 6 * 86_400_000).toLocaleDateString('en-GB', { weekday: 'short' }) : t}</text>)}
         </svg>
       </div>
     </div>

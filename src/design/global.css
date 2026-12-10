@@ -1,6 +1,6 @@
 :root {
   --bg: #06100C; --raised: #0C1913; --raised-2: #13251C; --line: #1B2E24; --line-strong: #2B4A3B;
-  --ink: #E9F1ED; --ink-2: #94A79D; --ink-3: #6F8378; --mint: #8AE2B9; --amber: #E6B260; --on-mint: #06100C;
+  --ink: #E9F1ED; --ink-2: #94A79D; --ink-3: #7A8E83; --mint: #8AE2B9; --amber: #E6B260; --on-mint: #06100C;
   --font: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   --ease: cubic-bezier(.2,.8,.2,1); --ease-morph: cubic-bezier(.32,.72,0,1); --ease-over: cubic-bezier(.3,1.55,.5,1);
   --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
