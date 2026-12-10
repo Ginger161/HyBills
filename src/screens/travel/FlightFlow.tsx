@@ -8,6 +8,7 @@ import { Mark } from '../../design/Mark'
 import { Swap, Plane } from '../../design/icons'
 import { ReceiptView } from '../ReceiptView'
 import { RouteArc } from './RouteArc'
+import { bookingPhase } from './booking'
 import { AIRPORTS, searchFlights, type Flight } from './flights'
 import { useDemo } from '../../demo/store'
 import { useNav } from '../../nav/Navigator'
@@ -15,7 +16,7 @@ import { formatNaira } from '../../lib/money'
 import { dayMonth } from '../../lib/format'
 import type { Txn } from '../../demo/types'
 
-type Step = 'search' | 'results' | 'passenger' | 'seat' | 'review' | 'pin' | 'paying' | 'done' | 'failed'
+type Step = 'search' | 'results' | 'passenger' | 'seat' | 'review' | 'pin' | 'paying' | 'done' | 'failed' | 'pending'
 const DAY = 86_400_000
 const ROWS = 22, COLS = ['A', 'B', 'C', 'D', 'E', 'F']
 const taken = (r: number, c: string) => ((r * 7 + c.charCodeAt(0) * 3) % 5) < 2
@@ -40,7 +41,7 @@ export function FlightFlow() {
   const A = AIRPORTS.find(a => a.code === from)!, B = AIRPORTS.find(a => a.code === to)!
   const total = flight ? flight.price * pax + fee : 0
   const order: Step[] = ['search', 'results', 'passenger', 'seat', 'review', 'pin']
-  const back = () => { const i = order.indexOf(step); if (i <= 0 || step === 'done' || step === 'failed') nav.back(); else setStep(order[i - 1]) }
+  const back = () => { const i = order.indexOf(step); if (i <= 0 || step === 'done' || step === 'failed' || step === 'pending') nav.back(); else setStep(order[i - 1]) }
 
   const submit = async () => {
     if (!flight) return
@@ -48,21 +49,22 @@ export function FlightFlow() {
     try {
       const t = await pay({ kind: 'flight', title: `${flight.airline} ${flight.code}`, meta: `${A.city} → ${B.city}`, amount: flight.price * pax, feeKey: 'flight', icon: 'plane', detail: {
         Booking: Math.random().toString(36).slice(2, 8).toUpperCase(), From: A.code, To: B.code, FromCity: A.city, ToCity: B.city, Departs: flight.dep, Arrives: flight.arr, Date: String(date), Seat: seat, Flight: flight.code, Airline: flight.airline, Duration: flight.dur, Passenger: 'Tolu Adebayo', Gate: 'B' + (2 + (seat.charCodeAt(seat.length - 1) % 6)) } })
-      setTxn(t); setStep(t.status === 'failed' ? 'failed' : 'done')
+      setTxn(t); setStep(bookingPhase(t.status))
     } catch { setStep('review') }
   }
 
-  const title: Record<Step, string> = { search: 'Flights', results: `${from} → ${to}`, passenger: 'Passenger', seat: 'Choose a seat', review: 'Review', pin: '', paying: '', done: 'Booked', failed: 'Flights' }
+  const title: Record<Step, string> = { search: 'Flights', results: `${from} → ${to}`, passenger: 'Passenger', seat: 'Choose a seat', review: 'Review', pin: '', paying: '', done: 'Booked', failed: 'Flights', pending: 'Flights' }
   const footer = step === 'search' ? <Button block disabled={from === to} onClick={() => res.international ? setSoon(true) : setStep('results')}>Search flights</Button>
     : step === 'passenger' ? <Button block onClick={() => setStep('seat')}>Continue</Button>
     : step === 'seat' ? <Button block onClick={() => setStep('review')}>Continue with seat {seat}</Button>
     : step === 'review' ? (total <= balance ? <SlideToPay enabled label={`Slide to pay ${formatNaira(total, { kobo: false })}`} onComplete={() => setStep('pin')} />
       : <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}><span className="amber" style={{ fontSize: 13, textAlign: 'center' }}>You need {formatNaira(total - balance)} more for this booking</span><Button block onClick={() => nav.push({ name: 'add-money' })}>Add money to continue</Button></div>)
+    : step === 'pending' ? <Button block variant="secondary" onClick={() => nav.replace({ name: 'trip', params: { txnId: txn!.id } })}>View booking</Button>
     : step === 'done' ? <Button block onClick={() => nav.replace({ name: 'trip', params: { txnId: txn!.id } })}>View trip</Button>
     : step === 'failed' ? <Button block onClick={() => setStep('review')}>Try again</Button> : undefined
 
   return (
-    <Screen title={title[step]} onBack={back} close={step === 'done' || step === 'failed'} footer={footer}>
+    <Screen title={title[step]} onBack={back} close={step === 'done' || step === 'failed' || step === 'pending'} footer={footer}>
       <div key={step} style={{ animation: 'stepIn .34s cubic-bezier(.2,.8,.2,1) both' }}>
         {step === 'search' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 4 }}>
@@ -165,6 +167,7 @@ export function FlightFlow() {
             )}
           </div>
         )}
+        {step === 'pending' && txn && <ReceiptView txn={txn} phase="waiting" title={txn.title} amount={-txn.amount} sub={txn.meta} statusText={`Waiting for ${flight?.airline} to confirm your seat`} />}
         {step === 'failed' && txn && <ReceiptView txn={txn} phase="failed" title={txn.title} amount={-txn.amount} sub={txn.meta} />}
       </div>
       <SoonSheet feature="International flights" blurb="Fly to Accra, London, Dubai and 40 more cities, paid in naira from your wallet." when="in Q2" open={soon} onClose={() => setSoon(false)} />

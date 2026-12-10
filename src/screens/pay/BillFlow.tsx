@@ -10,6 +10,7 @@ import { Odometer } from '../../ui/Odometer'
 import { Bolt, Phone, Check, Chat, Share } from '../../design/icons'
 import { useDemo } from '../../demo/store'
 import { useNav, useRoute } from '../../nav/Navigator'
+import { receiptRoll, failedCopy } from './receipt'
 import { formatNaira } from '../../lib/money'
 import type { Txn } from '../../demo/types'
 import '../../ui/anim.css'
@@ -93,7 +94,7 @@ export function BillFlow() {
 
   const submit = async () => {
     go('result'); setPhase('waiting'); setErr('')
-    startBal.current = useDemo.getState().balance + kobo + fee
+    startBal.current = useDemo.getState().balance
     const units = (kobo / 100 / 152.75).toFixed(1)
     const detail: Record<string, string> = service === 'electricity'
       ? { Meter: resolved?.no ?? meter, Name: resolved?.name ?? '', Type: meterType, Token: meterType === 'Prepaid' ? token() : '', Units: units + ' kWh' }
@@ -177,10 +178,10 @@ export function BillFlow() {
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <ReceiptView txn={phase === 'waiting' ? undefined : txn} phase={phase} title={title} amount={kobo} sub={sub}
             statusText={phase === 'failed' ? 'Payment didn’t go through' : phase === 'refunded' ? formatNaira(kobo + fee) + ' refunded' : undefined}
-            after={phase === 'failed' ? <p className="rise-sm muted" style={{ textAlign: 'center', fontSize: 14, lineHeight: 1.5, margin: '16px 8px 0' }}>{title} didn’t respond in time. Your {formatNaira(kobo + fee)} is safe. Nothing left your wallet.</p> : (phase === 'done' || phase === 'refunded') && (
+            after={phase === 'failed' ? <p className="rise-sm muted" style={{ textAlign: 'center', fontSize: 14, lineHeight: 1.5, margin: '16px 8px 0' }}>{failedCopy(title, kobo + fee)}</p> : (phase === 'done' || phase === 'refunded') && (
               <div className="rise" style={{ marginTop: 14, display: 'flex', alignItems: 'center', gap: 8, padding: '6px 12px', borderRadius: 12, background: 'var(--raised)', animationDelay: '250ms' }}>
                 <span className="muted" style={{ fontSize: 13 }}>{phase === 'refunded' ? 'Back in your wallet' : 'Wallet balance'}</span>
-                <BalanceRoll from={phase === 'refunded' ? startBal.current - kobo - fee : startBal.current} to={balance} />
+                <BalanceRoll {...receiptRoll({ phase: phase === 'refunded' ? 'refunded' : 'done', before: startBal.current, total: kobo + fee, now: balance })} />
               </div>
             )} />
         </div>

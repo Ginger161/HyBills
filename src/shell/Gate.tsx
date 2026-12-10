@@ -29,7 +29,7 @@ export function Gate({ onDone }: { onDone: () => void }) {
       {stage === 'pin' || stage === 'out' ? (
         <div className="rise" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1, width: '100%', paddingTop: 128 }}>
           <span className="muted" style={{ fontSize: 14, marginBottom: 6 }}>Welcome, Tolu · 0803 412 7781</span>
-          <PinPad title="Enter your PIN" sub="Preview build: any four digits work" check={p => p !== '0000'} onComplete={() => { setStage('out'); setTimeout(onDone, 300) }} />
+          <PinPad title="Enter your PIN" sub="Preview: any four digits except 0000" check={p => p !== '0000'} onComplete={() => { setStage('out'); setTimeout(onDone, 300) }} />
           <button className="btn btn-ghost" style={{ marginTop: 8, fontSize: 13 }} onClick={() => setSoon(true)}>Not Tolu? Switch account</button>
         </div>
       ) : null}
