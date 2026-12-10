@@ -1,0 +1,155 @@
+import { create } from 'zustand'
+import { seedState, VENDOR } from './seed'
+import type { DemoData, FeeKey, Fees, Notif, Order, Outcome, PayInput, Txn } from './types'
+import { NOTIFY_KEY } from '../ui/Soon'
+import { formatNaira } from '../lib/money'
+
+export { seedState }
+export const STORAGE_KEY = 'hybills-demo'
+
+export function loadInitial(): DemoData {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return seedState()
+    const d = JSON.parse(raw)
+    if (!d || d.v !== 1 || typeof d.balance !== 'number' || !Array.isArray(d.txns)) return seedState()
+    return { ...seedState(), ...d, inFlight: null }
+  } catch {
+    return seedState()
+  }
+}
+
+let seq = 0
+const uid = (p: string) => p + Date.now().toString(36).slice(-5) + (seq++).toString(36)
+const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms))
+const refCode = () => 'HB-' + Math.floor(1000 + Math.random() * 9000) + '-' + Math.random().toString(36).slice(2, 5).toUpperCase()
+
+export interface Demo extends DemoData {
+  pay(input: PayInput): Promise<Txn>
+  fund(amount: number, from: string): Promise<Txn>
+  addToCart(productId: string): void
+  setQty(productId: string, qty: number): void
+  checkout(): Promise<Order[]>
+  advanceOrder(id: string): void
+  withdrawPayout(): Promise<void>
+  markRead(): void
+  setBalance(kobo: number): void
+  setFee(key: keyof Fees, value: number): void
+  setOutcome(o: Outcome): void
+  setLatency(ms: number): void
+  sendTransfer(amount: number, from: string): Promise<Txn>
+  reset(): void
+}
+
+export const useDemo = create<Demo>()((set, get) => {
+  const notify = (title: string, body: string) => {
+    const n: Notif = { id: uid('n'), title, body, at: Date.now(), read: false }
+    set(s => ({ notifs: [n, ...s.notifs] }))
+  }
+  const takeOutcome = (): Outcome => { const o = get().nextOutcome; if (o !== 'success') set({ nextOutcome: 'success' }); return o }
+
+  return {
+    ...loadInitial(),
+
+    async pay(input) {
+      const s = get()
+      if (s.inFlight) throw new Error('BUSY')
+      const fee = input.feeKey ? s.fees[input.feeKey] ?? 0 : 0
+      const total = input.amount + fee
+      if (total > s.balance) throw new Error('INSUFFICIENT')
+      const id = uid('t')
+      set({ inFlight: id, balance: s.balance - total })
+      await wait(get().latencyMs)
+      const outcome = takeOutcome()
+      const status = outcome === 'fail' ? 'failed' : outcome
+      const txn: Txn = { id, kind: input.kind, title: input.title, meta: input.meta, amount: -input.amount, fee, status, at: Date.now(), ref: refCode(), icon: input.icon ?? input.kind, detail: input.detail }
+      set(st => ({ txns: [txn, ...st.txns], inFlight: null }))
+      if (outcome === 'fail') {
+        setTimeout(() => {
+          const r: Txn = { id: uid('r'), kind: 'refund', title: 'Refund · ' + input.title, meta: 'Returned to your wallet', amount: total, fee: 0, status: 'success', at: Date.now(), ref: txn.ref, icon: 'in', detail: { 'For': txn.ref } }
+          set(st => ({ balance: st.balance + total, txns: [r, ...st.txns] }))
+          notify(formatNaira(total) + ' returned', `${input.title} didn't go through, so we put the money back.`)
+        }, 2400)
+      }
+      return txn
+    },
+
+    async fund(amount, from) {
+      const t: Txn = { id: uid('t'), kind: 'fund', title: 'Money in from ' + from.split(' · ')[0], meta: from.split(' · ')[1] ?? 'Transfer', amount, fee: 0, status: 'success', at: Date.now(), ref: refCode(), icon: 'in', detail: { From: from } }
+      set(s => ({ balance: s.balance + amount, txns: [t, ...s.txns] }))
+      notify(formatNaira(amount) + ' received', 'From ' + from + '. Your balance is up to date.')
+      return t
+    },
+
+    addToCart(productId) {
+      set(s => {
+        const line = s.cart.find(c => c.productId === productId)
+        return { cart: line ? s.cart.map(c => c.productId === productId ? { ...c, qty: c.qty + 1 } : c) : [...s.cart, { productId, qty: 1 }] }
+      })
+    },
+    setQty(productId, qty) {
+      set(s => ({ cart: qty <= 0 ? s.cart.filter(c => c.productId !== productId) : s.cart.map(c => c.productId === productId ? { ...c, qty } : c) }))
+    },
+
+    async checkout() {
+      const s = get()
+      if (s.inFlight) throw new Error('BUSY')
+      if (!s.cart.length) throw new Error('EMPTY')
+      const lines = s.cart.map(c => ({ ...c, p: s.products.find(p => p.id === c.productId)! }))
+      const sub = lines.reduce((a, l) => a + l.p.price * l.qty, 0)
+      const total = sub + s.fees.delivery
+      if (total > s.balance) throw new Error('INSUFFICIENT')
+      const id = uid('t')
+      set({ inFlight: id, balance: s.balance - total })
+      await wait(get().latencyMs)
+      const orders: Order[] = lines.map((l, i) => ({ id: 'ORD-' + (400 + get().orders.length + i), productId: l.p.id, vendor: l.p.vendor, title: l.p.title, qty: l.qty, total: l.p.price * l.qty, buyer: 'Tolu A.', city: 'Lagos', status: 'pending', at: Date.now() }))
+      const txn: Txn = { id, kind: 'store', title: lines.length === 1 ? lines[0].p.vendor : 'HyBills Store', meta: lines.map(l => l.p.title).join(', '), amount: -sub, fee: s.fees.delivery, status: 'success', at: Date.now(), ref: refCode(), icon: 'store', detail: { Orders: orders.map(o => o.id).join(', '), Delivery: 'Within 2 days, Lagos' } }
+      set(st => ({
+        inFlight: null, cart: [], orders: [...orders, ...st.orders], txns: [txn, ...st.txns],
+        products: st.products.map(p => { const l = lines.find(x => x.productId === p.id); return l ? { ...p, stock: Math.max(0, p.stock - l.qty) } : p }),
+      }))
+      return orders
+    },
+
+    advanceOrder(id) {
+      const o = get().orders.find(x => x.id === id); if (!o || o.status === 'fulfilled') return
+      const next = o.status === 'pending' ? 'processing' : 'fulfilled'
+      const net = Math.round(o.total * (1 - get().fees.storeCommissionPct / 100))
+      set(s => ({
+        orders: s.orders.map(x => x.id === id ? { ...x, status: next } : x),
+        vendor: next === 'fulfilled' && o.vendor === VENDOR ? { ...s.vendor, available: s.vendor.available + net } : s.vendor,
+      }))
+      if (o.buyer === 'Tolu A.') notify(next === 'processing' ? 'Your order is being packed' : 'Your order is on its way', `${o.title} from ${o.vendor}.`)
+    },
+
+    async withdrawPayout() {
+      const amt = get().vendor.available
+      if (amt <= 0) throw new Error('NOTHING')
+      if (get().inFlight) throw new Error('BUSY')
+      set({ inFlight: 'payout' })
+      await wait(get().latencyMs)
+      set(s => ({ inFlight: null, vendor: { ...s.vendor, available: 0, payouts: [{ id: uid('PO-'), amount: amt, at: Date.now() }, ...s.vendor.payouts] } }))
+    },
+
+    markRead() { set(s => ({ notifs: s.notifs.map(n => ({ ...n, read: true })) })) },
+    setBalance(kobo) { set({ balance: Math.max(0, Math.round(kobo)) }) },
+    setFee(key, value) { set(s => ({ fees: { ...s.fees, [key]: Math.max(0, value) } })) },
+    setOutcome(o) { set({ nextOutcome: o }) },
+    setLatency(ms) { set({ latencyMs: ms }) },
+    async sendTransfer(amount, from) { return get().fund(amount, from) },
+    reset() {
+      try { localStorage.removeItem(NOTIFY_KEY) } catch { /* ignore */ }
+      set({ ...seedState() })
+    },
+  }
+})
+
+useDemo.subscribe(s => {
+  try {
+    const { pay, fund, addToCart, setQty, checkout, advanceOrder, withdrawPayout, markRead, setBalance, setFee, setOutcome, setLatency, sendTransfer, reset, ...data } = s
+    void pay; void fund; void addToCart; void setQty; void checkout; void advanceOrder; void withdrawPayout; void markRead; void setBalance; void setFee; void setOutcome; void setLatency; void sendTransfer; void reset
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+  } catch { /* storage full or blocked: demo keeps running in memory */ }
+})
+
+export type { FeeKey }
