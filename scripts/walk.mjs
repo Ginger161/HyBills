@@ -99,6 +99,15 @@ const scenarios = {
     for (const d of ['2', '5', '0', '0', '0']) await page.getByRole('button', { name: d, exact: true }).last().click()
     await page.getByRole('button', { name: 'Continue' }).last().click(); await wait(400); await slide(); await wait(700); await shot('tr8-dup')
   },
+  async search() {
+    await page.goto(base + '?start=activity'); await wait(800); await shot('a1-all')
+    await page.getByLabel('Search activity').fill('ada'); await wait(400); await shot('a2-ada')
+    await page.getByRole('button', { name: 'Money out' }).click(); await wait(300); await shot('a3-out')
+    await page.getByRole('button', { name: /^Filters/ }).click(); await wait(600)
+    await page.getByRole('button', { name: 'Last 7 days' }).click(); await wait(300); await shot('a4-sheet')
+    await page.getByRole('button', { name: /^Show/ }).click(); await wait(600)
+    await page.getByLabel('Search activity').fill('zzzz'); await wait(300); await shot('a5-empty')
+  },
   async pay() {
     await page.goto(base + '?start=pay'); await wait(800); await shot('p1-paytab')
     await page.getByRole('button', { name: /Premium Splits/ }).last().click(); await wait(700); await shot('p2-splits')

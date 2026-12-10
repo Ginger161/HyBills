@@ -56,3 +56,4 @@
 .quick-tile { width: 56px; height: 56px; border-radius: 18px; background: var(--raised); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--accent-ink); }
 .trip-card { margin-top: 28px; width: 100%; text-align: left; display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 14px; cursor: pointer; color: var(--ink); transition: transform .12s var(--ease); }
 .trip-card:active { transform: scale(.985); }
+input[type=search]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
