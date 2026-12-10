@@ -28,7 +28,7 @@ export function AddMoney() {
       fired.current = true
       const before = useDemo.getState().balance
       setShownBal(before)
-      await fund(2_000_000, 'GTBank · Tolu Adebayo')
+      await fund(5_000_000, 'GTBank · Tolu Adebayo')
       setArrived(true); setWave(w => w + 1); navigator.vibrate?.(20)
       setTimeout(() => setShownBal(useDemo.getState().balance), 350)
     }, 6000)
@@ -69,7 +69,7 @@ export function AddMoney() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', borderRadius: 16, border: '1px dashed var(--line-strong)' }}>
             <span style={{ width: 44, flex: 'none' }}><Mark mode={arrived ? 'success' : 'loading'} width={44} /></span>
             <span key={String(arrived)} className="rise-sm" style={{ fontSize: 14, color: arrived ? 'var(--mint)' : 'var(--ink-2)' }}>
-              {arrived ? `${formatNaira(2_000_000)} arrived from GTBank · Tolu Adebayo` : 'Waiting for your transfer. You can leave this screen.'}
+              {arrived ? `${formatNaira(5_000_000)} arrived from GTBank · Tolu Adebayo` : 'Waiting for your transfer. You can leave this screen.'}
             </span>
           </div>
         </div>

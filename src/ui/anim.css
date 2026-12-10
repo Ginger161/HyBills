@@ -22,3 +22,5 @@
 @keyframes stepBack { from { transform: translateX(-24px); opacity: 0 } to { transform: none; opacity: 1 } }
 @keyframes waveSweep { from { transform: translateX(-100%) } to { transform: translateX(100%) } }
 .wave-sweep { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 0%, rgba(47,117,96,.0) 20%, rgba(78,158,130,.35) 50%, rgba(138,226,185,.18) 62%, transparent 80%); animation: waveSweep 1.1s cubic-bezier(.4,0,.2,1) both; }
+@keyframes pulseRing { from { r: 5; opacity: .9 } to { r: 22; opacity: 0 } }
+.pulse-ring { animation: pulseRing .9s cubic-bezier(.2,.8,.2,1) both }

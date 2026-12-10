@@ -9,6 +9,9 @@ import { SoonService } from '../screens/pay/SoonService'
 import { Assistant } from '../screens/pay/Assistant'
 import { AddMoney } from '../screens/wallet/AddMoney'
 import { Withdraw } from '../screens/wallet/Withdraw'
+import { TravelTab } from '../screens/travel/TravelTab'
+import { FlightFlow } from '../screens/travel/FlightFlow'
+import { Trip } from '../screens/travel/Trip'
 
 export const ROUTES: RouteMap = {
   home: Home,
@@ -19,6 +22,8 @@ export const ROUTES: RouteMap = {
   assistant: Assistant,
   'add-money': AddMoney,
   withdraw: Withdraw,
-  pay: PayTab, travel: Placeholder, store: Placeholder, me: Placeholder,
+  flights: FlightFlow,
+  trip: Trip,
+  pay: PayTab, travel: TravelTab, store: Placeholder, me: Placeholder,
   'v-overview': Placeholder, 'v-orders': Placeholder, 'v-products': Placeholder, 'v-payouts': Placeholder,
 }

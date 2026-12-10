@@ -34,6 +34,17 @@ const scenarios = {
     if (fail) { await wait(2600); await shot('e8-refunded') }
   },
   async efail() { await scenarios.electricity(true) },
+  async travel() {
+    await page.goto(base + '?start=travel'); await wait(800); await page.evaluate(() => window.__demo.getState().setBalance(15_000_000)); await shot('t1-tab')
+    await page.getByRole('button', { name: /Flights/ }).last().click(); await wait(800); await shot('t2-search')
+    await page.getByRole('button', { name: 'Search flights' }).last().click(); await wait(600); await shot('t3-results')
+    await page.locator('button.card.rise-sm').first().click(); await wait(500)
+    await page.getByRole('button', { name: 'Continue' }).last().click(); await wait(500); await shot('t4-seat')
+    await page.getByRole('button', { name: /Continue with seat/ }).last().click(); await wait(500); await shot('t5-review')
+    await slide(); await wait(700); await pin(); await wait(2200); await shot('t6-flying')
+    await wait(2600); await shot('t7-booked')
+    await page.getByRole('button', { name: 'View trip' }).last().click(); await wait(800); await shot('t8-trip')
+  },
   async pay() {
     await page.goto(base + '?start=pay'); await wait(800); await shot('p1-paytab')
     await page.getByRole('button', { name: /Premium Splits/ }).last().click(); await wait(700); await shot('p2-splits')
