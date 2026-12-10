@@ -23,7 +23,7 @@ export function Keypad({ value, onChange, max, onOver, chips = [2000, 5000, 1500
     if (value.length >= maxDigits || (!value && (k === '0' || k === '00'))) return
     set(value + k)
   }
-  const color = value ? (over ? 'var(--amber)' : 'var(--ink)') : '#3E5248'
+  const color = value ? (over ? 'var(--amber)' : 'var(--ink)') : 'var(--key-idle)'
   return (
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       <div style={{ height: 112, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -33,7 +33,7 @@ export function Keypad({ value, onChange, max, onOver, chips = [2000, 5000, 1500
           </span>
         </div>
       </div>
-      <span style={{ alignSelf: 'center', height: 20, fontSize: 13, color: over ? 'var(--amber)' : 'var(--ink-2)' }}>{over ? 'That’s more than your balance' : note}</span>
+      <span style={{ alignSelf: 'center', height: 20, fontSize: 13, color: over ? 'var(--amber-ink)' : 'var(--ink-2)' }}>{over ? 'That’s more than your balance' : note}</span>
       <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 12 }}>
         {chips.map(c => <button key={c} className="chip" onClick={() => set(String(c))}>₦{fmt(c)}</button>)}
       </div>

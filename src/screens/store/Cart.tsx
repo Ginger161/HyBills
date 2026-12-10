@@ -36,7 +36,7 @@ export function Cart() {
     <Screen title="" close footer={step === 'done' ? <div style={{ display: 'flex', gap: 10 }}><Button variant="secondary" style={{ flex: 1 }} onClick={() => nav.popTo('product')}>Keep shopping</Button><Button style={{ flex: 1 }} onClick={() => nav.replace({ name: 'orders' })}>Track order</Button></div> : undefined}>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, paddingTop: 60 }}>
         <Mark mode={step === 'done' ? 'success' : 'loading'} width={180} />
-        <span key={step} className="rise-sm" style={{ color: step === 'done' ? 'var(--mint)' : 'var(--ink-2)', fontSize: 15 }}>{step === 'done' ? 'Order placed' : 'Placing your order'}</span>
+        <span key={step} className="rise-sm" style={{ color: step === 'done' ? 'var(--accent-ink)' : 'var(--ink-2)', fontSize: 15 }}>{step === 'done' ? 'Order placed' : 'Placing your order'}</span>
         <span style={{ fontSize: 34, fontWeight: 600, letterSpacing: -1 }}>{formatNaira(paid)}</span>
         {step === 'done' && <p className="muted rise" style={{ textAlign: 'center', fontSize: 14, lineHeight: 1.5, margin: '6px 12px 0' }}>{orders.map(o => o.id).join(', ')} sent to {[...new Set(orders.map(o => o.vendor))].join(' and ')}. We’ll tell you when it ships.</p>}
       </div>
@@ -60,7 +60,7 @@ export function Cart() {
       ))}
       {lines.length > 0 && (<>
         <div className="card" style={{ marginTop: 16, display: 'flex', gap: 12, alignItems: 'center', padding: '12px 14px' }}>
-          <Location size={20} style={{ color: 'var(--mint)' }} />
+          <Location size={20} style={{ color: 'var(--accent-ink)' }} />
           <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 1 }}><span style={{ fontSize: 14, fontWeight: 500 }}>12 Allen Avenue, Ikeja</span><span className="muted" style={{ fontSize: 12 }}>Tolu Adebayo · 0803 412 7781</span></span>
         </div>
         <div style={{ marginTop: 8 }}>

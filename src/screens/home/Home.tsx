@@ -87,8 +87,8 @@ export function Home() {
             </button>
             <div style={{ height: 28, display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--ink-2)' }}>
               {busy === 'busy' ? (<><Mark mode="loading" width={34} /><span>Updating balance</span></>)
-                : busy === 'fresh' ? (<span className="rise-sm" style={{ display: 'flex', gap: 8, alignItems: 'center' }}><Check size={14} style={{ color: 'var(--mint)' }} strokeWidth={2} /><span>Updated just now</span></span>)
-                : todayIn > 0 ? (<><ArrowUp size={14} style={{ color: 'var(--mint)' }} strokeWidth={2} /><span><span style={{ color: 'var(--ink)' }}>{formatNaira(todayIn)}</span> added today</span></>)
+                : busy === 'fresh' ? (<span className="rise-sm" style={{ display: 'flex', gap: 8, alignItems: 'center' }}><Check size={14} style={{ color: 'var(--accent-ink)' }} strokeWidth={2} /><span>Updated just now</span></span>)
+                : todayIn > 0 ? (<><ArrowUp size={14} style={{ color: 'var(--accent-ink)' }} strokeWidth={2} /><span><span style={{ color: 'var(--ink)' }}>{formatNaira(todayIn)}</span> added today</span></>)
                 : <span>Spend across bills, travel and the store from one wallet</span>}
             </div>
           </div>
@@ -117,7 +117,7 @@ export function Home() {
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}><span style={{ fontSize: 24, fontWeight: 600, letterSpacing: -.5 }}>{trip.detail.From}</span><span className="muted" style={{ fontSize: 13 }}>{trip.detail.Departs}</span></div>
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-                  <svg width="100%" height="34" viewBox="0 0 150 34" preserveAspectRatio="none" aria-hidden><path d="M4 30 Q75 -6 146 30" fill="none" stroke="#2B4A3B" strokeWidth="1.4" strokeDasharray="3 4" /><circle cx="4" cy="30" r="3" fill="#8AE2B9" /><circle cx="146" cy="30" r="3" fill="none" stroke="#8AE2B9" strokeWidth="1.4" /></svg>
+                  <svg width="100%" height="34" viewBox="0 0 150 34" preserveAspectRatio="none" aria-hidden><path d="M4 30 Q75 -6 146 30" fill="none" stroke="var(--line-strong)" strokeWidth="1.4" strokeDasharray="3 4" /><circle cx="4" cy="30" r="3" fill="var(--accent-ink)" /><circle cx="146" cy="30" r="3" fill="none" stroke="var(--accent-ink)" strokeWidth="1.4" /></svg>
                   <span style={{ fontSize: 11, color: 'var(--ink-3)' }}>{trip.detail.Duration} · Direct</span>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}><span style={{ fontSize: 24, fontWeight: 600, letterSpacing: -.5 }}>{trip.detail.To}</span><span className="muted" style={{ fontSize: 13 }}>{trip.detail.Arrives}</span></div>
@@ -133,7 +133,7 @@ export function Home() {
           {txns.slice(0, 4).map(t => (
             <div key={t.id} className={freshIds.current.has(t.id) ? 'wash' : ''} style={{ borderRadius: 12 }}>
               <ListRow icon={<TxnIcon txn={t} />} title={t.title} sub={`${when(t.at)} · ${t.meta}`}
-                end={<><span style={{ color: t.amount > 0 ? 'var(--mint)' : undefined }}>{t.amount > 0 ? '+' : '−'}{formatNaira(Math.abs(t.amount))}</span>{t.status !== 'success' && <span style={{ fontSize: 12, color: 'var(--amber)' }}>{t.status === 'pending' ? 'Pending' : 'Failed'}</span>}</>}
+                end={<><span style={{ color: t.amount > 0 ? 'var(--accent-ink)' : undefined }}>{t.amount > 0 ? '+' : '−'}{formatNaira(Math.abs(t.amount))}</span>{t.status !== 'success' && <span style={{ fontSize: 12, color: 'var(--amber-ink)' }}>{t.status === 'pending' ? 'Pending' : 'Failed'}</span>}</>}
                 onClick={() => nav.push({ name: 'receipt', params: { txnId: t.id } })} />
             </div>
           ))}

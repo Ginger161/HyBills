@@ -37,7 +37,7 @@ export function Activity() {
           <div style={{ fontSize: 12, color: 'var(--ink-3)', margin: '16px 0 4px', fontWeight: 600, letterSpacing: .3, textTransform: 'uppercase' }}>{g.m}</div>
           {g.items.map(t => (
             <ListRow key={t.id} icon={<TxnIcon txn={t} />} title={t.title} sub={`${when(t.at)} · ${t.meta}`}
-              end={<><span style={{ color: t.amount > 0 ? 'var(--mint)' : undefined }}>{t.amount > 0 ? '+' : '−'}{formatNaira(Math.abs(t.amount))}</span>{t.status !== 'success' && <span style={{ fontSize: 12, color: 'var(--amber)' }}>{t.status === 'pending' ? 'Pending' : 'Failed'}</span>}</>}
+              end={<><span style={{ color: t.amount > 0 ? 'var(--accent-ink)' : undefined }}>{t.amount > 0 ? '+' : '−'}{formatNaira(Math.abs(t.amount))}</span>{t.status !== 'success' && <span style={{ fontSize: 12, color: 'var(--amber-ink)' }}>{t.status === 'pending' ? 'Pending' : 'Failed'}</span>}</>}
               onClick={() => nav.push({ name: 'receipt', params: { txnId: t.id } })} />
           ))}
         </div>

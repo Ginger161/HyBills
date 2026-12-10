@@ -27,14 +27,14 @@ export function RouteArc({ from, to, fromCity, toCity, onLanded }: { from: strin
   const d = `M${P0[0]} ${P0[1]} Q${P1[0]} ${P1[1]} ${P2[0]} ${P2[1]}`
   return (
     <svg width="100%" viewBox="0 0 390 215" role="img" aria-label={`Flight from ${fromCity} to ${toCity}`}>
-      <path d={d} fill="none" stroke="#2B4A3B" strokeWidth="1.6" strokeDasharray="3 5" />
-      <path d={d} fill="none" stroke="#8AE2B9" strokeWidth="2.2" strokeLinecap="round" pathLength={1} strokeDasharray={`${t} 1`} />
-      <circle cx={P0[0]} cy={P0[1]} r="5" fill="#8AE2B9" />
-      <circle cx={P2[0]} cy={P2[1]} r="5" fill={landed ? '#8AE2B9' : 'var(--bg)'} stroke="#8AE2B9" strokeWidth="1.6" style={{ transition: 'fill .3s' }} />
-      {landed && <circle cx={P2[0]} cy={P2[1]} r="5" fill="none" stroke="#8AE2B9" strokeWidth="1.6" className="pulse-ring" />}
-      <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${sc.toFixed(2)})`} opacity={landed ? 0 : 1} style={{ transition: 'opacity .3s' }}><path d={PLANE} fill="#E9F1ED" /></g>
-      <text x={P0[0]} y="200" textAnchor="middle" fill="#E9F1ED" fontSize="20" fontWeight="600" fontFamily="var(--font)">{from}</text>
-      <text x={P2[0]} y="200" textAnchor="middle" fill="#E9F1ED" fontSize="20" fontWeight="600" fontFamily="var(--font)">{to}</text>
+      <path d={d} fill="none" stroke="var(--line-strong)" strokeWidth="1.6" strokeDasharray="3 5" />
+      <path d={d} fill="none" stroke="var(--accent-ink)" strokeWidth="2.2" strokeLinecap="round" pathLength={1} strokeDasharray={`${t} 1`} />
+      <circle cx={P0[0]} cy={P0[1]} r="5" fill="var(--accent-ink)" />
+      <circle cx={P2[0]} cy={P2[1]} r="5" fill={landed ? 'var(--accent-ink)' : 'var(--bg)'} stroke="var(--accent-ink)" strokeWidth="1.6" style={{ transition: 'fill .3s' }} />
+      {landed && <circle cx={P2[0]} cy={P2[1]} r="5" fill="none" stroke="var(--accent-ink)" strokeWidth="1.6" className="pulse-ring" />}
+      <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${sc.toFixed(2)})`} opacity={landed ? 0 : 1} style={{ transition: 'opacity .3s' }}><path d={PLANE} fill="var(--ink)" /></g>
+      <text x={P0[0]} y="200" textAnchor="middle" fill="var(--ink)" fontSize="20" fontWeight="600" fontFamily="var(--font)">{from}</text>
+      <text x={P2[0]} y="200" textAnchor="middle" fill="var(--ink)" fontSize="20" fontWeight="600" fontFamily="var(--font)">{to}</text>
     </svg>
   )
 }

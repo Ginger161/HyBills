@@ -63,7 +63,7 @@ export function AddMoney() {
                 <span className="label">Account number</span>
                 <span className="mono" style={{ fontSize: 26, fontWeight: 600, letterSpacing: .5 }}>7781 204 593</span>
               </div>
-              <button onClick={copy} className="btn btn-sm" style={{ background: copied ? 'var(--raised-2)' : 'var(--mint)', color: copied ? 'var(--mint)' : 'var(--on-mint)', minWidth: 96 }}>{copied ? <Check size={15} strokeWidth={2} /> : <Copy size={15} strokeWidth={2} />}{copied ? 'Copied' : 'Copy'}</button>
+              <button onClick={copy} className="btn btn-sm" style={{ background: copied ? 'var(--raised-2)' : 'var(--mint)', color: copied ? 'var(--accent-ink)' : 'var(--on-mint)', minWidth: 96 }}>{copied ? <Check size={15} strokeWidth={2} /> : <Copy size={15} strokeWidth={2} />}{copied ? 'Copied' : 'Copy'}</button>
             </div>
             <div className="divider" />
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14 }}><span className="muted">Bank</span><span style={{ fontWeight: 500 }}>Wema Bank</span></div>
@@ -71,7 +71,7 @@ export function AddMoney() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', borderRadius: 16, border: '1px dashed var(--line-strong)' }}>
             <span style={{ width: 44, flex: 'none' }}><Mark mode={arrived ? 'success' : 'loading'} width={44} /></span>
-            <span key={String(arrived)} className="rise-sm" style={{ fontSize: 14, color: arrived ? 'var(--mint)' : 'var(--ink-2)' }}>
+            <span key={String(arrived)} className="rise-sm" style={{ fontSize: 14, color: arrived ? 'var(--accent-ink)' : 'var(--ink-2)' }}>
               {arrived ? `${formatNaira(5_000_000)} arrived from GTBank · Tolu Adebayo` : 'Waiting for your transfer. You can leave this screen.'}
             </span>
           </div>

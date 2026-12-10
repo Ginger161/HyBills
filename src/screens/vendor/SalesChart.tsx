@@ -55,7 +55,7 @@ export function SalesChart({ days, title = 'Sales' }: { days: number[]; title?: 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           <span style={{ fontSize: 12, color: 'var(--ink-2)' }}>{label}</span>
           <span style={{ fontWeight: 600, letterSpacing: -.5 }}><Odometer kobo={Math.round(val)} size={26} whole /></span>
-          <span style={{ fontSize: 12, color: idx == null && range === 7 ? (delta >= 0 ? 'var(--mint)' : 'var(--amber)') : 'var(--ink-2)' }}>{idx == null ? (range === 7 ? `${delta >= 0 ? '+' : ''}${delta}% on the week before` : `${days.length >= 30 ? 'Since ' + new Date(Date.now() - 29 * 86_400_000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''}`) : 'Drag to read other days'}</span>
+          <span style={{ fontSize: 12, color: idx == null && range === 7 ? (delta >= 0 ? 'var(--accent-ink)' : 'var(--amber-ink)') : 'var(--ink-2)' }}>{idx == null ? (range === 7 ? `${delta >= 0 ? '+' : ''}${delta}% on the week before` : `${days.length >= 30 ? 'Since ' + new Date(Date.now() - 29 * 86_400_000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''}`) : 'Drag to read other days'}</span>
         </div>
         <div style={{ display: 'flex', padding: 3, borderRadius: 10, background: 'var(--bg)', gap: 2 }}>
           {([7, 30] as const).map(r => <button key={r} onClick={() => morph(r)} aria-pressed={range === r} style={{ height: 30, padding: '0 10px', borderRadius: 8, border: 0, background: range === r ? 'var(--raised-2)' : 'transparent', color: range === r ? 'var(--ink)' : 'var(--ink-3)', font: '600 12px var(--font)', cursor: 'pointer', transition: 'background-color .2s, color .2s' }}>{r}D</button>)}
@@ -66,13 +66,13 @@ export function SalesChart({ days, title = 'Sales' }: { days: number[]; title?: 
         onPointerMove={e => { if (down.current) setScrub(xOf(e)) }}
         onPointerUp={() => { down.current = false; setScrub(null) }} onPointerCancel={() => { down.current = false; setScrub(null) }}>
         <svg width="100%" viewBox="0 0 350 150" aria-hidden>
-          <defs><linearGradient id="salesFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8AE2B9" stopOpacity=".18" /><stop offset="1" stopColor="#8AE2B9" stopOpacity="0" /></linearGradient></defs>
-          <line x1="0" y1="128" x2="350" y2="128" stroke="#1B2E24" />
+          <defs><linearGradient id="salesFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--accent-ink)" stopOpacity=".18" /><stop offset="1" stopColor="var(--accent-ink)" stopOpacity="0" /></linearGradient></defs>
+          <line x1="0" y1="128" x2="350" y2="128" stroke="var(--line)" />
           <path d={A.d + ' L350 124 L0 124 Z'} fill="url(#salesFill)" />
-          <path d={A.d} fill="none" stroke="#8AE2B9" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-          {idx != null && <><line x1={px} y1="8" x2={px} y2="128" stroke="#E9F1ED" strokeWidth="1" /><circle cx={px} cy={py} r="5" fill="#06100C" stroke="#8AE2B9" strokeWidth="2" /></>}
+          <path d={A.d} fill="none" stroke="var(--accent-ink)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+          {idx != null && <><line x1={px} y1="8" x2={px} y2="128" stroke="var(--ink)" strokeWidth="1" /><circle cx={px} cy={py} r="5" fill="var(--bg)" stroke="var(--accent-ink)" strokeWidth="2" /></>}
           {(range === 7 ? [['Mon', 0, 'start'], ['', 0, 'middle'], ['Today', W, 'end']] : [[new Date(Date.now() - 29 * 86_400_000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), 0, 'start'], [new Date(Date.now() - 15 * 86_400_000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), W / 2, 'middle'], ['Today', W, 'end']]).map(([t, x, a], i) =>
-            <text key={i} x={x as number} y="146" textAnchor={a as 'start'} fontSize="11" fill="#7A8E83" fontFamily="Schibsted Grotesk, sans-serif">{i === 0 && range === 7 ? new Date(Date.now() - 6 * 86_400_000).toLocaleDateString('en-GB', { weekday: 'short' }) : t}</text>)}
+            <text key={i} x={x as number} y="146" textAnchor={a as 'start'} fontSize="11" fill="var(--ink-3)" fontFamily="Schibsted Grotesk, sans-serif">{i === 0 && range === 7 ? new Date(Date.now() - 6 * 86_400_000).toLocaleDateString('en-GB', { weekday: 'short' }) : t}</text>)}
         </svg>
       </div>
     </div>

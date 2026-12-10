@@ -17,7 +17,7 @@ export function OwnerPage() {
   )
   return (
     <div className="own-page">
-      <a href="#" style={{ display: 'inline-flex', marginBottom: 14, color: 'var(--mint)', fontSize: 14, fontWeight: 600, textDecoration: 'none' }}>← Open the app</a>
+      <a href="#" style={{ display: 'inline-flex', marginBottom: 14, color: 'var(--accent-ink)', fontSize: 14, fontWeight: 600, textDecoration: 'none' }}>← Open the app</a>
       <OwnerPanel />
     </div>
   )

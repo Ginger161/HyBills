@@ -17,8 +17,8 @@ const ART: Record<string, ReactElement> = {
 }
 export function ProductArt({ art, size = '100%', radius = 18 }: { art: string; size?: number | string; radius?: number }) {
   return (
-    <svg viewBox="0 0 200 200" width={size} height={size} role="img" aria-hidden style={{ display: 'block', borderRadius: radius, background: A.bg }}>
-      <ellipse cx="100" cy="176" rx="64" ry="7" fill={A.dark} />
+    <svg viewBox="0 0 200 200" width={size} height={size} role="img" aria-hidden style={{ display: 'block', borderRadius: radius, background: 'var(--art-bg)' }}>
+      <ellipse cx="100" cy="176" rx="64" ry="7" fill="var(--art-shadow)" />
       {ART[art] ?? null}
     </svg>
   )

@@ -73,7 +73,7 @@ export function FlightFlow() {
                 <label key={l as string} style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '12px 16px', borderTop: i ? '1px solid var(--line)' : 0 }}>
                   <span className="label" style={{ fontSize: 12 }}>{l as string}</span>
                   <select value={v as string} onChange={e => (set as (s: string) => void)(e.target.value)} style={{ background: 'transparent', border: 0, color: 'var(--ink)', fontSize: 17, fontWeight: 600, padding: 0, appearance: 'none', outline: 'none' }}>
-                    {AIRPORTS.map(a => <option key={a.code} value={a.code} style={{ background: '#0C1913' }}>{a.city} ({a.code}){a.intl ? ' · international' : ''}</option>)}
+                    {AIRPORTS.map(a => <option key={a.code} value={a.code} style={{ background: 'var(--raised)' }}>{a.city} ({a.code}){a.intl ? ' · international' : ''}</option>)}
                   </select>
                 </label>
               ))}
@@ -84,7 +84,7 @@ export function FlightFlow() {
               <div style={{ display: 'flex', gap: 8, overflowX: 'auto', margin: '0 -20px', padding: '0 20px' }}>
                 {Array.from({ length: 10 }, (_, i) => today + (i + 1) * DAY).map(d => (
                   <button key={d} className="chip" aria-pressed={d === date} onClick={() => setDate(d)} style={{ height: 52, display: 'flex', flexDirection: 'column', justifyContent: 'center', borderRadius: 14, minWidth: 58 }}>
-                    <span style={{ fontSize: 11, color: 'inherit', opacity: .8 }}>{new Date(d).toLocaleDateString('en-GB', { weekday: 'short' })}</span>
+                    <span style={{ fontSize: 11, color: 'inherit' }}>{new Date(d).toLocaleDateString('en-GB', { weekday: 'short' })}</span>
                     <span style={{ fontSize: 15, fontWeight: 600 }}>{new Date(d).getDate()}</span>
                   </button>
                 ))}

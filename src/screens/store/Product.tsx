@@ -45,8 +45,8 @@ export function Product() {
       <div style={{ fontSize: 24, fontWeight: 600 }}>{formatNaira(p.price)}</div>
       <p className="muted" style={{ fontSize: 15, lineHeight: 1.55, margin: '12px 0 16px' }}>{p.blurb}</p>
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12, padding: '14px 16px' }}>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14 }}><Box size={18} style={{ color: 'var(--mint)' }} />{p.stock > 5 ? 'In stock' : p.stock > 0 ? <span className="amber">Only {p.stock} left</span> : <span className="amber">Out of stock</span>}</span>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14 }}><Clock size={18} style={{ color: 'var(--mint)' }} />Delivered in Lagos within 2 days · ₦1,500</span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14 }}><Box size={18} style={{ color: 'var(--accent-ink)' }} />{p.stock > 5 ? 'In stock' : p.stock > 0 ? <span className="amber">Only {p.stock} left</span> : <span className="amber">Out of stock</span>}</span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14 }}><Clock size={18} style={{ color: 'var(--accent-ink)' }} />Delivered in Lagos within 2 days · ₦1,500</span>
       </div>
     </Screen>
   )

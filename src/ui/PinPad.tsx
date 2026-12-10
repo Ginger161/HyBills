@@ -37,7 +37,7 @@ export function PinPad({ onComplete, check, title = 'Enter your PIN', sub, bio =
     setStatus('ok'); setN(x => x + 1); navigator.vibrate?.(15)
     t.current = window.setTimeout(onComplete, 520)
   }
-  const color = status === 'wrong' ? 'var(--amber)' : status === 'ok' ? 'var(--mint)' : 'var(--ink)'
+  const color = status === 'wrong' ? 'var(--amber-ink)' : status === 'ok' ? 'var(--accent-ink)' : 'var(--ink)'
   const ring = status === 'wrong' ? 'var(--amber)' : status === 'ok' ? 'var(--mint)' : 'var(--line-strong)'
   const msg = status === 'ok' ? 'PIN accepted' : status === 'wrong' || status === 'retry' ? `Wrong PIN. ${tries} attempt${tries === 1 ? '' : 's'} left` : sub ?? ''
   return (
@@ -51,13 +51,13 @@ export function PinPad({ onComplete, check, title = 'Enter your PIN', sub, bio =
           </span>
         ))}
       </div>
-      <span style={{ height: 20, marginTop: 18, fontSize: 13, color: status === 'ok' ? 'var(--mint)' : status === 'entry' ? 'var(--ink-3)' : 'var(--amber)' }}>{msg}</span>
+      <span style={{ height: 20, marginTop: 18, fontSize: 13, color: status === 'ok' ? 'var(--accent-ink)' : status === 'entry' ? 'var(--ink-3)' : 'var(--amber-ink)' }}>{msg}</span>
       <div style={{ marginTop: 'auto', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', width: '100%', maxWidth: 320, rowGap: 6 }}>
         {KEYS.map(k => (
           <button key={k} onClick={() => press(k)} aria-label={k === 'del' ? 'Delete' : k === 'bio' ? 'Use fingerprint' : k}
             style={{ height: 64, border: 0, background: 'transparent', color: 'var(--ink)', fontSize: k === 'del' ? 20 : 26, fontWeight: 500, borderRadius: 32, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', visibility: k === 'bio' && !bio ? 'hidden' : 'visible' }}
             className="pin-key">
-            {k === 'bio' ? <Fingerprint size={26} style={{ color: 'var(--mint)' }} /> : k === 'del' ? '⌫' : k}
+            {k === 'bio' ? <Fingerprint size={26} style={{ color: 'var(--accent-ink)' }} /> : k === 'del' ? '⌫' : k}
           </button>
         ))}
       </div>

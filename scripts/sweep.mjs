@@ -9,6 +9,7 @@ const base = 'http://localhost:5179/HyBills/'
 const R = [['home'], ['activity'], ['notifications'], ['receipt', { txnId: 'x1' }], ['bill', { service: 'electricity' }], ['bill', { service: 'airtime' }], ['service', { key: 'data' }], ['service', { key: 'tv' }], ['service', { key: 'splits' }], ['assistant'], ['add-money'], ['withdraw'], ['pay'], ['travel'], ['flights'], ['trip', { txnId: 'x4' }], ['store'], ['product', { id: 'p5' }], ['cart'], ['orders'], ['me'], ['profile'], ['security'], ['notif-settings'], ['support'], ['legal'], ['v-overview'], ['v-orders'], ['v-products'], ['v-payouts']]
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] })
 const page = await browser.newPage({ viewport: { width: w, height: h }, reducedMotion: 'reduce' })
+if (process.argv[4]) await page.addInitScript(t => localStorage.setItem('hb-theme', t), process.argv[4])
 const errors = []
 page.on('pageerror', e => errors.push(String(e)))
 page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })

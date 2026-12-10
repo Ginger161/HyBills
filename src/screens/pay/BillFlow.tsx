@@ -128,12 +128,12 @@ export function BillFlow() {
             <input id="meter" className="input mono" inputMode="numeric" placeholder="11 digits" value={meter} onChange={e => setMeter(e.target.value)} autoComplete="off" />
             <div style={{ minHeight: 22, fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
               {resolving && <><span className="skel" style={{ width: 120, height: 12 }} /></>}
-              {resolved && <span className="rise-sm" style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--mint)' }}><Check size={14} strokeWidth={2} />{resolved.name} · {resolved.addr}</span>}
+              {resolved && <span className="rise-sm" style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--accent-ink)' }}><Check size={14} strokeWidth={2} />{resolved.name} · {resolved.addr}</span>}
             </div>
           </div>
           <div>
             <div className="label" style={{ marginBottom: 4 }}>Saved meters</div>
-            {METERS.map(m => <ListRow key={m.no} icon={<Bolt size={18} />} title={m.label} sub={m.no} onClick={() => setMeter(m.no)} end={meter === m.no ? <Check size={18} style={{ color: 'var(--mint)' }} /> : undefined} />)}
+            {METERS.map(m => <ListRow key={m.no} icon={<Bolt size={18} />} title={m.label} sub={m.no} onClick={() => setMeter(m.no)} end={meter === m.no ? <Check size={18} style={{ color: 'var(--accent-ink)' }} /> : undefined} />)}
           </div>
         </div>
       ) : (
@@ -141,14 +141,14 @@ export function BillFlow() {
           <div className="field">
             <label htmlFor="phone">Phone number</label>
             <input id="phone" className="input mono" inputMode="tel" value={groupPhone(phone.replace(/\D/g, ''))} onChange={e => setPhone(e.target.value.replace(/\D/g, '').slice(0, 11))} />
-            <div style={{ minHeight: 22, fontSize: 13, color: detectNet(phone) ? 'var(--mint)' : 'var(--ink-3)', display: 'flex', alignItems: 'center', gap: 6 }}>
+            <div style={{ minHeight: 22, fontSize: 13, color: detectNet(phone) ? 'var(--accent-ink)' : 'var(--ink-3)', display: 'flex', alignItems: 'center', gap: 6 }}>
               {detectNet(phone) ? <><Check size={14} strokeWidth={2} />{detectNet(phone)} line</> : phone.length >= 4 ? 'We couldn’t tell the network from this number' : ''}
             </div>
           </div>
           <div>
             <div className="label" style={{ marginBottom: 4 }}>Recent</div>
             {[['My number', '08034127781'], ['Mum', '08055512340'], ['Kunle', '08123456781']].map(([n, p]) => (
-              <ListRow key={p} icon={<Phone size={18} />} title={n} sub={groupPhone(p) + ' · ' + detectNet(p)} onClick={() => setPhone(p)} end={phone === p ? <Check size={18} style={{ color: 'var(--mint)' }} /> : undefined} />
+              <ListRow key={p} icon={<Phone size={18} />} title={n} sub={groupPhone(p) + ' · ' + detectNet(p)} onClick={() => setPhone(p)} end={phone === p ? <Check size={18} style={{ color: 'var(--accent-ink)' }} /> : undefined} />
             ))}
           </div>
         </div>

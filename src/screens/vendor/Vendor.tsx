@@ -56,7 +56,7 @@ function OrderLine({ o }: { o: Order }) {
     <div style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--line)' }}>
       <ProductArt art={art} size={44} radius={10} />
       <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}><span style={{ fontSize: 14, fontWeight: 500 }}>{o.title}{o.qty > 1 ? ` × ${o.qty}` : ''}</span><span className="muted" style={{ fontSize: 12 }}>{o.buyer} · {o.city} · {when(o.at)}</span></span>
-      <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 2 }}><span style={{ fontSize: 14, fontWeight: 600 }}>{formatNaira(o.total, { kobo: false })}</span><span style={{ fontSize: 11, color: o.status === 'pending' ? 'var(--amber)' : o.status === 'processing' ? 'var(--ink-2)' : 'var(--mint)' }}>{o.status === 'pending' ? 'New' : o.status === 'processing' ? 'Packing' : 'Shipped'}</span></span>
+      <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 2 }}><span style={{ fontSize: 14, fontWeight: 600 }}>{formatNaira(o.total, { kobo: false })}</span><span style={{ fontSize: 11, color: o.status === 'pending' ? 'var(--amber-ink)' : o.status === 'processing' ? 'var(--ink-2)' : 'var(--accent-ink)' }}>{o.status === 'pending' ? 'New' : o.status === 'processing' ? 'Packing' : 'Shipped'}</span></span>
     </div>
   )
 }
@@ -100,7 +100,7 @@ export function VendorProducts() {
         {mine.map(p => (
           <button key={p.id} onClick={() => nav.push({ name: 'service', params: { key: 'add-product' } })} style={{ width: '100%', display: 'flex', gap: 12, alignItems: 'center', padding: '12px 0', borderBottom: '1px solid var(--line)', background: 'transparent', border: 0, borderBottomStyle: 'solid', color: 'var(--ink)', textAlign: 'left', cursor: 'pointer' }}>
             <ProductArt art={p.art} size={56} radius={12} />
-            <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}><span style={{ fontSize: 14, fontWeight: 500 }}>{p.title}</span><span style={{ fontSize: 12, color: p.stock < 8 ? 'var(--amber)' : 'var(--ink-2)' }}>{p.stock} in stock{p.stock < 8 ? ' · running low' : ''}</span></span>
+            <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}><span style={{ fontSize: 14, fontWeight: 500 }}>{p.title}</span><span style={{ fontSize: 12, color: p.stock < 8 ? 'var(--amber-ink)' : 'var(--ink-2)' }}>{p.stock} in stock{p.stock < 8 ? ' · running low' : ''}</span></span>
             <span style={{ fontSize: 14, fontWeight: 600 }}>{formatNaira(p.price, { kobo: false })}</span>
             <Chevron size={16} className="row-chev" />
           </button>

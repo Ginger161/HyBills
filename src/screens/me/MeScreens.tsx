@@ -40,7 +40,7 @@ export function Security() {
       <ListRow icon={<Lock size={18} />} title="Hide balance on open" sub="Tap the eye to show it" end={<Switch on={hide} onChange={setHide} label="Hide balance on open" />} />
       <div className="section-h"><h2>Signed-in devices</h2></div>
       <ListRow icon={<Phone size={18} />} title="This phone" sub="Lagos · active now" end={<span className="mint" style={{ fontSize: 12 }}>Current</span>} />
-      {ipad && <ListRow icon={<Phone size={18} />} title="iPad" sub="Lagos · 3 days ago" end={<button className="btn btn-ghost" style={{ height: 32, fontSize: 13, color: 'var(--amber)' }} onClick={() => setIpad(false)}>Sign out</button>} />}
+      {ipad && <ListRow icon={<Phone size={18} />} title="iPad" sub="Lagos · 3 days ago" end={<button className="btn btn-ghost" style={{ height: 32, fontSize: 13, color: 'var(--amber-ink)' }} onClick={() => setIpad(false)}>Sign out</button>} />}
       <SoonSheet feature="PIN change" blurb="Change your PIN with a code sent to your phone, without calling support." open={soon} onClose={() => setSoon(false)} />
     </Screen>
   )

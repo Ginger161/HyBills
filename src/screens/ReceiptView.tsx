@@ -22,7 +22,7 @@ export function ReceiptView({ txn, phase, title, amount, sub, statusText, after 
     : txn?.status === 'pending' ? 'Pending with ' + title
     : txn?.status === 'failed' ? 'Failed · refunded'
     : txn && txn.amount > 0 ? 'Money received' : 'Payment complete')
-  const statusColor = phase === 'failed' || txn?.status === 'pending' || (phase === 'static' && txn?.status === 'failed') ? 'var(--amber)' : phase === 'waiting' ? 'var(--ink-2)' : 'var(--mint)'
+  const statusColor = phase === 'failed' || txn?.status === 'pending' || (phase === 'static' && txn?.status === 'failed') ? 'var(--amber-ink)' : phase === 'waiting' ? 'var(--ink-2)' : 'var(--accent-ink)'
   const split = splitNaira(Math.abs(amount))
   const failed = phase === 'failed' || phase === 'refunded' || txn?.status === 'failed'
   const codeKey = txn && !failed ? CODE_KEYS.find(k => txn.detail[k]) : undefined
@@ -48,7 +48,7 @@ export function ReceiptView({ txn, phase, title, amount, sub, statusText, after 
               <div style={{ display: 'flex', gap: 8, height: 26, alignItems: 'center' }}>{[0, 1, 2, 3, 4].map(i => <span key={i} className="skel" style={{ width: 44, height: 16 }} />)}</div>
             ) : <span className="sweep mono" style={{ fontSize: 15, fontWeight: 600, letterSpacing: 0, minHeight: 26, lineHeight: '22px', wordSpacing: 2, overflowWrap: 'anywhere' }}>{code}</span>}
           </div>
-          <button onClick={copy} disabled={waiting} aria-label="Copy" className="btn btn-sm" style={{ minWidth: 76, padding: '0 12px', flex: 'none', background: copied ? 'var(--raised-2)' : 'var(--mint)', color: copied ? 'var(--mint)' : 'var(--on-mint)' }}>
+          <button onClick={copy} disabled={waiting} aria-label="Copy" className="btn btn-sm" style={{ minWidth: 76, padding: '0 12px', flex: 'none', background: copied ? 'var(--raised-2)' : 'var(--mint)', color: copied ? 'var(--accent-ink)' : 'var(--on-mint)' }}>
             {copied ? <Check size={15} strokeWidth={2} /> : <Copy size={15} strokeWidth={2} />}{copied ? 'Copied' : 'Copy'}
           </button>
         </div>

@@ -42,7 +42,7 @@ export function Withdraw() {
     <Screen title={step === 'pin' ? '' : step === 'result' ? 'Withdraw' : step === 'bank' ? 'Send to' : step === 'review' ? 'Review' : 'Withdraw'} onBack={back} close={step === 'result'} footer={footer}>
       <div key={step} style={{ animation: 'stepIn .34s cubic-bezier(.2,.8,.2,1) both' }}>
         {step === 'amount' && <Keypad value={amount} onChange={setAmount} max={balance - fee} note={`Available ${formatNaira(balance)}`} chips={[5000, 10000, 20000]} />}
-        {step === 'bank' && BANKS.map(b => <ListRow key={b.no} icon={<Bank size={18} />} title={`${b.bank} ••• ${b.last4}`} sub={b.name} onClick={() => setBank(b)} end={bank.no === b.no ? <Check size={18} style={{ color: 'var(--mint)' }} /> : undefined} />)}
+        {step === 'bank' && BANKS.map(b => <ListRow key={b.no} icon={<Bank size={18} />} title={`${b.bank} ••• ${b.last4}`} sub={b.name} onClick={() => setBank(b)} end={bank.no === b.no ? <Check size={18} style={{ color: 'var(--accent-ink)' }} /> : undefined} />)}
         {step === 'review' && (<div>
           <div style={{ textAlign: 'center', margin: '8px 0 20px' }}><div className="muted" style={{ fontSize: 13 }}>You’re sending</div><div style={{ fontSize: 40, fontWeight: 600, letterSpacing: -1.2, marginTop: 4 }}>{formatNaira(kobo)}</div></div>
           <KV k="To" v={`${bank.bank} · ${bank.no}`} /><KV k="Name" v={bank.name} /><KV k="Fee" v={fee ? formatNaira(fee) : 'Free'} /><KV k="Arrives" v="In under a minute" />
