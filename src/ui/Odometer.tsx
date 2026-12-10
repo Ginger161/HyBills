@@ -2,24 +2,24 @@ import { formatNaira } from '../lib/money'
 import { prefersReducedMotion } from '../motion/reduced'
 
 /** Rolling balance: each digit column slides to its value, rightmost first (900ms, 70ms stagger). */
-export function Odometer({ kobo, size, color = 'var(--ink)', koboColor = 'var(--ink-3)', hidden = false }: {
-  kobo: number; size: number; color?: string; koboColor?: string; hidden?: boolean
+export function Odometer({ kobo, size, color = 'var(--ink)', koboColor = 'var(--ink-3)', hidden = false, whole = false }: {
+  kobo: number; size: number; color?: string; koboColor?: string; hidden?: boolean; whole?: boolean
 }) {
-  const label = formatNaira(kobo)
+  const label = whole ? formatNaira(kobo, { kobo: false }) + '.' : formatNaira(kobo)
   const reduce = prefersReducedMotion()
-  const whole = label.slice(0, label.lastIndexOf('.'))
-  const dec = label.slice(label.lastIndexOf('.'))
+  const wholePart = label.slice(0, label.lastIndexOf('.'))
+  const dec = whole ? '' : label.slice(label.lastIndexOf('.'))
   const lh = Math.round(size * 1.15)
-  const chars = whole.split('')
+  const chars = wholePart.split('')
   const digitCount = chars.filter(c => /\d/.test(c)).length
   let seen = 0
   return (
-    <span aria-label={hidden ? 'Balance hidden' : label} role="img" style={{ display: 'inline-flex', alignItems: 'baseline', fontSize: size, lineHeight: lh + 'px', color, filter: hidden ? 'blur(9px)' : 'none', transition: 'filter .3s var(--ease)' }}>
+    <span aria-label={hidden ? 'Balance hidden' : whole ? wholePart : label} role="img" style={{ display: 'inline-flex', alignItems: 'baseline', fontSize: size, lineHeight: lh + 'px', color, filter: hidden ? 'blur(9px)' : 'none', transition: 'filter .3s var(--ease)' }}>
       {chars.map((ch, i) => {
         if (!/\d/.test(ch)) return <span key={'s' + i} aria-hidden>{ch}</span>
         const fromRight = digitCount - 1 - seen++
         return (
-          <span key={'d' + fromRight} aria-hidden style={{ display: 'inline-block', height: lh, overflow: 'hidden' }}>
+          <span key={'d' + fromRight} aria-hidden style={{ display: 'inline-block', height: lh, overflow: 'hidden', fontVariantNumeric: 'tabular-nums' }}>
             <span data-digit={ch} style={{
               display: 'flex', flexDirection: 'column',
               transform: `translateY(${-Number(ch) * lh}px)`,
@@ -30,7 +30,7 @@ export function Odometer({ kobo, size, color = 'var(--ink)', koboColor = 'var(--
           </span>
         )
       })}
-      <span aria-hidden style={{ color: koboColor }}>{dec}</span>
+      {dec && <span aria-hidden style={{ color: koboColor }}>{dec}</span>}
     </span>
   )
 }

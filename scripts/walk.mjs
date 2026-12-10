@@ -53,6 +53,18 @@ const scenarios = {
     await slide(); await wait(700); await pin(); await wait(2600); await shot('s5-placed')
     await page.getByRole('button', { name: 'Track order' }).last().click(); await wait(700); await shot('s6-orders')
   },
+  async me() {
+    await page.goto(base + '?start=me'); await wait(800); await shot('m1-me')
+    await page.getByRole('button', { name: /Help and support/ }).last().click(); await wait(700)
+    await page.getByRole('button', { name: 'A payment failed' }).last().click(); await wait(2200); await shot('m2-support')
+    await page.goto(base + '?start=me'); await wait(800)
+    await page.getByRole('button', { name: /Switch to Tolu/ }).last().click(); await wait(1200); await shot('m3-vendor')
+    await page.getByRole('button', { name: '30D' }).last().click(); await wait(900); await shot('m4-30d')
+    await page.getByRole('tab', { name: 'Orders' }).click(); await wait(800)
+    await page.getByRole('button', { name: 'Start packing' }).first().click(); await wait(900); await shot('m5-orders')
+    await page.getByRole('tab', { name: 'Payouts' }).click(); await wait(800); await shot('m6-payouts')
+    await page.getByRole('button', { name: /^Pay out/ }).last().click(); await wait(500); await shot('m7-sending'); await wait(1600); await shot('m8-sent')
+  },
   async pay() {
     await page.goto(base + '?start=pay'); await wait(800); await shot('p1-paytab')
     await page.getByRole('button', { name: /Premium Splits/ }).last().click(); await wait(700); await shot('p2-splits')

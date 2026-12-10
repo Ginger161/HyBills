@@ -2,7 +2,6 @@ import type { RouteMap } from './routes'
 import { Home } from '../screens/home/Home'
 import { Activity } from '../screens/home/Activity'
 import { Receipt } from '../screens/Receipt'
-import { Placeholder } from '../screens/Placeholder'
 import { BillFlow } from '../screens/pay/BillFlow'
 import { PayTab } from '../screens/pay/PayTab'
 import { SoonService } from '../screens/pay/SoonService'
@@ -16,6 +15,9 @@ import { StoreTab } from '../screens/store/StoreTab'
 import { Product } from '../screens/store/Product'
 import { Cart } from '../screens/store/Cart'
 import { Orders } from '../screens/store/Orders'
+import { MeTab } from '../screens/me/MeTab'
+import { Profile, Security, NotifSettings, Support, Legal } from '../screens/me/MeScreens'
+import { VendorOverview, VendorOrders, VendorProducts, VendorPayouts } from '../screens/vendor/Vendor'
 
 export const ROUTES: RouteMap = {
   home: Home,
@@ -31,6 +33,11 @@ export const ROUTES: RouteMap = {
   product: Product,
   cart: Cart,
   orders: Orders,
-  pay: PayTab, travel: TravelTab, store: StoreTab, me: Placeholder,
-  'v-overview': Placeholder, 'v-orders': Placeholder, 'v-products': Placeholder, 'v-payouts': Placeholder,
+  profile: Profile,
+  security: Security,
+  'notif-settings': NotifSettings,
+  support: Support,
+  legal: Legal,
+  pay: PayTab, travel: TravelTab, store: StoreTab, me: MeTab,
+  'v-overview': VendorOverview, 'v-orders': VendorOrders, 'v-products': VendorProducts, 'v-payouts': VendorPayouts,
 }

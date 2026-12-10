@@ -128,7 +128,7 @@ export const useDemo = create<Demo>()((set, get) => {
       if (get().inFlight) throw new Error('BUSY')
       set({ inFlight: 'payout' })
       await wait(get().latencyMs)
-      set(s => ({ inFlight: null, vendor: { ...s.vendor, available: 0, payouts: [{ id: uid('PO-'), amount: amt, at: Date.now() }, ...s.vendor.payouts] } }))
+      set(s => ({ inFlight: null, vendor: { ...s.vendor, available: 0, payouts: [{ id: 'PO-' + (31 + s.vendor.payouts.length), amount: amt, at: Date.now() }, ...s.vendor.payouts] } }))
     },
 
     markRead() { set(s => ({ notifs: s.notifs.map(n => ({ ...n, read: true })) })) },
