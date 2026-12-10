@@ -11,6 +11,7 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers())
 
 async function settle<T>(p: Promise<T>) {
+  p.catch(() => {}) // the caller asserts on p; this only marks the rejection as handled
   await vi.advanceTimersByTimeAsync(10_000)
   return p
 }
