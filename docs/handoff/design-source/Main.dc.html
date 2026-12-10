@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boarding Pass home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+@keyframes flap{0%{transform:perspective(200px) rotateX(-95deg);opacity:0}60%{transform:perspective(200px) rotateX(12deg);opacity:1}100%{transform:none;opacity:1}}
+@keyframes rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.flap{animation:flap .55s cubic-bezier(.2,.8,.2,1) both}
+.rise{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.press{transition:transform .15s ease-out}.press:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F3F4EF;color:#0E1A15;font-family:Archivo,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;position:relative">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;padding:22px 20px 0">
+
+<div style="display:flex;align-items:center;gap:12px">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="21" rx="18" ry="7" fill="none" stroke="#0B4A36" stroke-width="1.5" transform="rotate(-18 20 21)"></ellipse><rect x="12" y="9" width="5" height="22" rx="1" fill="#0B4A36"></rect><rect x="23" y="9" width="5" height="22" rx="1" fill="#0B4A36"></rect><rect x="15" y="18" width="10" height="4" fill="#0B4A36"></rect><circle cx="35" cy="14" r="2" fill="#F26B2A"></circle></svg>
+<div style="flex:1;display:flex;flex-direction:column">
+<span style="font-size:13px;color:#56625C">Good evening</span>
+<span style="font-size:17px;font-weight:700">Tolu</span>
+</div>
+<button aria-label="Notifications" class="press" style="width:44px;height:44px;border-radius:22px;border:1px solid #D6DAD2;background:#fff;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1A15" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:4px;background:#F26B2A"></span></button>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<span style="font-size:13px;font-weight:600;color:#56625C">Wallet balance</span>
+<button onClick="{{toggle}}" aria-label="{{eyeLabel}}" class="press" style="height:32px;padding:0 10px;border:0;background:transparent;display:flex;align-items:center;gap:6px;font:600 13px Archivo,sans-serif;color:#0B4A36;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B4A36" stroke-width="1.8" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>{{eyeText}}</button>
+</div>
+<div style="display:flex;align-items:center;gap:4px;height:48px">
+<span style="font-size:26px;font-weight:700;margin-right:4px">₦</span>
+<sc-if value="{{shown}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{chars}}" as="c" hint-placeholder-count="9">
+<sc-if value="{{c.tile}}" hint-placeholder-val="{{ true }}">
+<span class="flap" style="animation-delay:{{c.d}};width:30px;height:46px;border-radius:6px;background:#0E1A15;color:#F3F4EF;font:700 26px 'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:inset 0 -23px 0 rgba(255,255,255,.05)">{{c.c}}<span style="position:absolute;left:0;right:0;top:22px;height:2px;background:#F3F4EF;opacity:.9"></span></span>
+</sc-if>
+<sc-if value="{{c.punct}}" hint-placeholder-val="{{ false }}">
+<span style="font:700 26px 'JetBrains Mono',monospace;width:10px;text-align:center;align-self:flex-end;padding-bottom:4px">{{c.c}}</span>
+</sc-if>
+</sc-for>
+</sc-if>
+<sc-if value="{{hidden}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{dots}}" as="c" hint-placeholder-count="6">
+<span class="flap" style="animation-delay:{{c.d}};width:30px;height:46px;border-radius:6px;background:#0E1A15;color:#F3F4EF;font:700 22px 'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center">•</span>
+</sc-for>
+</sc-if>
+</div>
+<div style="display:flex;gap:10px">
+<button class="press" style="flex:1;height:48px;border-radius:14px;border:0;background:#0B4A36;color:#fff;font:700 15px Archivo,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add money</button>
+<button class="press" style="flex:1;height:48px;border-radius:14px;border:1.5px solid #0E1A15;background:transparent;color:#0E1A15;font:700 15px Archivo,sans-serif;cursor:pointer">Withdraw</button>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+<sc-for list="{{actions}}" as="a" hint-placeholder-count="4">
+<button class="press rise" style="animation-delay:{{a.d}};height:78px;border-radius:16px;border:1px solid #D6DAD2;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:600 13px Archivo,sans-serif;color:#0E1A15;cursor:pointer"><span style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#0B4A36"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.p1}}"></path><path d="{{a.p2}}"></path></svg></span>{{a.label}}</button>
+</sc-for>
+</div>
+
+<div class="rise" style="animation-delay:.3s;display:flex;background:#0B4A36;color:#F3F4EF;border-radius:18px;position:relative;overflow:hidden">
+<div style="flex:1;padding:16px 18px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;color:#A9C8BB">Upcoming trip · Fri 12 Dec</span>
+<div style="display:flex;align-items:center;gap:10px;font:700 26px 'JetBrains Mono',monospace">LOS<svg width="40" height="14" viewBox="0 0 40 14" aria-hidden="true"><path d="M0 7h34" stroke="#F26B2A" stroke-width="1.5" stroke-dasharray="3 3"></path><path d="M32 2l6 5-6 5" fill="none" stroke="#F26B2A" stroke-width="1.5"></path></svg>ABV</div>
+<span style="font-size:13px;color:#D3E2DB">Air Peace P4 7122 · Departs 07:15</span>
+</div>
+<div style="width:0;border-left:2px dashed rgba(243,244,239,.35);margin:14px 0"></div>
+<div style="width:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+<span style="font-size:11px;color:#A9C8BB">Seat</span>
+<span style="font:700 22px 'JetBrains Mono',monospace">14C</span>
+</div>
+<span style="position:absolute;right:79px;top:-9px;width:18px;height:18px;border-radius:9px;background:#F3F4EF"></span>
+<span style="position:absolute;right:79px;bottom:-9px;width:18px;height:18px;border-radius:9px;background:#F3F4EF"></span>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;font-weight:700">Recent</span><a href="#" style="font-size:13px;font-weight:600;color:#0B4A36">See all</a></div>
+<a href="A-Receipt.dc.html" class="press" style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed #C9CEC5">
+<span style="width:40px;height:40px;border-radius:12px;background:#E3E8DF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B4A36" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:600">Ikeja Electric</span><span style="font-size:12px;color:#56625C">Prepaid token · Today 17:42</span></span>
+<span style="font:700 15px 'JetBrains Mono',monospace">−15,000</span>
+</a>
+<div style="display:flex;align-items:center;gap:12px;padding:10px 0">
+<span style="width:40px;height:40px;border-radius:12px;background:#E3E8DF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B4A36" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M11 18h2"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:600">MTN Airtime</span><span style="font-size:12px;color:#56625C">0803 ••• 4417 · Today 09:10</span></span>
+<span style="font:700 15px 'JetBrains Mono',monospace">−1,000</span>
+</div>
+</div>
+</div>
+
+<nav style="height:76px;border-top:1px solid #D6DAD2;background:#fff;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a href="#" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:{{t.color}}"><span style="width:24px;height:24px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.p1}}"></path><path d="{{t.p2}}"></path></svg></span>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { shown: true }; }
+  renderVals() {
+    const ic = (d) => ({ p1: d[0], p2: d[1] || '' });
+    const shown = this.state.shown;
+    const chars = '48,250.00'.split('').map((c, i) => ({ c, tile: /\d/.test(c), punct: !/\d/.test(c), d: (i * 55) + 'ms' }));
+    const dots = [0,1,2,3,4,5].map(i => ({ d: (i * 45) + 'ms' }));
+    const actions = [
+      { label: 'Bills', ...ic(['M13 2L4 14h7l-1 8 9-12h-7z']), d: '.05s' },
+      { label: 'Travel', ...ic(['M2 16l20-8-6 12-3-5-5 3z']), d: '.1s' },
+      { label: 'Shop', ...ic(['M6 7h12l-1 13H7z', 'M9 7a3 3 0 0 1 6 0']), d: '.15s' },
+      { label: 'Cowry', ...ic(['M3 6h18v12H3z', 'M3 10h18']), d: '.2s' }
+    ];
+    const tab = (label, d, on) => ({ label, ...ic(d), color: on ? '#0B4A36' : '#56625C' });
+    const tabs = [
+      tab('Home', ['M3 11l9-7 9 7v9H3z', 'M9 20v-6h6v6'], true),
+      tab('Pay', ['M13 2L4 14h7l-1 8 9-12h-7z']),
+      tab('Travel', ['M2 16l20-8-6 12-3-5-5 3z']),
+      tab('Shop', ['M6 7h12l-1 13H7z', 'M9 7a3 3 0 0 1 6 0']),
+      tab('Me', ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M4 21c1-4 4-6 8-6s7 2 8 6'])
+    ];
+    return {
+      shown, hidden: !shown, chars, dots, actions, tabs,
+      eyeText: shown ? 'Hide' : 'Show', eyeLabel: shown ? 'Hide balance' : 'Show balance',
+      toggle: () => this.setState({ shown: !shown })
+    };
+  }
+}
+</script>
+</body>
+</html>

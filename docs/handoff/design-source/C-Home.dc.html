@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deep Green home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.tap{transition:transform .12s ease-out,background-color .12s ease-out}.tap:active{transform:scale(.98)}
+.row:active{background:#0C1913}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#06100C;color:#E9F1ED;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;overflow:hidden">
+<div style="flex:1;display:flex;flex-direction:column;padding:16px 20px 0">
+
+<div style="display:flex;align-items:center;gap:10px;height:44px">
+<dc-import name="Mark" mode="static" width="46" hint-size="46px,30px"></dc-import>
+<span style="flex:1;font-size:16px;font-weight:600">Good evening, Tolu</span>
+<button aria-label="Notifications, 2 new" class="tap" style="width:44px;height:44px;border-radius:14px;border:0;background:#0C1913;color:#E9F1ED;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="position:absolute;top:11px;right:12px;width:7px;height:7px;border-radius:4px;background:#8AE2B9;box-shadow:0 0 0 2px #0C1913"></span></button>
+</div>
+
+<div style="display:flex;flex-direction:column;margin-top:26px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<span style="font-size:13px;color:#94A79D">Wallet balance</span>
+<button onClick="{{toggle}}" aria-label="{{eyeLabel}}" style="width:44px;height:32px;margin-right:-12px;border:0;background:transparent;color:#94A79D;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="2.8"></circle><path d="{{slash}}"></path></svg></button>
+</div>
+<button onClick="{{refresh}}" aria-label="Refresh balance" style="border:0;background:transparent;padding:0;text-align:left;color:#E9F1ED;font-family:inherit;cursor:pointer;font-size:40px;font-weight:600;letter-spacing:-1.2px;line-height:1.15;font-variant-numeric:tabular-nums">{{amount}}<span style="color:#6F8378">{{kobo}}</span></button>
+<div style="height:28px;display:flex;align-items:center;gap:8px;font-size:13px;color:#94A79D">
+<sc-if value="{{idle}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8AE2B9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg><span><span style="color:#E9F1ED">₦20,000.00</span> added today</span></sc-if>
+<sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><dc-import name="Mark" mode="loading" width="34" hint-size="34px,22px"></dc-import><span>Updating balance</span></sc-if>
+<sc-if value="{{fresh}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8AE2B9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Updated just now</span></sc-if>
+</div>
+</div>
+
+<div style="display:flex;gap:10px;margin-top:18px">
+<button class="tap" style="flex:1;height:48px;border-radius:14px;border:0;background:#8AE2B9;color:#06100C;font:600 15px 'Schibsted Grotesk',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add money</button>
+<button class="tap" style="flex:1;height:48px;border-radius:14px;border:0;background:#13251C;color:#E9F1ED;font:600 15px 'Schibsted Grotesk',sans-serif;cursor:pointer">Withdraw</button>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:28px">
+<sc-for list="{{pay}}" as="s" hint-placeholder-count="5">
+<button class="tap" style="border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;color:#E9F1ED;font:500 12px 'Schibsted Grotesk',sans-serif;cursor:pointer"><span style="width:56px;height:56px;border-radius:18px;background:#0C1913;border:1px solid #1B2E24;display:flex;align-items:center;justify-content:center;color:#8AE2B9"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.p1}}"></path><path d="{{s.p2}}"></path></svg></span>{{s.label}}</button>
+</sc-for>
+</div>
+
+<div style="margin-top:28px;border-radius:20px;background:#0C1913;border:1px solid #1B2E24;padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:#94A79D">Fri 12 Dec · Air Peace P4 7122</span><span style="color:#8AE2B9;font-weight:600">On time</span></div>
+<div style="display:flex;align-items:center;gap:10px">
+<div style="display:flex;flex-direction:column"><span style="font-size:24px;font-weight:600;letter-spacing:-.5px">LOS</span><span style="font-size:13px;color:#94A79D">07:15</span></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px">
+<svg width="100%" height="34" viewBox="0 0 150 34" preserveAspectRatio="none" aria-hidden="true"><path d="M4 30 Q75 -6 146 30" fill="none" stroke="#2B4A3B" stroke-width="1.4" stroke-dasharray="3 4"></path><circle cx="4" cy="30" r="3" fill="#8AE2B9"></circle><circle cx="146" cy="30" r="3" fill="none" stroke="#8AE2B9" stroke-width="1.4"></circle></svg>
+<span style="font-size:11px;color:#6F8378">1h 05m · Direct</span>
+</div>
+<div style="display:flex;flex-direction:column;align-items:flex-end"><span style="font-size:24px;font-weight:600;letter-spacing:-.5px">ABV</span><span style="font-size:13px;color:#94A79D">08:20</span></div>
+</div>
+<div style="height:1px;background:#1B2E24"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;font-size:13px"><span style="color:#94A79D">Check-in opens tomorrow, 07:15</span><a href="#" style="color:#8AE2B9;font-weight:600;padding:6px 0">Trip details</a></div>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:26px"><span style="font-size:15px;font-weight:600">Recent activity</span><a href="#" style="font-size:13px;color:#94A79D;padding:6px 0">See all</a></div>
+<a href="C-Receipt.dc.html" class="row" style="display:flex;align-items:center;gap:12px;height:62px;margin:0 -8px;padding:0 8px;border-radius:12px">
+<span style="width:40px;height:40px;border-radius:12px;background:#13251C;color:#8AE2B9;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L10.5 21 19 10h-6z"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:15px;font-weight:500">Ikeja Electric</span><span style="font-size:12px;color:#94A79D">Today, 17:42 · Prepaid token</span></span>
+<span style="font-size:15px;font-weight:500">−₦15,000.00</span>
+</a>
+<div style="display:flex;align-items:center;gap:12px;height:62px">
+<span style="width:40px;height:40px;border-radius:12px;background:#13251C;color:#8AE2B9;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v12H5z"></path><path d="M5 11h14M8 20l1-4M16 20l-1-4"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:15px;font-weight:500">ABC Transport</span><span style="font-size:12px;color:#94A79D">Lagos → Ibadan · Sat 13 Dec</span></span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;gap:1px"><span style="font-size:15px;font-weight:500">−₦9,500.00</span><span style="font-size:12px;color:#E6B260">Pending</span></span>
+</div>
+</div>
+
+<nav style="height:84px;box-sizing:border-box;padding-bottom:18px;border-top:1px solid #1B2E24;background:#06100C;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a href="#" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:{{t.weight}};color:{{t.color}}"><span style="position:absolute;top:-1px;width:18px;height:2px;border-radius:1px;background:{{t.bar}}"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.p1}}"></path><path d="{{t.p2}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { shown: true, phase: 'idle' }; }
+  componentWillUnmount(){ clearTimeout(this.tm); }
+  renderVals() {
+    const { shown, phase } = this.state;
+    const it = (label, p1, p2) => ({ label, p1, p2: p2 || '' });
+    const pay = [
+      it('Airtime', 'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z', 'M11 18h2'),
+      it('Data', 'M3.5 9.5a12 12 0 0 1 17 0', 'M6.8 13a7.5 7.5 0 0 1 10.4 0M10 16.5a3 3 0 0 1 4 0'),
+      it('Power', 'M13 3L5 13.5h6L10.5 21 19 10h-6z'),
+      it('TV', 'M3.5 7.5h17v11h-17z', 'M9 3.5l3 3 3-3'),
+      it('More', 'M5 12h.5M11.75 12h.5M18.5 12h.5')
+    ];
+    const tab = (label, on, p1, p2) => ({ label, p1, p2: p2 || '', color: on ? '#E9F1ED' : '#6F8378', bar: on ? '#8AE2B9' : 'transparent', weight: on ? 600 : 500 });
+    const tabs = [
+      tab('Home', true, 'M4 10.5L12 4l8 6.5V20H4z', 'M10 20v-5h4v5'),
+      tab('Pay', false, 'M3 6.5h18v11H3z', 'M3 10.5h18M7 14.5h3'),
+      tab('Travel', false, 'M2.5 15.5l19-7.5-5.5 11.5-3-5-5 2.5z'),
+      tab('Store', false, 'M5 8h14l-1 12H6z', 'M9 8V7a3 3 0 0 1 6 0v1'),
+      tab('Me', false, 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M4.5 20.5c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5')
+    ];
+    return {
+      pay, tabs,
+      amount: shown ? '₦48,250' : '₦ ••••••', kobo: shown ? '.00' : '',
+      slash: shown ? '' : 'M4 4l16 16',
+      eyeLabel: shown ? 'Hide balance' : 'Show balance',
+      idle: phase === 'idle', busy: phase === 'busy', fresh: phase === 'fresh',
+      toggle: () => this.setState({ shown: !shown }),
+      refresh: () => {
+        if (phase === 'busy') return;
+        clearTimeout(this.tm);
+        this.setState({ phase: 'busy' });
+        this.tm = setTimeout(() => { this.setState({ phase: 'fresh' }); this.tm = setTimeout(() => this.setState({ phase: 'idle' }), 2600); }, 1500);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

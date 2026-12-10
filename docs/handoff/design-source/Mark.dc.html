@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HyBills mark component</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:{{wpx}};line-height:0">
+<svg width="100%" viewBox="0 0 400 260" role="img" aria-label="{{label}}">
+<defs>
+<linearGradient id="mkStem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8BE6BC"></stop><stop offset="1" stop-color="#168A61"></stop></linearGradient>
+<linearGradient id="mkWave" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1B4A3B"></stop><stop offset=".6" stop-color="#2F7560"></stop><stop offset="1" stop-color="#4E9E82"></stop></linearGradient>
+<mask id="mkCut" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="260"><rect x="0" y="0" width="400" height="260" fill="#fff"></rect><path d="M112 206 C150 162 190 150 215 140 C240 130 258 108 276 88 C266 122 244 144 220 156 C190 170 152 178 112 206 Z" fill="#000" stroke="#000" stroke-width="9"></path></mask>
+<clipPath id="mkBack" clipPathUnits="userSpaceOnUse"><rect x="-200" y="-90" width="400" height="90"></rect></clipPath>
+<clipPath id="mkFront" clipPathUnits="userSpaceOnUse"><rect x="-200" y="0" width="400" height="90"></rect></clipPath>
+<clipPath id="mkSweep" clipPathUnits="userSpaceOnUse"><rect x="100" y="60" width="{{waveW}}" height="170"></rect></clipPath>
+</defs>
+<g transform="translate(200 140) rotate(-12)">
+<ellipse rx="175" ry="52" fill="none" stroke="{{ringC}}" stroke-opacity="{{ghost}}" stroke-width="{{ringW}}" clip-path="url(#mkBack)"></ellipse>
+<ellipse rx="175" ry="52" fill="none" stroke="{{ringC}}" stroke-opacity="{{trailO}}" stroke-width="{{trailW}}" stroke-linecap="round" pathLength="1" stroke-dasharray="{{dash}}" stroke-dashoffset="{{offset}}" clip-path="url(#mkBack)"></ellipse>
+</g>
+<sc-if value="{{planeBack}}" hint-placeholder-val="{{ false }}">
+<g transform="{{planeT}}" opacity="{{planeO}}"><path d="M15 0 C15 -2.4 10 -3.2 -10 -2.4 L-14 0 L-10 2.4 C10 3.2 15 2.4 15 0 Z M3 -2 L-4 -14 L-8 -14 L-4 -2 Z M3 2 L-4 14 L-8 14 L-4 2 Z M-9 -2 L-13 -7 L-16 -7 L-13 -1 Z M-9 2 L-13 7 L-16 7 L-13 1 Z" fill="#E9F1ED"></path><rect x="-1" y="-2.6" width="3" height="5.2" fill="{{ringC}}"></rect></g>
+</sc-if>
+<g mask="url(#mkCut)" opacity="{{stemO}}" transform="{{stemT}}">
+<path d="M170 40 L170 222 C146 222 128 192 128 131 C128 70 146 40 170 40 Z" fill="url(#mkStem)" stroke="#0A2A20" stroke-width="2"></path>
+<rect x="192" y="40" width="38" height="182" rx="2" fill="url(#mkStem)" stroke="#0A2A20" stroke-width="2"></rect>
+</g>
+<g clip-path="url(#mkSweep)">
+<path d="M112 206 C150 162 190 150 215 140 C240 130 258 108 276 88 C266 122 244 144 220 156 C190 170 152 178 112 206 Z" fill="url(#mkWave)" stroke="#0A2A20" stroke-width="1.5"></path>
+<path d="M128 194 C162 172 198 162 224 150 C246 140 262 124 270 108 C262 132 242 150 224 160 C198 172 162 180 128 194 Z" fill="#12352B"></path>
+</g>
+<g transform="translate(200 140) rotate(-12)">
+<ellipse rx="175" ry="52" fill="none" stroke="{{ringC}}" stroke-opacity="{{ghost}}" stroke-width="{{ringW}}" clip-path="url(#mkFront)"></ellipse>
+<ellipse rx="175" ry="52" fill="none" stroke="{{ringC}}" stroke-opacity="{{trailO}}" stroke-width="{{trailW}}" stroke-linecap="round" pathLength="1" stroke-dasharray="{{dash}}" stroke-dashoffset="{{offset}}" clip-path="url(#mkFront)"></ellipse>
+<ellipse rx="175" ry="52" fill="none" stroke="{{ringC}}" stroke-opacity="{{glow}}" stroke-width="9"></ellipse>
+</g>
+<sc-if value="{{planeFront}}" hint-placeholder-val="{{ true }}">
+<g transform="{{planeT}}" opacity="{{planeO}}"><path d="M15 0 C15 -2.4 10 -3.2 -10 -2.4 L-14 0 L-10 2.4 C10 3.2 15 2.4 15 0 Z M3 -2 L-4 -14 L-8 -14 L-4 -2 Z M3 2 L-4 14 L-8 14 L-4 2 Z M-9 -2 L-13 -7 L-16 -7 L-13 -1 Z M-9 2 L-13 7 L-16 7 L-13 1 Z" fill="#E9F1ED"></path><rect x="-1" y="-2.6" width="3" height="5.2" fill="{{ringC}}"></rect></g>
+</sc-if>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["static","intro","loading","success","fail","refund","manual"],"default":"loading"},"width":{"editor":"int","default":200,"min":24,"max":600},"progress":{"editor":null},"token":{"editor":null},"$preview":{"width":200,"height":130}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { mode: 'static', p: 1, ring: 1, glow: 0, s: 1, w: 1, trail: 0.28, gap: 0, amber: false, dir: 1, planeO: 1 }; }
+  componentDidMount(){ this.start(this.props.mode || 'loading'); }
+  componentDidUpdate(prev){
+    if (prev.mode !== this.props.mode || prev.token !== this.props.token) this.start(this.props.mode || 'loading');
+  }
+  componentWillUnmount(){ cancelAnimationFrame(this.raf); }
+  start(mode){
+    cancelAnimationFrame(this.raf);
+    const base = { s: 1, w: 1, glow: 0, gap: 0, amber: false, dir: 1, planeO: 1, trail: 0.28 };
+    if (mode === 'manual') { this.setState({ ...base, mode }); return; }
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (mode === 'static' || reduce) {
+      const m = mode === 'fail' ? 'fail' : (mode === 'loading' ? 'loading' : 'static');
+      this.setState({ ...base, mode: m, p: m === 'loading' ? 0.25 : (m === 'fail' ? 0.4 : 1), ring: m === 'static' ? 1 : 0.9, amber: m === 'fail', gap: m === 'fail' ? 0.08 : 0 });
+      return;
+    }
+    const t0 = performance.now(), prevMode = this.state.mode, p0 = prevMode === 'manual' ? ((Number(this.props.progress) || 0) % 1) : (prevMode === 'loading' ? this.state.p : 0);
+    const c = (x) => Math.max(0, Math.min(1, x));
+    const out = (x) => 1 - Math.pow(1 - x, 3);
+    const io = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const tick = (now) => {
+      const e = now - t0; let more = true, st;
+      if (mode === 'intro') {
+        st = { ...base, mode, s: out(c(e / 550)), w: io(c((e - 350) / 650)), p: io(c((e - 850) / 1400)), ring: 0, trail: 0, planeO: e < 850 ? 0 : 1 };
+        st.trail = st.p; more = e < 2300;
+      } else if (mode === 'loading') {
+        st = { ...base, mode, p: (p0 + e / 1500) % 1, ring: 0.2 };
+      } else if (mode === 'success') {
+        const dur = 700 + 500 * (1 - p0), k = out(c(e / dur));
+        st = { ...base, mode, p: p0 + (1 - p0) * k, ring: 0.2 + 0.8 * k, glow: e > dur ? 0.5 * (1 - c((e - dur) / 650)) : 0 };
+        more = e < dur + 650;
+      } else if (mode === 'fail') {
+        const k = out(c(e / 600));
+        st = { ...base, mode, p: (p0 + 0.12 * k) % 1, ring: 0.2 + 0.6 * c((e - 300) / 400), amber: true, gap: 0.09 * c((e - 300) / 400), trail: 0.28 * (1 - c(e / 500)) };
+        more = e < 750;
+      } else if (mode === 'refund') {
+        const k = io(c(e / 1500));
+        st = { ...base, mode, p: 1 - k, ring: 0.15, dir: -1, trail: k, glow: e > 1500 ? 0.5 * (1 - c((e - 1500) / 600)) : 0 };
+        more = e < 2100;
+      }
+      this.setState(st);
+      if (more) this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  renderVals() {
+    let { p, ring, glow, mode, s, w, trail, gap, amber, dir, planeO } = this.state;
+    if (mode === 'manual') { const q = Math.max(0, Math.min(1, Number(this.props.progress) || 0)); p = q; ring = 0.2 * q; trail = 0.28 * q; planeO = q > 0.02 ? 1 : 0; }
+    const th = -12 * Math.PI / 180, rx = 175, ry = 52, cx = 200, cy = 140;
+    const a = -2 * Math.PI * p;
+    const lx = rx * Math.cos(a), ly = ry * Math.sin(a);
+    const x = cx + lx * Math.cos(th) - ly * Math.sin(th);
+    const y = cy + lx * Math.sin(th) + ly * Math.cos(th);
+    const sgn = dir < 0 ? -1 : 1;
+    const dx0 = sgn * rx * Math.sin(a), dy0 = -sgn * ry * Math.cos(a);
+    const dx = dx0 * Math.cos(th) - dy0 * Math.sin(th), dy = dx0 * Math.sin(th) + dy0 * Math.cos(th);
+    const front = Math.sin(a) > 0.02;
+    const f = ((1 - p) % 1 + 1) % 1;
+    let dash, offset;
+    if (mode === 'fail') { dash = (1 - gap) + ' ' + gap; offset = String(-(f + gap / 2)); }
+    else if (mode === 'refund') { dash = trail + ' ' + (1 - trail + 0.0001); offset = '0'; }
+    else if (mode === 'intro' || mode === 'success') { dash = (mode === 'intro' ? trail : 0) + ' 1.0001'; offset = String(-f); if (mode === 'intro') { dash = p + ' ' + (1 - p + 0.0001); offset = String(p - 1); } }
+    else { dash = trail + ' ' + (1 - trail + 0.0001); offset = String(-f); }
+    const wd = Number(this.props.width) || 200, thin = wd < 80;
+    return {
+      wpx: wd + 'px',
+      label: mode === 'loading' ? 'Loading' : (mode === 'fail' ? 'Payment failed' : 'HyBills'),
+      planeT: 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1) + ') scale(' + (thin ? 1.8 : 1.15) + ')',
+      planeFront: front, planeBack: !front, planeO: String(planeO),
+      ringC: amber ? '#E6B260' : '#8AE2B9',
+      ghost: mode === 'fail' ? '0' : ring.toFixed(3), glow: glow.toFixed(3), trailO: mode === 'fail' ? ring.toFixed(3) : '1',
+      ringW: thin ? 6 : 2.4, trailW: thin ? 7 : 2.6,
+      dash, offset,
+      waveW: (w * 190).toFixed(1), stemO: s.toFixed(3), stemT: 'translate(0 ' + ((1 - s) * 22).toFixed(1) + ')'
+    };
+  }
+}
+</script>
+</body>
+</html>

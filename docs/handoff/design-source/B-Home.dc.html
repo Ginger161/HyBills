@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quiet Ledger home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+@keyframes up{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.up{animation:up .5s cubic-bezier(.25,.8,.25,1) both}
+.row{transition:background .15s ease-out}.row:active{background:#F4F5F4}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FFFFFF;color:#111614;font-family:'Hanken Grotesk',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+<div style="flex:1;display:flex;flex-direction:column;gap:18px;padding:22px 24px 0">
+
+<div style="display:flex;align-items:center;justify-content:space-between">
+<span style="font-size:16px;font-weight:700;letter-spacing:-.2px">HyBills</span>
+<button aria-label="Account" style="width:44px;height:44px;border-radius:22px;border:1px solid #E3E6E4;background:#fff;font:600 13px 'Hanken Grotesk',sans-serif;color:#111614;cursor:pointer">TA</button>
+</div>
+
+<div class="up" style="display:flex;flex-direction:column;gap:2px">
+<div style="display:flex;align-items:center;gap:8px"><span style="font-size:14px;color:#5E6662">Available balance</span>
+<button onClick="{{toggle}}" aria-label="{{eyeLabel}}" style="width:32px;height:32px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#5E6662"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
+<div style="display:flex;align-items:baseline;font-family:Fraunces,Georgia,serif;font-weight:300;font-variant-numeric:tabular-nums">
+<span style="font-size:30px;margin-right:4px">₦</span><span style="font-size:58px;letter-spacing:-2px;line-height:1">{{amount}}</span><span style="font-size:26px;color:#8A928E">{{kobo}}</span>
+</div>
+</div>
+
+<div class="up" style="animation-delay:.08s;display:flex;gap:10px">
+<button style="height:44px;padding:0 20px;border-radius:22px;border:0;background:#111614;color:#fff;font:600 15px 'Hanken Grotesk',sans-serif;cursor:pointer">Add money</button>
+<button style="height:44px;padding:0 20px;border-radius:22px;border:1px solid #D9DDDA;background:#fff;color:#111614;font:600 15px 'Hanken Grotesk',sans-serif;cursor:pointer">Withdraw</button>
+</div>
+
+<div class="up" style="animation-delay:.16s;display:flex;flex-direction:column;gap:10px;padding:16px 0;border-top:1px solid #E6E8E6;border-bottom:1px solid #E6E8E6">
+<span style="font-size:15px;line-height:1.45">This week you spent <b style="font-weight:700">₦24,600</b>, mostly on electricity.</span>
+<div style="display:flex;height:6px;border-radius:3px;overflow:hidden;gap:2px;transform-origin:left;animation:grow .8s cubic-bezier(.25,.8,.25,1) .3s both">
+<span style="width:61%;background:#0F6B4E"></span><span style="width:24%;background:#7FB8A2"></span><span style="width:15%;background:#C9D6D0"></span>
+</div>
+<div style="display:flex;gap:14px;font-size:12px;color:#5E6662"><span>Electricity 61%</span><span>Airtime 24%</span><span>Transit 15%</span></div>
+</div>
+
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="4">
+<a href="#" class="row up" style="animation-delay:{{s.d}};display:flex;align-items:center;gap:14px;height:52px;border-bottom:1px solid #F0F1F0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6B4E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.p1}}"></path><path d="{{s.p2}}"></path></svg>
+<span style="flex:1;font-size:16px;font-weight:500">{{s.label}}</span>
+<span style="font-size:13px;color:#5E6662">{{s.note}}</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA19D" stroke-width="1.6" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+</sc-for>
+</div>
+
+<div class="up" style="animation-delay:.5s;display:flex;flex-direction:column">
+<span style="font-size:13px;font-weight:600;color:#5E6662;padding-bottom:4px">Today</span>
+<a href="B-Receipt.dc.html" class="row" style="display:flex;align-items:center;height:52px;border-bottom:1px solid #F0F1F0">
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:500">Ikeja Electric</span><span style="font-size:12px;color:#5E6662">Prepaid token · 17:42</span></span>
+<span style="font:400 18px Fraunces,serif;font-variant-numeric:tabular-nums">−15,000.00</span>
+</a>
+<div style="display:flex;align-items:center;height:52px">
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:500">MTN Airtime</span><span style="font-size:12px;color:#5E6662">0803 ••• 4417 · 09:10</span></span>
+<span style="font:400 18px Fraunces,serif;font-variant-numeric:tabular-nums">−1,000.00</span>
+</div>
+</div>
+</div>
+
+<nav style="height:72px;border-top:1px solid #E6E8E6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:6px">
+<a href="#" style="display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#111614">Home</a>
+<a href="#" style="display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#5E6662">Pay</a>
+<a href="#" style="display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#5E6662">Travel</a>
+<a href="#" style="display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#5E6662">Activity</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { shown: true, v: 0 }; }
+  componentDidMount(){ this.count(); }
+  componentWillUnmount(){ cancelAnimationFrame(this.raf); }
+  count(){
+    const target = 48250, t0 = performance.now(), dur = 750;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ v: target }); return; }
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      this.setState({ v: Math.round(target * e) });
+      if (k < 1) this.raf = requestAnimationFrame(step);
+    };
+    cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(step);
+  }
+  renderVals() {
+    const shown = this.state.shown;
+    const ic = (a, b) => ({ p1: a, p2: b || '' });
+    const services = [
+      { label: 'Pay bills', note: 'Power, TV, data', ...ic('M13 2L4 14h7l-1 8 9-12h-7z'), d: '.24s' },
+      { label: 'Travel', note: 'Flights, bus, rail', ...ic('M2 16l20-8-6 12-3-5-5 3z'), d: '.3s' },
+      { label: 'Store', note: '4 new items', ...ic('M6 7h12l-1 13H7z', 'M9 7a3 3 0 0 1 6 0'), d: '.36s' },
+      { label: 'Cowry Card', note: '₦2,400', ...ic('M3 6h18v12H3z', 'M3 10h18'), d: '.42s' }
+    ];
+    return {
+      services,
+      amount: shown ? this.state.v.toLocaleString('en-NG') : '••••••',
+      kobo: shown ? '.00' : '',
+      eyeLabel: shown ? 'Hide balance' : 'Show balance',
+      toggle: () => { this.setState({ shown: !shown }); if (!shown) { this.setState({ v: 0 }); setTimeout(() => this.count(), 0); } }
+    };
+  }
+}
+</script>
+</body>
+</html>

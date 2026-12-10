@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion: pull to refresh</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes enter{from{max-height:0;opacity:0;transform:translateY(-8px)}to{max-height:62px;opacity:1;transform:none}}
+@keyframes wash{from{background-position:100% 0}to{background-position:0 0}}
+.enter{animation:enter .5s cubic-bezier(.2,.8,.2,1) both;overflow:hidden}
+.fresh{background:linear-gradient(90deg,rgba(138,226,185,0) 0%,rgba(138,226,185,.12) 50%,rgba(138,226,185,0) 100%);background-size:300% 100%;animation:wash 1.2s ease-out .3s both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#06100C;color:#E9F1ED;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums;position:relative;overflow:hidden;user-select:none">
+<div style="height:76px;padding:16px 20px 0;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2;background:#06100C">
+<span style="font-size:22px;font-weight:600;letter-spacing:-.4px">Activity</span>
+<span style="font-size:13px;color:#94A79D">{{hint}}</span>
+</div>
+<div style="position:absolute;left:0;right:0;top:80px;display:flex;justify-content:center;opacity:{{markO}}">
+<dc-import name="Mark" mode="{{markMode}}" progress="{{prog}}" token="{{runId}}" width="96" hint-size="96px,62px"></dc-import>
+</div>
+<div onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{up}}" style="position:absolute;left:0;right:0;top:76px;bottom:0;padding:0 20px;background:#06100C;transform:translateY({{pullPx}});touch-action:none;cursor:grab;border-top:1px solid #13251C">
+<span style="display:block;font-size:12px;color:#6F8378;padding:14px 0 6px">Today</span>
+<sc-if value="{{added}}" hint-placeholder-val="{{ false }}">
+<div class="enter"><div class="fresh" style="display:flex;align-items:center;gap:12px;height:62px;margin:0 -8px;padding:0 8px;border-radius:12px">
+<span style="width:40px;height:40px;border-radius:12px;background:#13251C;color:#8AE2B9;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:15px;font-weight:500">Bank transfer in</span><span style="font-size:12px;color:#94A79D">Just now · GTBank ••• 2291</span></span>
+<span style="font-size:15px;font-weight:500;color:#8AE2B9">+₦20,000.00</span>
+</div></div>
+</sc-if>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div style="display:flex;align-items:center;gap:12px;height:62px">
+<span style="width:40px;height:40px;border-radius:12px;background:#13251C"></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:15px;font-weight:500">{{r.t}}</span><span style="font-size:12px;color:#94A79D">{{r.s}}</span></span>
+<span style="font-size:15px;font-weight:500">{{r.a}}</span>
+</div>
+</sc-for>
+</div>
+<button onClick="{{reset}}" style="position:absolute;right:16px;bottom:20px;height:40px;padding:0 16px;border-radius:20px;border:1px solid #1B2E24;background:#06100C;color:#94A79D;font:500 13px 'Schibsted Grotesk',sans-serif;cursor:pointer;z-index:3">Reset</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { pull: 0, phase: 'idle', added: false, runId: 1 }; this.y0 = null; }
+  componentWillUnmount(){ cancelAnimationFrame(this.raf); clearTimeout(this.t1); clearTimeout(this.t2); }
+  springTo(to, done){
+    cancelAnimationFrame(this.raf);
+    let x = this.state.pull, v = 0, last = performance.now();
+    const step = (now) => {
+      const dt = Math.min(0.032, (now - last) / 1000); last = now;
+      v += (220 * (to - x) - 24 * v) * dt; x += v * dt;
+      if (Math.abs(to - x) < 0.3 && Math.abs(v) < 2) { this.setState({ pull: to }); if (done) done(); return; }
+      this.setState({ pull: x }); this.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  renderVals() {
+    const { pull, phase, added, runId } = this.state;
+    const prog = Math.min(1, pull / 96);
+    const rows = [
+      { t: 'Ikeja Electric', s: '17:42 · Prepaid token', a: '−₦15,000.00' },
+      { t: 'MTN Airtime', s: '09:10 · 0803 ••• 4417', a: '−₦1,000.00' },
+      { t: 'Cowry Card', s: '08:02 · Top-up', a: '−₦2,000.00' },
+      { t: 'ABC Transport', s: 'Yesterday · Lagos → Ibadan', a: '−₦9,500.00' },
+      { t: 'Wallet top-up', s: 'Yesterday · Card ••• 4410', a: '+₦30,000.00' },
+      { t: 'DStv Compact', s: 'Mon · Smartcard ••• 7731', a: '−₦19,000.00' }
+    ];
+    return {
+      rows, added, runId, prog: prog.toFixed(3),
+      pullPx: pull.toFixed(1) + 'px',
+      markO: (phase === 'idle' || phase === 'drag') ? Math.min(1, pull / 40).toFixed(2) : '1',
+      markMode: phase === 'loading' ? 'loading' : (phase === 'success' ? 'success' : 'manual'),
+      hint: phase === 'loading' ? 'Updating' : (phase === 'success' ? 'Up to date' : (prog >= 1 ? 'Release to refresh' : 'Drag the list down')),
+      down: (e) => { if (phase !== 'idle') return; cancelAnimationFrame(this.raf); this.y0 = e.clientY; this.setState({ phase: 'drag' }); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} },
+      move: (e) => { if (this.y0 == null) return; const dy = Math.max(0, e.clientY - this.y0); this.setState({ pull: 140 * (1 - Math.exp(-dy / 160)) }); },
+      up: () => {
+        if (this.y0 == null) return; this.y0 = null;
+        if (this.state.pull >= 96) {
+          this.setState({ phase: 'loading' });
+          this.springTo(92);
+          this.t1 = setTimeout(() => this.setState({ phase: 'success' }), 1700);
+          this.t2 = setTimeout(() => { this.setState({ added: true }); this.springTo(0, () => this.setState({ phase: 'idle' })); }, 2900);
+        } else { this.springTo(0, () => this.setState({ phase: 'idle' })); }
+      },
+      reset: () => { clearTimeout(this.t1); clearTimeout(this.t2); cancelAnimationFrame(this.raf); this.setState({ pull: 0, phase: 'idle', added: false, runId: runId + 1 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "A-Receipt.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 36,
+   "title": "Boarding Pass · Receipt",
+   "w": 390,
+   "x": 470,
+   "y": 300
+  },
+  "Artboard-tzlr.dc.html": {
+   "h": 600,
+   "handmade": true,
+   "page": "motion",
+   "title": "Artboard 1",
+   "w": 800,
+   "x": 940,
+   "y": 2637
+  },
+  "B-Home.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 36,
+   "title": "Quiet Ledger · Home",
+   "w": 390,
+   "x": 0,
+   "y": 1500
+  },
+  "B-Receipt.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 36,
+   "title": "Quiet Ledger · Receipt",
+   "w": 390,
+   "x": 470,
+   "y": 1500
+  },
+  "C-Home.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 36,
+   "title": "Deep Green · Home",
+   "w": 390,
+   "x": 0,
+   "y": 2700
+  },
+  "C-Receipt.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 36,
+   "title": "Deep Green · Receipt",
+   "w": 390,
+   "x": 470,
+   "y": 2700
+  },
+  "Logo.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "Deep Green · Logo in motion",
+   "w": 1200,
+   "x": 940,
+   "y": 2700
+  },
+  "M1-Launch.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "motion",
+   "radius": 36,
+   "title": "Launch → home",
+   "w": 390,
+   "x": 0,
+   "y": 100
+  },
+  "M10-Vendor.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "motion",
+   "radius": 36,
+   "title": "Vendor: order stages, payout, chart",
+   "w": 390,
+   "x": 1880,
+   "y": 1100
+  },
+  "M2-Refresh.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "motion",
+   "radius": 36,
+   "title": "Pull to refresh → new item",
+   "w": 390,
+   "x": 470,
+   "y": 100
+  },
+  "M3-Pay.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "motion",
+   "radius": 36,
+   "title": "Amount → slide to pay → balance",
+   "w": 390,
+   "x": 940,
+   "y": 100
+  },
+  "M4-Pin.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "motion",
+   "radius": 36,
+   "title": "PIN: fill, wrong, accepted",
+   "w": 390,
+   "x": 1410,
+   "y": 100
+  },
+  "M5-Fail.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "motion",
+   "radius": 36,
+   "title": "Failure → refund",
+   "w": 390,
+   "x": 1880,
+   "y": 100
+  },
+  "M6-Booking.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "motion",
+   "radius": 36,
+   "title": "Booking confirmed: plane flies the route",
+   "w": 390,
+   "x": 0,
+   "y": 1100
+  },
+  "M7-Transitions.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "motion",
+   "radius": 36,
+   "title": "Tile grows into screen · tab slide",
+   "w": 390,
+   "x": 470,
+   "y": 1100
+  },
+  "M8-Sheet.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "motion",
+   "radius": 36,
+   "title": "Sheet drag + notification",
+   "w": 390,
+   "x": 940,
+   "y": 1100
+  },
+  "M9-Micro.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "motion",
+   "radius": 36,
+   "title": "Small touches",
+   "w": 390,
+   "x": 1410,
+   "y": 1100
+  },
+  "Main.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 36,
+   "title": "Boarding Pass · Home",
+   "w": 390,
+   "x": 0,
+   "y": 300
+  },
+  "Mark.dc.html": {
+   "h": 130,
+   "is_interactive": true,
+   "page": "motion",
+   "title": "Mark component",
+   "w": 200,
+   "x": 0,
+   "y": -260
+  },
+  "Charts.dc.html": {
+   "x": 2350,
+   "y": 100,
+   "w": 1266,
+   "h": 560,
+   "title": "Chart options: pick one",
+   "is_interactive": true,
+   "radius": 24,
+   "page": "motion"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-10T17:00:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "motion",
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "tA",
+  "tB",
+  "tC",
+  "how",
+  "tM",
+  "mHow"
+ ],
+ "notes": {
+  "how": {
+   "fill": "teal",
+   "size": 24,
+   "text": "Press Play on any screen.\n\nDeep Green home: tap the balance to refresh it (the plane is the loader). Tap Ikeja Electric to open the payment.\n\nDeep Green receipt: the plane circles while the provider confirms, then lands and closes the ring. The token sweeps in. Copy gives feedback. Replay runs it again.\n\nAll figures are sample data.",
+   "w": 320,
+   "x": 940,
+   "y": 300
+  },
+  "mHow": {
+   "fill": "teal",
+   "page": "motion",
+   "size": 24,
+   "text": "Press Play on a screen to try it. Every screen has a Replay button. The plane on each screen is the same reusable piece (left).",
+   "w": 560,
+   "x": 260,
+   "y": -260
+  },
+  "tA": {
+   "kind": "title1",
+   "maxW": 860,
+   "text": "Boarding Pass (recommended)",
+   "w": 240,
+   "x": 0,
+   "y": 40
+  },
+  "tB": {
+   "kind": "title1",
+   "maxW": 860,
+   "text": "Quiet Ledger",
+   "w": 240,
+   "x": 0,
+   "y": 1240
+  },
+  "tC": {
+   "kind": "title1",
+   "maxW": 860,
+   "text": "Deep Green (chosen)",
+   "w": 240,
+   "x": 0,
+   "y": 2440
+  },
+  "tM": {
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "motion",
+   "text": "HyBills motion library",
+   "w": 240,
+   "x": 0,
+   "y": -560
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "A-Receipt.dc.html",
+  "B-Home.dc.html",
+  "B-Receipt.dc.html",
+  "C-Home.dc.html",
+  "C-Receipt.dc.html",
+  "Logo.dc.html",
+  "Mark.dc.html",
+  "M1-Launch.dc.html",
+  "M2-Refresh.dc.html",
+  "M3-Pay.dc.html",
+  "M4-Pin.dc.html",
+  "M5-Fail.dc.html",
+  "M6-Booking.dc.html",
+  "M7-Transitions.dc.html",
+  "M8-Sheet.dc.html",
+  "M9-Micro.dc.html",
+  "M10-Vendor.dc.html",
+  "Artboard-tzlr.dc.html",
+  "Charts.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "directions",
+   "name": "Directions"
+  },
+  {
+   "id": "motion",
+   "name": "Motion"
+  }
+ ],
+ "title": "HyBills design directions"
+}

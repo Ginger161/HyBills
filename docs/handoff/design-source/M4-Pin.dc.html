@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion: PIN entry</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes fill{0%{transform:scale(0)}65%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(2px)}}
+@keyframes ok{0%,100%{transform:none}40%{transform:translateY(-8px)}}
+@keyframes rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.fill{animation:fill .26s cubic-bezier(.2,.8,.2,1) both}
+.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97) both}
+.ok{animation:ok .42s cubic-bezier(.2,.8,.2,1) both}
+.rise{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+.key{transition:background-color .12s ease-out,transform .12s ease-out}.key:active{background:#13251C;transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#06100C;color:#E9F1ED;font-family:'Schibsted Grotesk',system-ui,sans-serif;display:flex;flex-direction:column;padding:16px 20px 24px;overflow:hidden;user-select:none">
+<div style="display:flex;justify-content:flex-end;height:44px"><button onClick="{{reset}}" style="height:44px;padding:0 4px;border:0;background:transparent;color:#94A79D;font:500 13px 'Schibsted Grotesk',sans-serif;cursor:pointer">Reset</button></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:40px">
+<span style="font-size:22px;font-weight:600;letter-spacing:-.3px">Enter your PIN</span>
+<span style="font-size:14px;color:#94A79D">To pay ₦15,000.00 to Ikeja Electric</span>
+</div>
+<sc-if value="{{even}}" hint-placeholder-val="{{ true }}">
+<div class="{{rowCls}}" style="display:flex;justify-content:center;gap:22px;margin-top:48px;height:20px;align-items:center">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><span style="width:16px;height:16px;border-radius:8px;border:1.5px solid {{d.ring}};box-sizing:border-box;display:flex;align-items:center;justify-content:center"><sc-if value="{{d.on}}" hint-placeholder-val="{{ false }}"><span class="{{d.cls}}" style="width:16px;height:16px;border-radius:8px;background:{{d.c}};animation-delay:{{d.delay}};flex:none"></span></sc-if></span></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{odd}}" hint-placeholder-val="{{ false }}">
+<div class="{{rowCls}}" style="display:flex;justify-content:center;gap:22px;margin-top:48px;height:20px;align-items:center">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><span style="width:16px;height:16px;border-radius:8px;border:1.5px solid {{d.ring}};box-sizing:border-box;display:flex;align-items:center;justify-content:center"><sc-if value="{{d.on}}" hint-placeholder-val="{{ false }}"><span class="{{d.cls}}" style="width:16px;height:16px;border-radius:8px;background:{{d.c}};animation-delay:{{d.delay}};flex:none"></span></sc-if></span></sc-for>
+</div>
+</sc-if>
+<span class="rise" style="align-self:center;margin-top:20px;height:20px;font-size:13px;color:{{msgColor}}">{{msg}}</span>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="12"><button onClick="{{k.press}}" aria-label="{{k.aria}}" class="key" style="height:66px;border-radius:18px;border:0;background:transparent;color:#E9F1ED;font:500 26px 'Schibsted Grotesk',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center"><sc-if value="{{k.bio}}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8AE2B9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"></path><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 16a3.5 3.5 0 0 0 5 0"></path></svg></sc-if><sc-if value="{{k.txt}}" hint-placeholder-val="{{ true }}">{{k.label}}</sc-if></button></sc-for>
+</div>
+<span style="align-self:center;margin-top:14px;font-size:12px;color:#6F8378">Demo PIN is 2580. Try a wrong one first.</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { pin: '', status: 'entry', tries: 3, n: 0 }; }
+  componentWillUnmount(){ clearTimeout(this.t); }
+  renderVals() {
+    const { pin, status, tries, n } = this.state;
+    const press = (k) => () => {
+      if (status === 'ok' || status === 'wrong') return;
+      if (k === 'del') return this.setState({ pin: pin.slice(0, -1), status: 'entry' });
+      if (k === 'bio' || pin.length >= 4) return;
+      const np = pin + k;
+      this.setState({ pin: np, status: 'entry' });
+      if (np.length === 4) {
+        this.t = setTimeout(() => {
+          if (np === '2580') this.setState({ status: 'ok', n: n + 1 });
+          else {
+            this.setState({ status: 'wrong', tries: Math.max(0, tries - 1), n: n + 1 });
+            this.t = setTimeout(() => this.setState({ pin: '', status: 'retry' }), 700);
+          }
+        }, 180);
+      }
+    };
+    const color = status === 'wrong' ? '#E6B260' : (status === 'ok' ? '#8AE2B9' : '#E9F1ED');
+    const dots = [0,1,2,3].map(i => ({
+      on: i < pin.length, c: color,
+      ring: status === 'wrong' ? '#E6B260' : (status === 'ok' ? '#8AE2B9' : '#2B4A3B'),
+      cls: status === 'ok' ? 'ok' : 'fill',
+      delay: status === 'ok' ? (i * 60) + 'ms' : '0ms'
+    }));
+    const keys = ['1','2','3','4','5','6','7','8','9','bio','0','del'].map(k => ({ label: k === 'del' ? '⌫' : k, bio: k === 'bio', txt: k !== 'bio', aria: k === 'del' ? 'Delete' : (k === 'bio' ? 'Use Face ID' : k), press: press(k) }));
+    return {
+      dots, keys,
+      even: n % 2 === 0, odd: n % 2 === 1,
+      rowCls: status === 'wrong' ? 'shake' : '',
+      msg: status === 'ok' ? 'PIN accepted' : (status === 'wrong' || status === 'retry' ? 'Wrong PIN. ' + tries + ' attempts left' : ''),
+      msgColor: status === 'ok' ? '#8AE2B9' : '#E6B260',
+      reset: () => { clearTimeout(this.t); this.setState({ pin: '', status: 'entry', tries: 3, n: n + 1 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

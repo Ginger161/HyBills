@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion: small touches</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes flyX{from{transform:translateX(0)}to{transform:translateX(268px)}}
+@keyframes flyY{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-64px) scale(.7)}100%{transform:translateY(-24px) scale(.25);opacity:.6}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+@keyframes wave{from{background-position:120% 0}to{background-position:-20% 0}}
+@keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.flyX{position:absolute;animation:flyX .62s linear both}
+.flyY{animation:flyY .62s cubic-bezier(.3,0,.7,1) both}
+.bump{animation:bump .35s cubic-bezier(.2,.8,.2,1) both}
+.sk{border-radius:6px;background:linear-gradient(90deg,#0F1F18 0%,#0F1F18 35%,#1A3328 50%,#0F1F18 65%,#0F1F18 100%);background-size:250% 100%;animation:wave 1.6s cubic-bezier(.4,0,.2,1) infinite}
+.rise{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+.knob{transition:transform .38s cubic-bezier(.3,1.55,.5,1)}
+.trk{transition:background-color .25s}
+.blur{transition:filter .3s ease,opacity .3s ease}
+.tap{transition:transform .12s ease-out}.tap:active{transform:scale(.96)}
+.card{border-radius:18px;background:#0C1913;border:1px solid #1B2E24;padding:14px 16px;position:relative}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#06100C;color:#E9F1ED;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px;overflow:hidden">
+<div style="height:44px;display:flex;align-items:center;font-size:22px;font-weight:600;letter-spacing:-.3px">Small touches</div>
+
+<div class="card" style="display:flex;align-items:center;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#94A79D">Hide balance</span>
+<div style="position:relative;height:36px;width:200px">
+<span class="blur" style="position:absolute;left:0;top:0;font-size:28px;font-weight:600;letter-spacing:-.6px;filter:{{balBlur}};opacity:{{balO}}">₦48,250.00</span>
+<span class="blur" style="position:absolute;left:0;top:0;font-size:28px;font-weight:600;letter-spacing:2px;opacity:{{dotO}}">₦ ••••••</span>
+</div></div>
+<button onClick="{{toggleBal}}" class="tap" style="height:40px;padding:0 14px;border-radius:12px;border:0;background:#13251C;color:#E9F1ED;font:600 13px 'Schibsted Grotesk',sans-serif;cursor:pointer">{{balBtn}}</button>
+</div>
+
+<div class="card" style="display:flex;align-items:center;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500">Auto top-up Cowry Card</span><span style="font-size:12px;color:#94A79D">When it drops below ₦500</span></div>
+<button onClick="{{flip}}" role="switch" aria-checked="{{onStr}}" aria-label="Auto top-up" class="trk" style="width:52px;height:32px;border-radius:16px;border:0;padding:3px;background:{{trk}};cursor:pointer;display:flex"><span class="knob" style="width:26px;height:26px;border-radius:13px;background:{{knobC}};transform:translateX({{knobX}});box-shadow:0 2px 6px rgba(0,0,0,.35)"></span></button>
+</div>
+
+<div class="card" style="display:flex;align-items:center;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#94A79D">Your account number</span><span style="font-size:17px;font-weight:600;letter-spacing:.3px">0123 456 789</span><span style="font-size:12px;color:#94A79D">Tolu Adebayo · Partner bank</span></div>
+<button onClick="{{copy}}" class="tap" style="height:40px;min-width:92px;padding:0 12px;border-radius:12px;border:0;background:{{cpBg}};color:{{cpFg}};font:600 13px 'Schibsted Grotesk',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:background-color .2s,color .2s"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{cpIcon}}"></path></svg>{{cpText}}</button>
+</div>
+
+<div class="card" style="height:120px;box-sizing:border-box">
+<span style="position:absolute;right:16px;top:14px;width:44px;height:44px;border-radius:14px;background:#13251C;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9F1ED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8V7a3 3 0 0 1 6 0v1"></path></svg>
+<sc-if value="{{odd}}" hint-placeholder-val="{{ false }}"><sc-for list="{{badge}}" as="b" hint-placeholder-count="1"><span class="bump" style="position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#8AE2B9;color:#06100C;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">{{b}}</span></sc-for></sc-if><sc-if value="{{even}}" hint-placeholder-val="{{ false }}"><sc-for list="{{badge}}" as="b" hint-placeholder-count="1"><span class="bump" style="position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#8AE2B9;color:#06100C;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">{{b}}</span></sc-for></sc-if>
+</span>
+<div style="display:flex;gap:12px;align-items:center;margin-top:18px">
+<span style="width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#2F7560,#143A2E)"></span>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500">Family Pantry Essentials</span><span style="font-size:13px;color:#94A79D">₦22,500.00</span></div>
+</div>
+<sc-for list="{{flights}}" as="f" hint-placeholder-count="0"><span class="flyX" style="left:16px;top:46px"><span class="flyY" style="display:block;width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#2F7560,#143A2E)"></span></span></sc-for>
+<button onClick="{{add}}" class="tap" style="position:absolute;right:16px;bottom:14px;height:36px;padding:0 14px;border-radius:12px;border:0;background:#8AE2B9;color:#06100C;font:600 13px 'Schibsted Grotesk',sans-serif;cursor:pointer">Add to cart</button>
+</div>
+
+<div class="card" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;font-weight:500">Loading state</span><button onClick="{{reload}}" class="tap" style="height:32px;padding:0 12px;border-radius:10px;border:0;background:#13251C;color:#E9F1ED;font:600 12px 'Schibsted Grotesk',sans-serif;cursor:pointer">Reload</button></div>
+<sc-if value="{{loading}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{three}}" as="r" hint-placeholder-count="3"><div style="display:flex;gap:12px;align-items:center;height:40px"><span class="sk" style="width:36px;height:36px;border-radius:10px"></span><span style="flex:1;display:flex;flex-direction:column;gap:6px"><span class="sk" style="width:60%;height:10px"></span><span class="sk" style="width:35%;height:8px"></span></span><span class="sk" style="width:64px;height:10px"></span></div></sc-for>
+</sc-if>
+<sc-if value="{{loaded}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{tx}}" as="r" hint-placeholder-count="3"><div class="rise" style="animation-delay:{{r.d}};display:flex;gap:12px;align-items:center;height:40px"><span style="width:36px;height:36px;border-radius:10px;background:#13251C"></span><span style="flex:1;display:flex;flex-direction:column"><span style="font-size:14px;font-weight:500">{{r.t}}</span><span style="font-size:12px;color:#94A79D">{{r.s}}</span></span><span style="font-size:14px;font-weight:500">{{r.a}}</span></div></sc-for>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { hide: false, on: true, copied: false, cart: 0, fly: 0, loading: true }; }
+  componentDidMount(){ this.tl = setTimeout(() => this.setState({ loading: false }), 1600); }
+  componentWillUnmount(){ clearTimeout(this.tl); clearTimeout(this.tc); clearTimeout(this.tf); }
+  renderVals() {
+    const { hide, on, copied, cart, fly, loading } = this.state;
+    return {
+      balBlur: hide ? 'blur(10px)' : 'none', balO: hide ? '0' : '1', dotO: hide ? '1' : '0', balBtn: hide ? 'Show' : 'Hide',
+      toggleBal: () => this.setState({ hide: !hide }),
+      trk: on ? '#8AE2B9' : '#1B2E24', knobC: on ? '#06100C' : '#94A79D', knobX: on ? '20px' : '0px', onStr: on ? 'true' : 'false',
+      flip: () => this.setState({ on: !on }),
+      cpText: copied ? 'Copied' : 'Copy', cpIcon: copied ? 'M5 12.5l4.5 4.5L19 7.5' : 'M9 9h11v11H9zM5 15V4h11',
+      cpBg: copied ? '#8AE2B9' : '#13251C', cpFg: copied ? '#06100C' : '#E9F1ED',
+      copy: () => { clearTimeout(this.tc); this.setState({ copied: true }); this.tc = setTimeout(() => this.setState({ copied: false }), 1600); },
+      odd: cart > 0 && cart % 2 === 1, even: cart > 0 && cart % 2 === 0, badge: cart > 0 ? [String(cart)] : [],
+      flights: fly ? [fly] : [],
+      add: () => { clearTimeout(this.tf); const n = fly + 1; this.setState({ fly: 0 }); requestAnimationFrame(() => this.setState({ fly: n, cart: cart })); this.tf = setTimeout(() => this.setState({ cart: this.state.cart + 1, fly: 0 }), 560); },
+      loading, loaded: !loading, three: [0, 1, 2],
+      tx: [{ t: 'Ikeja Electric', s: '17:42', a: '−₦15,000', d: '0s' }, { t: 'MTN Airtime', s: '09:10', a: '−₦1,000', d: '.05s' }, { t: 'Wallet top-up', s: 'Yesterday', a: '+₦30,000', d: '.1s' }],
+      reload: () => { clearTimeout(this.tl); this.setState({ loading: true }); this.tl = setTimeout(() => this.setState({ loading: false }), 1600); }
+    };
+  }
+}
+</script>
+</body>
+</html>

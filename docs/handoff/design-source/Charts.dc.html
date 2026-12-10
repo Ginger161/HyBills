@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chart options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.col2{display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.seg{transition:background-color .18s ease-out,opacity .18s ease-out}
+.pill{transition:background-color .2s,color .2s}
+.tap{transition:transform .12s ease-out}.tap:active{transform:scale(.96)}
+.card{width:390px;box-sizing:border-box;border-radius:22px;background:#0C1913;border:1px solid #1B2E24;padding:20px;display:flex;flex-direction:column;gap:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:1266px;height:560px;box-sizing:border-box;background:#06100C;color:#E9F1ED;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:24px;display:flex;gap:24px;align-items:flex-start">
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font-size:15px;font-weight:600">A. Still chart, live interaction <span style="font-size:12px;color:#8AE2B9;font-weight:600;margin-left:6px">My pick</span></span>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#94A79D">{{aLabel}}</span>
+<div style="display:flex;font-size:26px;font-weight:600;letter-spacing:-.5px;height:32px;line-height:32px;overflow:hidden"><span>₦</span><sc-for list="{{aOdo}}" as="d" hint-placeholder-count="7"><sc-if value="{{d.num}}" hint-placeholder-val="{{ true }}"><span style="height:32px;overflow:hidden;display:inline-block;opacity:{{d.o}}"><span class="col2" style="transform:translateY({{d.y}})"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></sc-if><sc-if value="{{d.sep}}" hint-placeholder-val="{{ false }}"><span>,</span></sc-if></sc-for></div>
+<span style="font-size:12px;color:#94A79D">{{aSub}}</span></div>
+<div style="display:flex;padding:3px;border-radius:10px;background:#06100C;gap:2px"><sc-for list="{{ranges}}" as="r" hint-placeholder-count="2"><button onClick="{{r.go}}" class="pill" style="height:30px;padding:0 10px;border-radius:8px;border:0;background:{{r.bg}};color:{{r.fg}};font:600 12px 'Schibsted Grotesk',sans-serif;cursor:pointer">{{r.l}}</button></sc-for></div>
+</div>
+<div onPointerDown="{{aDown}}" onPointerMove="{{aMove}}" onPointerUp="{{aUp}}" onPointerLeave="{{aUp}}" onPointerCancel="{{aUp}}" style="touch-action:none;cursor:ew-resize;line-height:0">
+<svg width="100%" viewBox="0 0 350 150" role="img" aria-label="Sales chart">
+<defs><linearGradient id="aFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8AE2B9" stop-opacity=".18"></stop><stop offset="1" stop-color="#8AE2B9" stop-opacity="0"></stop></linearGradient></defs>
+<line x1="0" y1="128" x2="350" y2="128" stroke="#1B2E24"></line>
+<path d="{{aArea}}" fill="url(#aFill)"></path>
+<path d="{{aLine}}" fill="none" stroke="#8AE2B9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
+<line x1="{{aX}}" y1="8" x2="{{aX}}" y2="128" stroke="#E9F1ED" stroke-opacity="{{aCurO}}" stroke-width="1"></line>
+<circle cx="{{aX}}" cy="{{aY}}" r="5" fill="#06100C" stroke="#8AE2B9" stroke-width="2" opacity="{{aCurO}}"></circle>
+<sc-for list="{{aTicks}}" as="t" hint-placeholder-count="3"><text x="{{t.x}}" y="146" text-anchor="{{t.a}}" font-size="11" font-family="Schibsted Grotesk, sans-serif" fill="#6F8378">{{t.t}}</text></sc-for>
+</svg></div>
+<span style="font-size:12px;color:#6F8378;line-height:1.5">Nothing plays on open. Switch 7D and 30D and the line reshapes itself. Drag to read any day.</span>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font-size:15px;font-weight:600">B. Layered ribbons, from the logo's wave</span>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#94A79D">{{bLabel}}</span>
+<div style="display:flex;font-size:26px;font-weight:600;letter-spacing:-.5px;height:32px;line-height:32px;overflow:hidden"><span>₦</span><sc-for list="{{bOdo}}" as="d" hint-placeholder-count="7"><sc-if value="{{d.num}}" hint-placeholder-val="{{ true }}"><span style="height:32px;overflow:hidden;display:inline-block;opacity:{{d.o}}"><span class="col2" style="transform:translateY({{d.y}})"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></sc-if><sc-if value="{{d.sep}}" hint-placeholder-val="{{ false }}"><span>,</span></sc-if></sc-for></div>
+<span style="font-size:12px;color:#94A79D">{{bSub}}</span></div>
+<button onClick="{{bReplay}}" class="tap" style="height:32px;padding:0 12px;border-radius:10px;border:0;background:#13251C;color:#E9F1ED;font:600 12px 'Schibsted Grotesk',sans-serif;cursor:pointer">Replay</button>
+</div>
+<div onPointerDown="{{bDown}}" onPointerMove="{{bMove}}" onPointerUp="{{bUp}}" onPointerLeave="{{bUp}}" onPointerCancel="{{bUp}}" style="touch-action:none;cursor:ew-resize;line-height:0">
+<svg width="100%" viewBox="0 0 350 150" role="img" aria-label="This week against last week">
+<defs>
+<linearGradient id="bTop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2F7560"></stop><stop offset="1" stop-color="#4E9E82"></stop></linearGradient>
+<clipPath id="bSweep"><polygon points="{{bPoly}}"></polygon></clipPath>
+</defs>
+<g clip-path="url(#bSweep)">
+<path d="{{bPrevArea}}" fill="#12352B"></path>
+<path d="{{bArea}}" fill="url(#bTop)" fill-opacity=".85"></path>
+<path d="{{bLine}}" fill="none" stroke="#8AE2B9" stroke-width="1.6" stroke-opacity=".9"></path>
+</g>
+<line x1="{{bX}}" y1="8" x2="{{bX}}" y2="128" stroke="#E9F1ED" stroke-opacity="{{bCurO}}" stroke-width="1"></line>
+<sc-for list="{{wTicks}}" as="t" hint-placeholder-count="7"><text x="{{t.x}}" y="146" text-anchor="{{t.a}}" font-size="11" font-family="Schibsted Grotesk, sans-serif" fill="{{t.c}}">{{t.t}}</text></sc-for>
+</svg></div>
+<span style="font-size:12px;color:#6F8378;line-height:1.5">This week sits over last week like the two ribbons in the logo. It sweeps in on the logo's diagonal, once.</span>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font-size:15px;font-weight:600">C. Tally columns</span>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#94A79D">{{cLabel}}</span>
+<div style="display:flex;font-size:26px;font-weight:600;letter-spacing:-.5px;height:32px;line-height:32px;overflow:hidden"><span>₦</span><sc-for list="{{cOdo}}" as="d" hint-placeholder-count="7"><sc-if value="{{d.num}}" hint-placeholder-val="{{ true }}"><span style="height:32px;overflow:hidden;display:inline-block;opacity:{{d.o}}"><span class="col2" style="transform:translateY({{d.y}})"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></sc-if><sc-if value="{{d.sep}}" hint-placeholder-val="{{ false }}"><span>,</span></sc-if></sc-for></div>
+<span style="font-size:12px;color:#94A79D">{{cSub}}</span></div>
+<div style="display:flex;padding:3px;border-radius:10px;background:#06100C;gap:2px"><sc-for list="{{weeks}}" as="r" hint-placeholder-count="2"><button onClick="{{r.go}}" class="pill" style="height:30px;padding:0 10px;border-radius:8px;border:0;background:{{r.bg}};color:{{r.fg}};font:600 12px 'Schibsted Grotesk',sans-serif;cursor:pointer">{{r.l}}</button></sc-for></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;height:150px;align-items:end">
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="7">
+<button onPointerEnter="{{c.hover}}" onPointerDown="{{c.hover}}" onPointerLeave="{{cLeave}}" style="border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:3px;height:100%;justify-content:flex-end;cursor:pointer">
+<sc-for list="{{c.segs}}" as="s" hint-placeholder-count="16"><span class="seg" style="height:4px;border-radius:2px;background:{{s.bg}};transition-delay:{{s.d}}"></span></sc-for>
+<span style="font-size:11px;color:{{c.lc}};text-align:center;margin-top:6px;font-family:'Schibsted Grotesk',sans-serif">{{c.l}}</span>
+</button>
+</sc-for>
+</div>
+<span style="font-size:12px;color:#6F8378;line-height:1.5">Each tick is ₦2,000 of sales. Switch weeks and ticks switch on and off from the bottom up. Point at a day to read it.</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1266,"height":560}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.d30 = [14,11,16,9,13,18,21,12,15,17,10,19,22,16,13,20,24,18,14,19,23,17,12,18,9,22,31,26,24.3,0].slice(0, 29).map(v => v * 1000);
+    this.d30.push(24300);
+    this.w = [12000, 18000, 9000, 22000, 31000, 26000, 24300];
+    this.pw = [10000, 14000, 11000, 15000, 20000, 24000, 18000];
+    this.state = { range: 7, m: this.expand(this.w), aScrub: null, sweep: 1, bScrub: null, wk: 0, cDay: null };
+  }
+  componentDidMount(){ this.bPlay(); }
+  componentWillUnmount(){ cancelAnimationFrame(this.ra); cancelAnimationFrame(this.rb); }
+  expand(arr){ const n = 30, out = []; for (let i = 0; i < n; i++) { const t = i * (arr.length - 1) / (n - 1), k = Math.floor(t), f = t - k; out.push(arr[k] + ((arr[Math.min(k + 1, arr.length - 1)] - arr[k]) * f)); } return out; }
+  path(vals, W, top, bot, max){
+    const P = vals.map((v, i) => [i * W / (vals.length - 1), top + (1 - v / max) * (bot - top)]);
+    let d = 'M' + P[0][0].toFixed(1) + ' ' + P[0][1].toFixed(1);
+    for (let i = 0; i < P.length - 1; i++) {
+      const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || P[i + 1];
+      d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+    }
+    return { d, P };
+  }
+  morph(to){
+    cancelAnimationFrame(this.ra);
+    const from = this.state.m.slice(), target = to === 7 ? this.expand(this.w) : this.d30.slice();
+    const t0 = performance.now(), dur = 650;
+    const ease = (x) => 1 - Math.pow(1 - x, 4);
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = ease(k);
+      this.setState({ m: from.map((v, i) => v + (target[i] - v) * e) });
+      if (k < 1) this.ra = requestAnimationFrame(step);
+    };
+    this.setState({ range: to }); this.ra = requestAnimationFrame(step);
+  }
+  bPlay(){
+    cancelAnimationFrame(this.rb);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ sweep: 1 }); return; }
+    const t0 = performance.now() + 150, dur = 1000;
+    const io = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const step = (now) => { const k = Math.max(0, Math.min(1, (now - t0) / dur)); this.setState({ sweep: io(k) }); if (k < 1) this.rb = requestAnimationFrame(step); };
+    this.setState({ sweep: 0 }); this.rb = requestAnimationFrame(step);
+  }
+  roll(num){ const s6 = String(Math.round(num)).padStart(6, '0').split(''); let lead = true; const o = [];
+    s6.forEach((ch, i) => { if (ch !== '0') lead = false; o.push({ num: true, y: (-Number(ch) * 32) + 'px', o: (lead && i < 5) ? '0' : '1' }); if (i === 2) o.push({ num: false, sep: true }); }); return o; }
+  renderVals() {
+    const { range, m, aScrub, sweep, bScrub, wk, cDay } = this.state;
+    const W = 350, days = ['Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed'];
+    const fmt = (v) => v.toLocaleString('en-NG');
+    const sum = (a) => a.reduce((x, y) => x + y, 0);
+    const xOf = (e) => { const r = e.currentTarget.getBoundingClientRect(); return Math.max(0, Math.min(W, (e.clientX - r.left) * W / r.width)); };
+    const A = this.path(m, W, 12, 124, 34000);
+    const n = range === 7 ? 7 : 30;
+    const ai = aScrub == null ? null : Math.round(aScrub / (W / (n - 1)));
+    const aVal = ai == null ? (range === 7 ? sum(this.w) : sum(this.d30)) : (range === 7 ? this.w[ai] : this.d30[ai]);
+    const aPx = ai == null ? 0 : ai * W / (n - 1);
+    const aPy = ai == null ? 0 : A.P[Math.round(ai * 29 / (n - 1))][1];
+    const B = this.path(this.w, W, 12, 124, 34000), BP = this.path(this.pw, W, 12, 124, 34000);
+    const bi = bScrub == null ? null : Math.round(bScrub / (W / 6));
+    const sx = -60 + sweep * (W + 120);
+    const cur = wk === 0 ? this.w : this.pw;
+    const cols = cur.map((v, i) => {
+      const on = Math.round(v / 2000), hot = cDay === i, today = wk === 0 && i === 6;
+      const segs = []; for (let k = 15; k >= 0; k--) segs.push({ bg: k < on ? (hot ? '#E9F1ED' : (today ? '#8AE2B9' : '#2F7560')) : '#0F2019', d: (k * 14) + 'ms' });
+      return { segs, l: days[i], lc: hot || today ? '#8AE2B9' : '#6F8378', hover: () => this.setState({ cDay: i }) };
+    });
+    return {
+      aLabel: ai == null ? (range === 7 ? 'Sales, last 7 days' : 'Sales, last 30 days') : (range === 7 ? days[ai] : (30 - ai === 1 ? 'Today' : (30 - ai - 1) + ' days ago')),
+      aOdo: this.roll(aVal), aSub: ai == null ? '+27% on the period before' : 'Drag to read other days',
+      aLine: A.d, aArea: A.d + ' L350 124 L0 124 Z', aX: aPx.toFixed(1), aY: aPy.toFixed(1), aCurO: ai == null ? '0' : '1',
+      aTicks: range === 7 ? [{ t: 'Thu', x: 0, a: 'start' }, { t: 'Mon', x: (4 * W / 6).toFixed(1), a: 'middle' }, { t: 'Wed', x: W, a: 'end' }] : [{ t: '11 Nov', x: 0, a: 'start' }, { t: '25 Nov', x: (W / 2).toFixed(1), a: 'middle' }, { t: 'Today', x: W, a: 'end' }],
+      ranges: [7, 30].map(r => ({ l: r + 'D', bg: range === r ? '#13251C' : 'transparent', fg: range === r ? '#E9F1ED' : '#6F8378', go: () => range !== r && this.morph(r) })),
+      aDown: (e) => { this.ad = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} this.setState({ aScrub: xOf(e) }); },
+      aMove: (e) => { if (this.ad) this.setState({ aScrub: xOf(e) }); },
+      aUp: () => { if (!this.ad) return; this.ad = false; this.setState({ aScrub: null }); },
+      bLabel: bi == null ? 'This week against last week' : days[bi], bOdo: this.roll(bi == null ? sum(this.w) : this.w[bi]),
+      bSub: bi == null ? 'Last week ₦' + fmt(sum(this.pw)) : 'Last week ₦' + fmt(this.pw[bi]),
+      bLine: B.d, bArea: B.d + ' L350 124 L0 124 Z', bPrevArea: BP.d + ' L350 124 L0 124 Z',
+      bPoly: '-80,0 ' + (sx + 50).toFixed(1) + ',0 ' + (sx - 10).toFixed(1) + ',150 -80,150',
+      bX: bi == null ? '0' : (bi * W / 6).toFixed(1), bCurO: bi == null ? '0' : '.6',
+      wTicks: days.map((t, i) => ({ t, x: (i * W / 6).toFixed(1), a: i === 0 ? 'start' : (i === 6 ? 'end' : 'middle'), c: bi === i ? '#8AE2B9' : '#6F8378' })),
+      bReplay: () => this.bPlay(),
+      bDown: (e) => { this.bd = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} this.setState({ bScrub: xOf(e) }); },
+      bMove: (e) => { if (this.bd) this.setState({ bScrub: xOf(e) }); },
+      bUp: () => { if (!this.bd) return; this.bd = false; this.setState({ bScrub: null }); },
+      cols, cLeave: () => this.setState({ cDay: null }),
+      cLabel: cDay == null ? (wk === 0 ? 'This week' : 'Last week') : days[cDay] + (wk === 0 ? '' : ', last week'),
+      cOdo: this.roll(cDay == null ? sum(cur) : cur[cDay]),
+      cSub: cDay == null ? (wk === 0 ? '+27% on last week' : 'Total for the week') : Math.round(cur[cDay] / 2000) + ' ticks',
+      weeks: ['This week', 'Last week'].map((l, i) => ({ l, bg: wk === i ? '#13251C' : 'transparent', fg: wk === i ? '#E9F1ED' : '#6F8378', go: () => this.setState({ wk: i, cDay: null }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

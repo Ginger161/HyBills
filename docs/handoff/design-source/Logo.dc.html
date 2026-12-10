@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HyBills mark in motion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.mode{transition:background .2s,color .2s,border-color .2s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:1200px;height:800px;box-sizing:border-box;background:#07120E;color:#EAF2EE;font-family:Manrope,system-ui,sans-serif;padding:44px 48px;display:flex;flex-direction:column;gap:28px">
+
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-size:40px;font-weight:800;letter-spacing:-1px;line-height:1.05">The mark, in motion</h1>
+<p style="margin:0;font-size:16px;color:#8FA39A;max-width:620px">The plane is the moving part. Its orbit becomes the app's loading and success states, so the motion comes from the brand rather than a stock fade.</p>
+</div>
+<div style="display:flex;gap:8px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+<button onClick="{{m.pick}}" class="mode" style="height:44px;padding:0 18px;border-radius:22px;border:1px solid {{m.border}};background:{{m.bg}};color:{{m.fg}};font:700 14px Manrope,sans-serif;cursor:pointer">{{m.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="flex:1;display:flex;gap:28px;min-height:0">
+<div style="flex:1;border-radius:28px;background:#0B1813;border:1px solid #1E3329;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;position:relative;overflow:hidden">
+<svg width="620" height="404" viewBox="0 0 400 260" role="img" aria-label="HyBills logo animation">
+<defs>
+<linearGradient id="stemG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8BE6BC"></stop><stop offset="1" stop-color="#168A61"></stop></linearGradient>
+<linearGradient id="waveG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1B4A3B"></stop><stop offset=".6" stop-color="#2F7560"></stop><stop offset="1" stop-color="#4E9E82"></stop></linearGradient>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="260"><rect x="0" y="0" width="400" height="260" fill="#fff"></rect><path d="M112 206 C150 162 190 150 215 140 C240 130 258 108 276 88 C266 122 244 144 220 156 C190 170 152 178 112 206 Z" fill="#000" stroke="#000" stroke-width="9"></path></mask>
+<clipPath id="backHalf" clipPathUnits="userSpaceOnUse"><rect x="-200" y="-90" width="400" height="90"></rect></clipPath>
+<clipPath id="frontHalf" clipPathUnits="userSpaceOnUse"><rect x="-200" y="0" width="400" height="90"></rect></clipPath>
+<clipPath id="sweep" clipPathUnits="userSpaceOnUse"><rect x="100" y="60" width="{{waveW}}" height="170"></rect></clipPath>
+</defs>
+
+<g transform="translate(200 140) rotate(-12)">
+<ellipse cx="0" cy="0" rx="175" ry="52" fill="none" stroke="#8AE2B9" stroke-opacity="{{ghost}}" stroke-width="1.2" clip-path="url(#backHalf)"></ellipse>
+<ellipse cx="0" cy="0" rx="175" ry="52" fill="none" stroke="#8AE2B9" stroke-width="2.4" stroke-linecap="round" pathLength="1" stroke-dasharray="{{dash}}" stroke-dashoffset="{{offset}}" clip-path="url(#backHalf)"></ellipse>
+</g>
+<sc-if value="{{planeBack}}" hint-placeholder-val="{{ false }}">
+<g transform="{{planeT}}" opacity="{{planeO}}"><path d="M15 0 C15 -2.4 10 -3.2 -10 -2.4 L-14 0 L-10 2.4 C10 3.2 15 2.4 15 0 Z M3 -2 L-4 -14 L-8 -14 L-4 -2 Z M3 2 L-4 14 L-8 14 L-4 2 Z M-9 -2 L-13 -7 L-16 -7 L-13 -1 Z M-9 2 L-13 7 L-16 7 L-13 1 Z" fill="#EAF2EE"></path><rect x="-1" y="-2.6" width="3" height="5.2" fill="#8AE2B9"></rect></g>
+</sc-if>
+
+<g mask="url(#cut)" opacity="{{stemO}}" transform="{{stemT}}">
+<path d="M170 40 L170 222 C146 222 128 192 128 131 C128 70 146 40 170 40 Z" fill="url(#stemG)" stroke="#0A2A20" stroke-width="2"></path>
+<rect x="192" y="40" width="38" height="182" rx="2" fill="url(#stemG)" stroke="#0A2A20" stroke-width="2"></rect>
+</g>
+
+<g clip-path="url(#sweep)">
+<path d="M112 206 C150 162 190 150 215 140 C240 130 258 108 276 88 C266 122 244 144 220 156 C190 170 152 178 112 206 Z" fill="url(#waveG)" stroke="#0A2A20" stroke-width="1.5"></path>
+<path d="M128 194 C162 172 198 162 224 150 C246 140 262 124 270 108 C262 132 242 150 224 160 C198 172 162 180 128 194 Z" fill="#12352B"></path>
+<path d="M114 204 C152 162 192 150 216 141 C240 131 258 110 274 91" fill="none" stroke="#8AE2B9" stroke-opacity=".55" stroke-width="1.2"></path>
+</g>
+
+<g transform="translate(200 140) rotate(-12)">
+<ellipse cx="0" cy="0" rx="175" ry="52" fill="none" stroke="#8AE2B9" stroke-opacity="{{ghost}}" stroke-width="1.2" clip-path="url(#frontHalf)"></ellipse>
+<ellipse cx="0" cy="0" rx="175" ry="52" fill="none" stroke="#8AE2B9" stroke-width="2.4" stroke-linecap="round" pathLength="1" stroke-dasharray="{{dash}}" stroke-dashoffset="{{offset}}" clip-path="url(#frontHalf)"></ellipse>
+<ellipse cx="0" cy="0" rx="175" ry="52" fill="none" stroke="#8AE2B9" stroke-opacity="{{glow}}" stroke-width="7"></ellipse>
+</g>
+<sc-if value="{{planeFront}}" hint-placeholder-val="{{ true }}">
+<g transform="{{planeT}}" opacity="{{planeO}}"><path d="M15 0 C15 -2.4 10 -3.2 -10 -2.4 L-14 0 L-10 2.4 C10 3.2 15 2.4 15 0 Z M3 -2 L-4 -14 L-8 -14 L-4 -2 Z M3 2 L-4 14 L-8 14 L-4 2 Z M-9 -2 L-13 -7 L-16 -7 L-13 -1 Z M-9 2 L-13 7 L-16 7 L-13 1 Z" fill="#EAF2EE"></path><rect x="-1" y="-2.6" width="3" height="5.2" fill="#8AE2B9"></rect></g>
+</sc-if>
+</svg>
+<p style="margin:0;max-width:560px;text-align:center;font-size:15px;line-height:1.5;color:#A9BDB4;min-height:46px">{{caption}}</p>
+<button onClick="{{replay}}" style="position:absolute;top:18px;right:18px;height:36px;padding:0 14px;border-radius:18px;border:1px solid #1E3329;background:transparent;color:#EAF2EE;font:600 12px Manrope,sans-serif;cursor:pointer">Replay</button>
+</div>
+
+<div style="width:360px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:13px;font-weight:700;color:#8FA39A">The logo, taken apart</span>
+
+<div style="display:flex;gap:14px;align-items:center;padding:12px;border-radius:18px;background:#0F1E18;border:1px solid #1E3329">
+<svg width="72" height="72" viewBox="118 30 122 202" aria-hidden="true"><path d="M170 40 L170 222 C146 222 128 192 128 131 C128 70 146 40 170 40 Z" fill="#3FB386"></path><rect x="192" y="40" width="38" height="182" rx="2" fill="#3FB386"></rect></svg>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:800">Stems</span><span style="font-size:13px;color:#A9BDB4;line-height:1.4">The H. Structure and trust. Rises once on launch, then stays still.</span></div>
+</div>
+
+<div style="display:flex;gap:14px;align-items:center;padding:12px;border-radius:18px;background:#0F1E18;border:1px solid #1E3329">
+<svg width="72" height="72" viewBox="104 80 180 134" aria-hidden="true"><path d="M112 206 C150 162 190 150 215 140 C240 130 258 108 276 88 C266 122 244 144 220 156 C190 170 152 178 112 206 Z" fill="#2F7560"></path><path d="M114 204 C152 162 192 150 216 141 C240 131 258 110 274 91" fill="none" stroke="#8AE2B9" stroke-width="2"></path></svg>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:800">Wave</span><span style="font-size:13px;color:#A9BDB4;line-height:1.4">Money in motion. Sweeps through left to right, the same direction money moves in the app.</span></div>
+</div>
+
+<div style="display:flex;gap:14px;align-items:center;padding:12px;border-radius:18px;background:#0F1E18;border:1px solid #2A4538">
+<svg width="72" height="72" viewBox="20 60 360 160" aria-hidden="true"><ellipse cx="200" cy="140" rx="175" ry="52" fill="none" stroke="#8AE2B9" stroke-width="6" transform="rotate(-12 200 140)"></ellipse></svg>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:800">Orbit <span style="font-size:11px;font-weight:700;color:#07120E;background:#8AE2B9;border-radius:6px;padding:2px 6px;margin-left:4px">Animated</span></span><span style="font-size:13px;color:#A9BDB4;line-height:1.4">The route. Drawn as the plane's trail, so it only exists where the plane has flown.</span></div>
+</div>
+
+<div style="display:flex;gap:14px;align-items:center;padding:12px;border-radius:18px;background:#0F1E18;border:1px solid #2A4538">
+<svg width="72" height="72" viewBox="-20 -20 40 40" aria-hidden="true"><g transform="rotate(-60)"><path d="M15 0 C15 -2.4 10 -3.2 -10 -2.4 L-14 0 L-10 2.4 C10 3.2 15 2.4 15 0 Z M3 -2 L-4 -14 L-8 -14 L-4 -2 Z M3 2 L-4 14 L-8 14 L-4 2 Z M-9 -2 L-13 -7 L-16 -7 L-13 -1 Z M-9 2 L-13 7 L-16 7 L-13 1 Z" fill="#EAF2EE"></path><rect x="-1" y="-2.6" width="3" height="5.2" fill="#8AE2B9"></rect></g></svg>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:800">Plane <span style="font-size:11px;font-weight:700;color:#07120E;background:#8AE2B9;border-radius:6px;padding:2px 6px;margin-left:4px">Animated</span></span><span style="font-size:13px;color:#A9BDB4;line-height:1.4">The traveller. It flies the orbit, passes behind the H and in front of it, and lands where it sits in the logo.</span></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":800}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { mode: 'intro', s: 0, w: 0, p: 0, glow: 0 }; }
+  componentDidMount(){ this.start('intro'); }
+  componentWillUnmount(){ cancelAnimationFrame(this.raf); }
+  start(mode){
+    cancelAnimationFrame(this.raf);
+    this.mode = mode; this.t0 = performance.now();
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ mode, s: 1, w: 1, p: mode === 'loading' ? 0.25 : 1, glow: 0 }); return; }
+    const c = (x) => Math.max(0, Math.min(1, x));
+    const out = (x) => 1 - Math.pow(1 - x, 3);
+    const io = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const tick = (now) => {
+      const e = now - this.t0; let st, more = true;
+      if (mode === 'intro') {
+        st = { s: out(c(e / 550)), w: io(c((e - 350) / 650)), p: io(c((e - 850) / 1500)), glow: 0 };
+        more = e < 2400;
+      } else if (mode === 'loading') {
+        st = { s: 1, w: 1, p: (e / 1600) % 1, glow: 0 };
+      } else {
+        st = { s: 1, w: 1, p: io(c(e / 900)), glow: e > 900 ? 0.45 * (1 - c((e - 900) / 700)) : 0 };
+        more = e < 1650;
+      }
+      this.setState({ mode, ...st });
+      if (more) this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  renderVals() {
+    const { mode, s, w, p, glow } = this.state;
+    const th = -12 * Math.PI / 180, rx = 175, ry = 52, cx = 200, cy = 140;
+    const a = -2 * Math.PI * p;
+    const lx = rx * Math.cos(a), ly = ry * Math.sin(a);
+    const x = cx + lx * Math.cos(th) - ly * Math.sin(th);
+    const y = cy + lx * Math.sin(th) + ly * Math.cos(th);
+    const dx0 = rx * Math.sin(a), dy0 = -ry * Math.cos(a);
+    const dx = dx0 * Math.cos(th) - dy0 * Math.sin(th), dy = dx0 * Math.sin(th) + dy0 * Math.cos(th);
+    const deg = Math.atan2(dy, dx) * 180 / Math.PI;
+    const front = Math.sin(a) > 0.02;
+    const f = ((1 - p) % 1 + 1) % 1;
+    let dash, offset;
+    if (mode === 'loading') { dash = '0.28 0.72'; offset = String(-f); }
+    else { dash = p + ' ' + (1 - p + 0.0001); offset = String(p - 1); }
+    const caps = {
+      intro: 'App launch. The H stands up, the wave flows through, then the plane flies its route once and lands where it sits in the logo.',
+      loading: 'Waiting on a provider. Only the plane moves, circling with a short trail. Everything else holds still.',
+      success: 'Payment confirmed. One quick lap, the ring closes behind it and glows once.'
+    };
+    const mk = (id, label) => ({ label, bg: mode === id ? '#8AE2B9' : 'transparent', fg: mode === id ? '#07120E' : '#EAF2EE', border: mode === id ? '#8AE2B9' : '#2A4538', pick: () => this.start(id) });
+    return {
+      modes: [mk('intro', 'Intro'), mk('loading', 'Loading'), mk('success', 'Payment success')],
+      planeT: 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + deg.toFixed(1) + ') scale(1.1)',
+      planeO: (mode === 'intro' && p < 0.001) ? 0 : 1,
+      planeFront: front, planeBack: !front,
+      dash, offset,
+      ghost: mode === 'loading' ? 0.18 : 0,
+      glow: glow.toFixed(3),
+      waveW: (w * 190).toFixed(1),
+      stemO: s.toFixed(3),
+      stemT: 'translate(0 ' + ((1 - s) * 22).toFixed(1) + ')',
+      caption: caps[mode],
+      replay: () => this.start(mode)
+    };
+  }
+}
+</script>
+</body>
+</html>

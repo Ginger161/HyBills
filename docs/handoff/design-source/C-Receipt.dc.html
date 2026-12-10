@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deep Green receipt</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.tap{transition:transform .12s ease-out}.tap:active{transform:scale(.98)}
+@keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes breathe{0%,100%{opacity:.45}50%{opacity:.8}}
+.sweep{animation:sweep .7s cubic-bezier(.4,0,.2,1) both}
+.skel{background:#13251C;border-radius:6px;animation:breathe 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#06100C;color:#E9F1ED;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;padding:16px 20px 24px;overflow:hidden">
+
+<div style="display:flex;align-items:center;justify-content:space-between;height:44px">
+<a href="C-Home.dc.html" aria-label="Close receipt" class="tap" style="width:44px;height:44px;margin-left:-10px;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9F1ED" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<span style="font-size:15px;font-weight:600">Electricity</span>
+<button onClick="{{replay}}" style="height:44px;margin-right:-6px;padding:0 6px;border:0;background:transparent;color:#94A79D;font:500 13px 'Schibsted Grotesk',sans-serif;cursor:pointer">Replay</button>
+</div>
+
+<div style="display:flex;flex-direction:column;align-items:center;margin-top:12px">
+<dc-import name="Mark" mode="{{markMode}}" token="{{runId}}" width="168" hint-size="168px,109px"></dc-import>
+<span style="margin-top:12px;font-size:14px;color:{{statusColor}};height:20px">{{status}}</span>
+<span style="margin-top:10px;font-size:40px;font-weight:600;letter-spacing:-1.2px;line-height:1.1">₦15,000<span style="color:#6F8378">.00</span></span>
+<span style="margin-top:6px;font-size:13px;color:#94A79D">Ikeja Electric · Prepaid · Meter 4501 2877 309</span>
+</div>
+
+<div style="margin-top:24px;border-radius:18px;background:#0C1913;border:1px solid #1B2E24;padding:14px 14px 14px 16px;display:flex;align-items:center;gap:12px">
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;min-width:0">
+<span style="font-size:12px;color:#94A79D">Your token</span>
+<sc-if value="{{waiting}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:8px;height:26px;align-items:center"><span class="skel" style="width:44px;height:16px"></span><span class="skel" style="width:44px;height:16px"></span><span class="skel" style="width:44px;height:16px"></span><span class="skel" style="width:44px;height:16px"></span><span class="skel" style="width:44px;height:16px"></span></div>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ true }}">
+<span class="sweep" style="font-size:17px;font-weight:600;letter-spacing:.2px;height:26px;line-height:26px;white-space:nowrap">4821 0937 5520 1164 0082</span>
+</sc-if>
+</div>
+<button onClick="{{copy}}" disabled="{{waiting}}" aria-label="Copy token" class="tap" style="height:40px;min-width:76px;padding:0 12px;border-radius:12px;border:0;background:{{copyBg}};color:{{copyFg}};font:600 13px 'Schibsted Grotesk',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{copyIcon}}"></path></svg>{{copyText}}</button>
+</div>
+
+<div style="margin-top:12px;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;height:44px;border-bottom:1px solid #13251C;font-size:14px"><span style="color:#94A79D">Units</span>
+<sc-if value="{{waiting}}" hint-placeholder-val="{{ false }}"><span class="skel" style="width:70px;height:14px"></span></sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ true }}"><span class="sweep" style="font-weight:500">98.2 kWh</span></sc-if>
+</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<div style="display:flex;justify-content:space-between;align-items:center;height:44px;border-bottom:1px solid #13251C;font-size:14px"><span style="color:#94A79D">{{r.k}}</span><span style="font-weight:500">{{r.v}}</span></div>
+</sc-for>
+</div>
+<span style="margin-top:10px;font-size:12px;color:#6F8378">Sample data for review</span>
+
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;gap:10px">
+<button class="tap" style="flex:1;height:50px;border-radius:14px;border:0;background:#13251C;color:#E9F1ED;font:600 15px 'Schibsted Grotesk',sans-serif;cursor:pointer">Share receipt</button>
+<a href="C-Home.dc.html" class="tap" style="flex:1;height:50px;border-radius:14px;background:#8AE2B9;color:#06100C;font:600 15px 'Schibsted Grotesk',sans-serif;display:flex;align-items:center;justify-content:center">Done</a>
+</div>
+<a href="#" style="align-self:center;height:36px;display:flex;align-items:center;font-size:13px;color:#94A79D">Report a problem</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { phase: 'processing', runId: 1, copied: false }; }
+  componentDidMount(){ this.begin(); }
+  componentWillUnmount(){ clearTimeout(this.tm); clearTimeout(this.tc); }
+  begin(){
+    clearTimeout(this.tm);
+    this.tm = setTimeout(() => this.setState({ phase: 'done' }), 1800);
+  }
+  renderVals() {
+    const { phase, runId, copied } = this.state;
+    const done = phase === 'done';
+    const rows = [['Fee', '₦100.00'], ['Total debited', '₦15,100.00'], ['Date', '10 Dec 2026, 17:42'], ['Reference', 'HB-7781-ZQ4']].map(r => ({ k: r[0], v: r[1] }));
+    return {
+      rows, runId, done, waiting: !done,
+      markMode: done ? 'success' : 'loading',
+      status: done ? 'Payment complete' : 'Confirming with Ikeja Electric',
+      statusColor: done ? '#8AE2B9' : '#94A79D',
+      copyText: copied ? 'Copied' : 'Copy',
+      copyIcon: copied ? 'M5 12.5l4.5 4.5L19 7.5' : 'M9 9h11v11H9zM5 15V4h11',
+      copyBg: done ? (copied ? '#8AE2B9' : '#13251C') : '#0F1F18',
+      copyFg: done ? (copied ? '#06100C' : '#E9F1ED') : '#4E6157',
+      copy: () => {
+        if (!done) return;
+        try { navigator.clipboard && navigator.clipboard.writeText('48210937552011640082').catch(() => {}); } catch (e) {}
+        clearTimeout(this.tc);
+        this.setState({ copied: true });
+        this.tc = setTimeout(() => this.setState({ copied: false }), 1600);
+      },
+      replay: () => { this.setState({ phase: 'processing', runId: runId + 1, copied: false }); this.begin(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

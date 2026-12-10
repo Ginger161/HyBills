@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion: pay flow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes digitIn{from{transform:translateY(45%);opacity:0}to{transform:none;opacity:1}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@keyframes shake2{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.dg{display:inline-block;animation:digitIn .28s cubic-bezier(.2,.8,.2,1) both}
+.amt{transition:font-size .22s cubic-bezier(.2,.8,.2,1)}
+.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97) both}
+.shake2{animation:shake2 .42s cubic-bezier(.36,.07,.19,.97) both}
+.rise{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.key{transition:background-color .12s ease-out,transform .12s ease-out}.key:active{background:#13251C;transform:scale(.96)}
+.col{display:flex;flex-direction:column;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#06100C;color:#E9F1ED;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;padding:16px 20px 24px;overflow:hidden;user-select:none">
+<div style="display:flex;align-items:center;justify-content:space-between;height:44px">
+<span style="width:44px"></span>
+<span style="font-size:15px;font-weight:600">Pay Ikeja Electric</span>
+<button onClick="{{reset}}" style="height:44px;padding:0 4px;border:0;background:transparent;color:#94A79D;font:500 13px 'Schibsted Grotesk',sans-serif;cursor:pointer">Replay</button>
+</div>
+<span style="align-self:center;font-size:13px;color:#94A79D;margin-top:2px">Meter 4501 2877 309 · Adebayo T.</span>
+
+<sc-if value="{{entering}}" hint-placeholder-val="{{ true }}">
+<div style="height:120px;display:flex;align-items:center;justify-content:center;margin-top:18px">
+<div class="{{shakeCls}}" style="display:flex;align-items:baseline">
+<span class="amt" style="font-size:{{fs}};font-weight:600;letter-spacing:-1.5px;color:{{amtColor}}">₦</span>
+<sc-for list="{{chars}}" as="c" hint-placeholder-count="5"><span class="dg amt" style="font-size:{{fs}};font-weight:600;letter-spacing:-1.5px;color:{{amtColor}}">{{c}}</span></sc-for>
+</div>
+</div>
+<span style="align-self:center;height:20px;font-size:13px;color:{{noteColor}}">{{note}}</span>
+<div style="display:flex;justify-content:center;gap:8px;margin-top:14px">
+<sc-for list="{{chips}}" as="q" hint-placeholder-count="3"><button onClick="{{q.pick}}" class="key" style="height:36px;padding:0 14px;border-radius:18px;border:1px solid #1B2E24;background:transparent;color:#E9F1ED;font:500 13px 'Schibsted Grotesk',sans-serif;cursor:pointer">{{q.label}}</button></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:18px">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="12"><button onClick="{{k.press}}" aria-label="{{k.aria}}" class="key" style="height:60px;border-radius:16px;border:0;background:transparent;color:#E9F1ED;font:500 24px 'Schibsted Grotesk',sans-serif;cursor:pointer">{{k.label}}</button></sc-for>
+</div>
+<div onPointerDown="{{kDown}}" onPointerMove="{{kMove}}" onPointerUp="{{kUp}}" onPointerCancel="{{kUp}}" style="margin-top:auto;height:60px;border-radius:30px;background:#0C1913;border:1px solid #1B2E24;position:relative;overflow:hidden;touch-action:none;opacity:{{trackO}}">
+<span style="position:absolute;left:0;top:0;bottom:0;width:{{fillW}};background:linear-gradient(90deg,#123528,#1F6B4F 70%,#8AE2B9);border-radius:30px"></span>
+<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#94A79D;opacity:{{labelO}}">Slide to pay {{amountLabel}}</span>
+<span style="position:absolute;left:3px;top:3px;width:52px;height:52px;border-radius:26px;background:#8AE2B9;color:#06100C;display:flex;align-items:center;justify-content:center;transform:translateX({{knobX}});cursor:grab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</div>
+</sc-if>
+
+<sc-if value="{{paying}}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;margin-top:-40px">
+<dc-import name="Mark" mode="{{markMode}}" token="{{runId}}" width="210" hint-size="210px,137px"></dc-import>
+<span style="font-size:15px;color:{{statusColor}}">{{status}}</span>
+<span style="font-size:40px;font-weight:600;letter-spacing:-1.2px">{{amountLabel}}</span>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:6px">
+<span style="font-size:13px;color:#94A79D">New wallet balance</span>
+<div style="display:flex;align-items:flex-start;font-size:30px;font-weight:600;letter-spacing:-.6px;height:36px;line-height:36px;overflow:hidden">
+<span>₦</span>
+<sc-for list="{{odo}}" as="d" hint-placeholder-count="6">
+<sc-if value="{{d.num}}" hint-placeholder-val="{{ true }}"><span style="height:36px;overflow:hidden;display:inline-block;opacity:{{d.o}}"><span class="col" style="transform:translateY({{d.y}});transition-delay:{{d.delay}}"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></sc-if>
+<sc-if value="{{d.sep}}" hint-placeholder-val="{{ false }}"><span>,</span></sc-if>
+</sc-for>
+<span style="color:#6F8378">.00</span>
+</div>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><button onClick="{{reset}}" class="rise key" style="animation-delay:.3s;height:52px;border-radius:14px;border:0;background:#8AE2B9;color:#06100C;font:600 15px 'Schibsted Grotesk',sans-serif;cursor:pointer">Done</button></sc-if>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { digits: '', phase: 'amount', knob: 0, shakeN: 0, err: false, runId: 1, bal: 48250 }; this.x0 = null; }
+  componentWillUnmount(){ cancelAnimationFrame(this.raf); clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3); }
+  knobTo(to, done){
+    cancelAnimationFrame(this.raf);
+    let x = this.state.knob, v = 0, last = performance.now();
+    const step = (now) => {
+      const dt = Math.min(0.032, (now - last) / 1000); last = now;
+      v += (300 * (to - x) - 26 * v) * dt; x += v * dt;
+      if (Math.abs(to - x) < 0.5 && Math.abs(v) < 5) { this.setState({ knob: to }); if (done) done(); return; }
+      this.setState({ knob: x }); this.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  renderVals() {
+    const { digits, phase, knob, shakeN, err, runId, bal } = this.state;
+    const MAX = 290, BAL = 48250;
+    const n = Number(digits || 0);
+    const fmt = (v) => v.toLocaleString('en-NG');
+    const shown = digits ? fmt(n) : '0';
+    const len = shown.length;
+    const fs = (len <= 4 ? 60 : len <= 6 ? 52 : 44) + 'px';
+    const over = n > BAL;
+    const ok = n >= 100 && !over;
+    const setD = (d) => this.setState({ digits: d, err: false });
+    const press = (k) => () => {
+      if (phase !== 'amount') return;
+      if (k === 'del') return setD(digits.slice(0, -1));
+      if (digits.length >= 6 || (!digits && (k === '0' || k === '00'))) return;
+      const nd = digits + k; const nv = Number(nd);
+      if (nv > BAL) { this.setState({ digits: nd, err: true, shakeN: shakeN + 1 }); return; }
+      setD(nd);
+    };
+    const keys = ['1','2','3','4','5','6','7','8','9','00','0','del'].map(k => ({ label: k === 'del' ? '⌫' : k, aria: k === 'del' ? 'Delete' : k, press: press(k) }));
+    const chips = [2000, 5000, 15000].map(v => ({ label: '₦' + fmt(v), pick: () => phase === 'amount' && setD(String(v)) }));
+    const target = phase === 'done' ? bal : BAL;
+    const s6 = String(target).padStart(6, '0');
+    const digitsOnly = s6.split('');
+    let leading = true; const odo = [];
+    digitsOnly.forEach((ch, i) => {
+      if (ch !== '0') leading = false;
+      odo.push({ num: true, sep: false, y: (-Number(ch) * 36) + 'px', o: (leading && i < 5) ? '0' : '1', delay: ((5 - i) * 70) + 'ms' });
+      if (i === 2) odo.push({ num: false, sep: true });
+    });
+    return {
+      entering: phase === 'amount', paying: phase !== 'amount', done: phase === 'done', runId,
+      chars: shown.split(''), fs, chips, keys,
+      amtColor: digits ? (err ? '#E6B260' : '#E9F1ED') : '#3E5248',
+      shakeCls: err ? (shakeN % 2 ? 'shake' : 'shake2') : '',
+      note: err ? 'That is more than your balance' : 'Wallet balance ₦48,250.00',
+      noteColor: err ? '#E6B260' : '#94A79D',
+      amountLabel: '₦' + fmt(n),
+      trackO: ok ? '1' : '0.45',
+      knobX: knob.toFixed(1) + 'px', fillW: (knob + 58).toFixed(1) + 'px', labelO: (1 - knob / 160).toFixed(2),
+      markMode: phase === 'done' ? 'success' : 'loading',
+      status: phase === 'done' ? 'Payment complete' : 'Confirming with Ikeja Electric',
+      statusColor: phase === 'done' ? '#8AE2B9' : '#94A79D',
+      odo,
+      kDown: (e) => { if (!ok || phase !== 'amount') return; cancelAnimationFrame(this.raf); this.x0 = e.clientX - knob; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} },
+      kMove: (e) => { if (this.x0 == null) return; this.setState({ knob: Math.max(0, Math.min(MAX, e.clientX - this.x0)) }); },
+      kUp: () => {
+        if (this.x0 == null) return; this.x0 = null;
+        if (this.state.knob > MAX * 0.82) {
+          this.knobTo(MAX, () => {
+            this.setState({ phase: 'processing' });
+            this.t1 = setTimeout(() => this.setState({ phase: 'done' }), 1800);
+            this.t2 = setTimeout(() => this.setState({ bal: BAL - n }), 2500);
+          });
+        } else this.knobTo(0);
+      },
+      reset: () => { clearTimeout(this.t1); clearTimeout(this.t2); cancelAnimationFrame(this.raf); this.setState({ digits: '', phase: 'amount', knob: 0, err: false, runId: runId + 1, bal: BAL }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

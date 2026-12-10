@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quiet Ledger receipt</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+@keyframes ring{from{stroke-dashoffset:190}to{stroke-dashoffset:0}}
+@keyframes tick{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+@keyframes up{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.up{animation:up .5s cubic-bezier(.25,.8,.25,1) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FFFFFF;color:#111614;font-family:'Hanken Grotesk',system-ui,sans-serif;display:flex;flex-direction:column;padding:18px 24px 24px;overflow:hidden">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<a href="B-Home.dc.html" aria-label="Close" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111614" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<button onClick="{{replay}}" style="height:36px;padding:0 4px;border:0;background:transparent;font:600 14px 'Hanken Grotesk',sans-serif;color:#0F6B4E;cursor:pointer">Replay</button>
+</div>
+<sc-if value="{{run}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 0 26px">
+<svg width="68" height="68" viewBox="0 0 68 68" fill="none" aria-hidden="true"><circle cx="34" cy="34" r="30" stroke="#0F6B4E" stroke-width="1.5" stroke-dasharray="190" transform="rotate(-90 34 34)" style="animation:ring .7s cubic-bezier(.6,0,.2,1) both"></circle><path d="M23 35l7.5 7.5L46 27" stroke="#0F6B4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="30" style="animation:tick .35s ease-out .6s both"></path></svg>
+<span class="up" style="animation-delay:.7s;font-size:14px;color:#5E6662;margin-top:12px">Paid to Ikeja Electric</span>
+<span class="up" style="animation-delay:.78s;font:300 52px Fraunces,Georgia,serif;letter-spacing:-1.5px;font-variant-numeric:tabular-nums">₦15,000<span style="color:#8A928E;font-size:26px">.00</span></span>
+</div>
+
+<div class="up" style="animation-delay:.9s;border:1px solid #E3E6E4;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px">
+<span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:#5E6662">Electricity token</span><span style="font:400 17px Fraunces,serif;letter-spacing:.3px;font-variant-numeric:tabular-nums">4821 0937 5520 1164 0082</span></span>
+<button aria-label="Copy token" style="height:44px;padding:0 14px;border-radius:22px;border:0;background:#111614;color:#fff;font:600 13px 'Hanken Grotesk',sans-serif;cursor:pointer">Copy</button>
+</div>
+
+<div style="display:flex;flex-direction:column;margin-top:14px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div class="up" style="animation-delay:{{r.d}};display:flex;justify-content:space-between;align-items:center;height:46px;border-bottom:1px solid #F0F1F0;font-size:14px"><span style="color:#5E6662">{{r.k}}</span><span style="font-weight:500;font-variant-numeric:tabular-nums">{{r.v}}</span></div>
+</sc-for>
+</div>
+<span class="up" style="animation-delay:1.5s;font-size:12px;color:#5E6662;margin-top:10px">Sample data</span>
+
+<div class="up" style="animation-delay:1.5s;margin-top:auto;display:flex;flex-direction:column;gap:10px">
+<button style="height:52px;border-radius:26px;border:1px solid #D9DDDA;background:#fff;font:600 15px 'Hanken Grotesk',sans-serif;color:#111614;cursor:pointer">Share receipt</button>
+<a href="B-Home.dc.html" style="height:52px;border-radius:26px;background:#111614;color:#fff;font:600 15px 'Hanken Grotesk',sans-serif;display:flex;align-items:center;justify-content:center">Done</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { run: true }; }
+  renderVals() {
+    const data = [['Meter', '4501 2877 309'], ['Account name', 'Adebayo T.'], ['Units', '98.2 kWh'], ['Fee', '₦100.00'], ['Date', '10 Dec 2026, 17:42'], ['Reference', 'HB-7781-ZQ']];
+    const rows = data.map((r, i) => ({ k: r[0], v: r[1], d: (1 + i * 0.06).toFixed(2) + 's' }));
+    return { run: this.state.run, rows, replay: () => { this.setState({ run: false }); setTimeout(() => this.setState({ run: true }), 40); } };
+  }
+}
+</script>
+</body>
+</html>

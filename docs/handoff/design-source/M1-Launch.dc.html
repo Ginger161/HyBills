@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion: launch to home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes rise{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.dock{transition:transform .75s cubic-bezier(.65,0,.15,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#06100C;color:#E9F1ED;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums;position:relative;overflow:hidden">
+
+<div class="dock" style="position:absolute;left:0;top:0;transform-origin:0 0;transform:{{markT}};z-index:2">
+<dc-import name="Mark" mode="intro" token="{{runId}}" width="220" hint-size="220px,143px"></dc-import>
+</div>
+
+<sc-if value="{{home}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;padding:16px 20px 0;display:flex;flex-direction:column">
+<div class="rise" style="height:44px;display:flex;align-items:center;gap:10px;padding-left:56px">
+<span style="flex:1;font-size:16px;font-weight:600">Good evening, Tolu</span>
+<span style="width:44px;height:44px;border-radius:14px;background:#0C1913;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9F1ED" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg></span>
+</div>
+<div class="rise" style="animation-delay:.06s;margin-top:26px;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;color:#94A79D">Wallet balance</span>
+<span style="font-size:40px;font-weight:600;letter-spacing:-1.2px">₦48,250<span style="color:#6F8378">.00</span></span>
+</div>
+<div class="rise" style="animation-delay:.12s;display:flex;gap:10px;margin-top:18px">
+<span style="flex:1;height:48px;border-radius:14px;background:#8AE2B9;color:#06100C;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center">Add money</span>
+<span style="flex:1;height:48px;border-radius:14px;background:#13251C;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center">Withdraw</span>
+</div>
+<div class="rise" style="animation-delay:.18s;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:28px">
+<sc-for list="{{pay}}" as="s" hint-placeholder-count="5">
+<span style="display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:500"><span style="width:56px;height:56px;border-radius:18px;background:#0C1913;border:1px solid #1B2E24"></span>{{s}}</span>
+</sc-for>
+</div>
+<div class="rise" style="animation-delay:.24s;margin-top:28px;height:150px;border-radius:20px;background:#0C1913;border:1px solid #1B2E24"></div>
+<div class="rise" style="animation-delay:.3s;margin-top:26px;display:flex;flex-direction:column;gap:14px">
+<span style="font-size:15px;font-weight:600">Recent activity</span>
+<span style="height:44px;border-radius:12px;background:#0C1913"></span>
+<span style="height:44px;border-radius:12px;background:#0C1913"></span>
+</div>
+</div>
+</sc-if>
+
+<button onClick="{{replay}}" style="position:absolute;right:16px;bottom:20px;height:40px;padding:0 16px;border-radius:20px;border:1px solid #1B2E24;background:#06100C;color:#94A79D;font:500 13px 'Schibsted Grotesk',sans-serif;cursor:pointer;z-index:3">Replay</button>
+<span style="position:absolute;left:20px;bottom:30px;font-size:12px;color:#6F8378;z-index:3">{{label}}</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { stage: 'intro', runId: 1 }; }
+  componentDidMount(){ this.run(); }
+  componentWillUnmount(){ clearTimeout(this.t1); clearTimeout(this.t2); }
+  run(){
+    clearTimeout(this.t1); clearTimeout(this.t2);
+    this.t1 = setTimeout(() => this.setState({ stage: 'dock' }), 2400);
+    this.t2 = setTimeout(() => this.setState({ stage: 'home' }), 2750);
+  }
+  renderVals() {
+    const { stage, runId } = this.state;
+    const docked = stage !== 'intro';
+    return {
+      runId,
+      markT: docked ? 'translate(20px, 23px) scale(0.209)' : 'translate(85px, 330px) scale(1)',
+      home: stage === 'home',
+      pay: ['Airtime', 'Data', 'Power', 'TV', 'More'],
+      label: stage === 'intro' ? 'Launch: logo builds' : (stage === 'dock' ? 'Mark flies to the header' : 'Home rises in under it'),
+      replay: () => { this.setState({ stage: 'intro', runId: runId + 1 }); this.run(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

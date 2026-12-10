@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion: vendor side</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes node{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes sweep{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(64px);opacity:0}}
+@keyframes rise{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.node{animation:node .35s cubic-bezier(.2,.8,.2,1) both}
+.sweep{animation:sweep .9s cubic-bezier(.4,0,.2,1) both}
+.rise{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+.fillx{transition:width .55s cubic-bezier(.32,.72,0,1)}
+.col{display:flex;flex-direction:column;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.col2{display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.tap{transition:transform .12s ease-out}.tap:active{transform:scale(.96)}
+.card{border-radius:18px;background:#0C1913;border:1px solid #1B2E24;padding:16px;position:relative}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#06100C;color:#E9F1ED;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px;overflow:hidden">
+<div style="height:44px;display:flex;align-items:center;justify-content:space-between"><span style="font-size:22px;font-weight:600;letter-spacing:-.3px">Vendor</span><span style="font-size:13px;color:#94A79D">HyBills Demo Merchant</span></div>
+
+<div class="card" style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500">Utility Bundle × 1</span><span style="font-size:12px;color:#94A79D">ORD-101 · Lagos · ₦18,500</span></div><button onClick="{{advance}}" class="tap" style="height:36px;padding:0 12px;border-radius:12px;border:0;background:#8AE2B9;color:#06100C;font:600 13px 'Schibsted Grotesk',sans-serif;cursor:pointer">{{advLabel}}</button></div>
+<div style="position:relative;height:44px;margin:0 8px">
+<span style="position:absolute;left:0;right:0;top:7px;height:2px;background:#1B2E24"></span>
+<span class="fillx" style="position:absolute;left:0;top:7px;height:2px;width:{{fillW}};background:#8AE2B9"></span>
+<sc-for list="{{stages}}" as="s" hint-placeholder-count="3">
+<span style="position:absolute;left:{{s.x}};top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px">
+<sc-if value="{{s.on}}" hint-placeholder-val="{{ false }}"><span class="node" style="width:16px;height:16px;border-radius:8px;background:#8AE2B9;animation-delay:{{s.d}}"></span></sc-if>
+<sc-if value="{{s.off}}" hint-placeholder-val="{{ true }}"><span style="width:16px;height:16px;border-radius:8px;background:#06100C;border:2px solid #2B4A3B;box-sizing:border-box"></span></sc-if>
+<span style="font-size:12px;color:{{s.c}};white-space:nowrap">{{s.label}}</span>
+</span>
+</sc-for>
+</div>
+</div>
+
+<div class="card" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#94A79D">Available payout</span>
+<div style="display:flex;align-items:flex-start;font-size:26px;font-weight:600;letter-spacing:-.5px;height:32px;line-height:32px;overflow:hidden"><span>₦</span>
+<sc-for list="{{odo}}" as="d" hint-placeholder-count="7">
+<sc-if value="{{d.num}}" hint-placeholder-val="{{ true }}"><span style="height:32px;overflow:hidden;display:inline-block;opacity:{{d.o}}"><span class="col" style="transform:translateY({{d.y}});transition-delay:{{d.delay}}"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></sc-if>
+<sc-if value="{{d.sep}}" hint-placeholder-val="{{ false }}"><span>,</span></sc-if>
+</sc-for></div></div>
+<button onClick="{{payout}}" class="tap" style="height:36px;padding:0 12px;border-radius:12px;border:0;background:#13251C;color:#E9F1ED;font:600 13px 'Schibsted Grotesk',sans-serif;cursor:pointer">{{payLabel}}</button>
+</div>
+<div style="position:relative;height:64px;margin-left:6px;border-left:2px dashed #1B2E24;padding-left:16px;display:flex;align-items:center">
+<sc-for list="{{sweeps}}" as="w" hint-placeholder-count="0"><span class="sweep" style="position:absolute;left:-7px;top:-6px;width:12px;height:12px;border-radius:6px;background:#8AE2B9;box-shadow:0 0 0 4px rgba(138,226,185,.18)"></span></sc-for>
+<span style="font-size:12px;color:#6F8378">{{midNote}}</span>
+</div>
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:36px;height:36px;border-radius:10px;background:#13251C;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8AE2B9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:14px;font-weight:500">Access Bank ••• 6789</span><span style="font-size:12px;color:#94A79D">Settlement account</span></span>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><span class="rise" style="animation-delay:.8s;font-size:13px;font-weight:600;color:#8AE2B9">+₦50,000 on the way</span></sc-if>
+</div>
+</div>
+
+<div class="card" style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#94A79D">{{cLabel}}</span>
+<div style="display:flex;align-items:flex-start;font-size:24px;font-weight:600;letter-spacing:-.5px;height:30px;line-height:30px;overflow:hidden"><span>₦</span>
+<sc-for list="{{codo}}" as="d" hint-placeholder-count="7">
+<sc-if value="{{d.num}}" hint-placeholder-val="{{ true }}"><span style="height:30px;overflow:hidden;display:inline-block;opacity:{{d.o}}"><span class="col2" style="transform:translateY({{d.y}})"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></sc-if>
+<sc-if value="{{d.sep}}" hint-placeholder-val="{{ false }}"><span>,</span></sc-if>
+</sc-for></div>
+<span style="font-size:12px;color:{{cSubC}}">{{cSub}}</span></div>
+<button onClick="{{redraw}}" class="tap" style="height:32px;padding:0 12px;border-radius:10px;border:0;background:#13251C;color:#E9F1ED;font:600 12px 'Schibsted Grotesk',sans-serif;cursor:pointer">Replay</button>
+</div>
+<div onPointerDown="{{cDown}}" onPointerMove="{{cMove}}" onPointerUp="{{cUp}}" onPointerLeave="{{cUp}}" onPointerCancel="{{cUp}}" style="touch-action:none;cursor:ew-resize;line-height:0">
+<svg width="100%" viewBox="0 0 318 136" aria-label="Sales for the last 7 days" role="img">
+<defs>
+<linearGradient id="cArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8AE2B9" stop-opacity=".22"></stop><stop offset="1" stop-color="#8AE2B9" stop-opacity="0"></stop></linearGradient>
+<clipPath id="cReveal"><rect x="0" y="0" width="{{revealW}}" height="136"></rect></clipPath>
+</defs>
+<path d="{{ghostD}}" fill="none" stroke="#2B4A3B" stroke-width="1.4" stroke-dasharray="3 4"></path>
+<g clip-path="url(#cReveal)">
+<path d="{{areaD}}" fill="url(#cArea)"></path>
+<path d="{{lineD}}" fill="none" stroke="#8AE2B9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+<line x1="{{curX}}" y1="10" x2="{{curX}}" y2="114" stroke="#8AE2B9" stroke-opacity="{{curO}}" stroke-width="1" stroke-dasharray="2 3"></line>
+<sc-for list="{{dayDots}}" as="k" hint-placeholder-count="7"><circle cx="{{k.x}}" cy="{{k.y}}" r="{{k.r}}" fill="{{k.f}}" stroke="#8AE2B9" stroke-width="1.5" opacity="{{k.o}}"></circle></sc-for>
+<circle cx="{{px}}" cy="{{py}}" r="{{ringR}}" fill="none" stroke="#8AE2B9" stroke-opacity="{{ringO}}" stroke-width="1.5"></circle>
+<g transform="{{planeT}}" opacity="{{planeO}}"><path d="M15 0 C15 -2.4 10 -3.2 -10 -2.4 L-14 0 L-10 2.4 C10 3.2 15 2.4 15 0 Z M3 -2 L-4 -14 L-8 -14 L-4 -2 Z M3 2 L-4 14 L-8 14 L-4 2 Z M-9 -2 L-13 -7 L-16 -7 L-13 -1 Z M-9 2 L-13 7 L-16 7 L-13 1 Z" fill="#E9F1ED"></path><rect x="-1" y="-2.6" width="3" height="5.2" fill="#8AE2B9"></rect></g>
+<sc-for list="{{dayLabels}}" as="l" hint-placeholder-count="7"><text x="{{l.x}}" y="132" text-anchor="{{l.a}}" font-size="11" font-family="Schibsted Grotesk, sans-serif" fill="{{l.c}}">{{l.t}}</text></sc-for>
+</svg>
+</div>
+<span style="font-size:12px;color:#6F8378">Drag across the chart. Dashed line is last week.</span>
+</div>
+<span style="font-size:12px;color:#6F8378">Sample data for review</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { stage: 1, avail: 124500, sent: false, sweepN: 0, q: 0, px: 318, scrub: false, ring: 0 }; this.build(); }
+  componentDidMount(){ this.draw(); }
+  componentWillUnmount(){ cancelAnimationFrame(this.raf); cancelAnimationFrame(this.rf); }
+  build(){
+    const W = 318, top = 16, bot = 114;
+    this.vals = [12000, 18000, 9000, 22000, 31000, 26000, 24300];
+    this.prev = [10000, 14000, 11000, 15000, 20000, 24000, 18000];
+    const max = 34000;
+    const pts = (arr) => arr.map((v, i) => [i * W / 6, top + (1 - v / max) * (bot - top)]);
+    const spline = (P) => {
+      let d = 'M' + P[0][0].toFixed(1) + ' ' + P[0][1].toFixed(1); const samp = [];
+      for (let i = 0; i < P.length - 1; i++) {
+        const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || P[i + 1];
+        const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+        const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+        d += ' C' + c1.map(n => n.toFixed(1)).join(' ') + ' ' + c2.map(n => n.toFixed(1)).join(' ') + ' ' + p2.map(n => n.toFixed(1)).join(' ');
+        for (let k = 0; k <= 24; k++) { const t = k / 24, u = 1 - t;
+          samp.push([u*u*u*p1[0] + 3*u*u*t*c1[0] + 3*u*t*t*c2[0] + t*t*t*p2[0], u*u*u*p1[1] + 3*u*u*t*c1[1] + 3*u*t*t*c2[1] + t*t*t*p2[1]]); }
+      }
+      return { d, samp };
+    };
+    this.P = pts(this.vals);
+    const cur = spline(this.P), gh = spline(pts(this.prev));
+    this.lineD = cur.d; this.ghostD = gh.d; this.samp = cur.samp;
+    this.areaD = cur.d + ' L318 114 L0 114 Z';
+  }
+  at(x){
+    const S = this.samp; let i = 1; while (i < S.length - 1 && S[i][0] < x) i++;
+    const a = S[i - 1], b = S[i], k = (x - a[0]) / Math.max(0.001, b[0] - a[0]);
+    return { y: a[1] + (b[1] - a[1]) * k, ang: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI };
+  }
+  draw(){
+    cancelAnimationFrame(this.raf);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ q: 1, px: 318, ring: 0 }); return; }
+    const t0 = performance.now() + 200, dur = 1300;
+    const io = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const step = (now) => {
+      const e = now - t0, k = Math.max(0, Math.min(1, e / dur)), q = io(k);
+      const ring = e > dur ? Math.min(1, (e - dur) / 600) : 0;
+      this.setState({ q, px: q * 318, ring });
+      if (e < dur + 600) this.raf = requestAnimationFrame(step); else this.setState({ ring: 0 });
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  follow(to){
+    cancelAnimationFrame(this.rf);
+    const step = () => {
+      const x = this.state.px, nx = x + (to - x) * 0.22;
+      if (Math.abs(to - nx) < 0.3) { this.setState({ px: to }); return; }
+      this.setState({ px: nx }); this.rf = requestAnimationFrame(step);
+    };
+    this.rf = requestAnimationFrame(step);
+  }
+  renderVals() {
+    const { stage, avail, sent, sweepN, q, px, scrub, ring } = this.state;
+    const names = ['Pending', 'Processing', 'Fulfilled'];
+    const stages = names.map((label, i) => ({ label, x: (i * 50) + '%', on: i <= stage, off: i > stage, c: i <= stage ? '#E9F1ED' : '#6F8378', d: i === stage ? '.35s' : '0s' }));
+    const roll = (num, h) => { const s6 = String(num).padStart(6, '0').split(''); let lead = true; const o = [];
+      s6.forEach((ch, i) => { if (ch !== '0') lead = false; o.push({ num: true, y: (-Number(ch) * h) + 'px', o: (lead && i < 5) ? '0' : '1', delay: ((5 - i) * 70) + 'ms' }); if (i === 2) o.push({ num: false, sep: true }); }); return o; };
+    const W = 318, day = Math.max(0, Math.min(6, Math.round(px / (W / 6))));
+    const pt = this.at(Math.max(0.5, Math.min(W - 0.5, px)));
+    const days = ['Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed'];
+    const total = this.vals.reduce((a, b) => a + b, 0), ptotal = this.prev.reduce((a, b) => a + b, 0);
+    const shownV = scrub ? this.vals[day] : total;
+    const pct = Math.round((total / ptotal - 1) * 100);
+    const xOf = (ev, el) => { const r = el.getBoundingClientRect(); return Math.max(0, Math.min(W, (ev.clientX - r.left) * W / r.width)); };
+    return {
+      stages, fillW: (stage * 50) + '%', advLabel: stage >= 2 ? 'Reset' : 'Next stage',
+      advance: () => this.setState({ stage: stage >= 2 ? 0 : stage + 1 }),
+      odo: roll(avail, 32), sent, sweeps: sweepN ? [sweepN] : [],
+      midNote: sent ? 'Moving to your bank' : '',
+      payLabel: sent ? 'Reset' : 'Pay out ₦50,000',
+      payout: () => { if (sent) { this.setState({ sent: false, avail: 124500, sweepN: 0 }); return; } this.setState({ sent: true, sweepN: sweepN + 1, avail: 74500 }); },
+      lineD: this.lineD, areaD: this.areaD, ghostD: this.ghostD,
+      revealW: (scrub ? W : Math.max(px, q * W)).toFixed(1),
+      px: px.toFixed(1), py: pt.y.toFixed(1),
+      planeT: 'translate(' + px.toFixed(1) + ' ' + (pt.y - 1).toFixed(1) + ') rotate(' + pt.ang.toFixed(1) + ') scale(.62)',
+      planeO: q > 0.01 ? '1' : '0',
+      ringR: (6 + ring * 14).toFixed(1), ringO: ring > 0 ? (0.8 * (1 - ring)).toFixed(2) : '0',
+      curX: px.toFixed(1), curO: scrub ? '0.6' : '0',
+      dayDots: this.P.map((p, i) => ({ x: p[0].toFixed(1), y: p[1].toFixed(1), r: scrub && i === day ? 4.5 : 2.5, f: scrub && i === day ? '#8AE2B9' : '#06100C', o: q * W >= p[0] - 1 ? (scrub && i === day ? '1' : '0.7') : '0' })),
+      dayLabels: days.map((t, i) => ({ t, x: (i * W / 6).toFixed(1), a: i === 0 ? 'start' : (i === 6 ? 'end' : 'middle'), c: (scrub ? i === day : i === 6) ? '#8AE2B9' : '#6F8378' })),
+      codo: roll(shownV, 30),
+      cLabel: scrub ? days[day] + (day === 6 ? ', today' : '') : 'Sales, last 7 days',
+      cSub: scrub ? 'Last week: ₦' + this.prev[day].toLocaleString('en-NG') : '+' + pct + '% on last week',
+      cSubC: scrub ? '#94A79D' : '#8AE2B9',
+      redraw: () => { cancelAnimationFrame(this.rf); this.setState({ scrub: false, q: 0, px: 0 }); this.draw(); },
+      cDown: (e) => { if (q < 1) return; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} this.down = true; this.setState({ scrub: true }); this.follow(xOf(e, e.currentTarget)); },
+      cMove: (e) => { if (!this.down) return; this.follow(xOf(e, e.currentTarget)); },
+      cUp: () => { if (!this.down) return; this.down = false; this.setState({ scrub: false }); this.follow(W); }
+    };
+  }
+}
+</script>
+</body>
+</html>

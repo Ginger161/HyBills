@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion: booking confirmed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes land{0%{transform:scale(1)}50%{transform:scale(1.6)}100%{transform:scale(1)}}
+.rise{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.land{animation:land .45s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#06100C;color:#E9F1ED;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;padding:16px 20px 24px;overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;height:44px">
+<span style="font-size:15px;font-weight:600">Booking confirmed</span>
+<button onClick="{{replay}}" style="height:44px;padding:0 4px;border:0;background:transparent;color:#94A79D;font:500 13px 'Schibsted Grotesk',sans-serif;cursor:pointer">Replay</button>
+</div>
+
+<div style="position:relative;margin:28px -20px 0;height:230px">
+<svg width="390" height="230" viewBox="0 0 390 230" aria-hidden="true">
+<path d="M44 190 Q195 10 346 190" fill="none" stroke="#1B2E24" stroke-width="1.5" stroke-dasharray="3 5"></path>
+<path d="M44 190 Q195 10 346 190" fill="none" stroke="#8AE2B9" stroke-width="2.4" stroke-linecap="round" pathLength="1" stroke-dasharray="{{dash}}"></path>
+<circle cx="44" cy="190" r="5" fill="#8AE2B9"></circle>
+<sc-if value="{{landed}}" hint-placeholder-val="{{ false }}"><circle class="land" cx="346" cy="190" r="5" fill="#8AE2B9"></circle></sc-if>
+<sc-if value="{{flying}}" hint-placeholder-val="{{ true }}"><circle cx="346" cy="190" r="5" fill="none" stroke="#8AE2B9" stroke-width="1.5"></circle></sc-if>
+<g transform="{{planeT}}"><path d="M15 0 C15 -2.4 10 -3.2 -10 -2.4 L-14 0 L-10 2.4 C10 3.2 15 2.4 15 0 Z M3 -2 L-4 -14 L-8 -14 L-4 -2 Z M3 2 L-4 14 L-8 14 L-4 2 Z M-9 -2 L-13 -7 L-16 -7 L-13 -1 Z M-9 2 L-13 7 L-16 7 L-13 1 Z" fill="#E9F1ED"></path><rect x="-1" y="-2.6" width="3" height="5.2" fill="#8AE2B9"></rect></g>
+</svg>
+<div style="position:absolute;left:20px;top:202px;display:flex;flex-direction:column"><span style="font-size:28px;font-weight:600;letter-spacing:-.5px">LOS</span></div>
+<div style="position:absolute;right:20px;top:202px;display:flex;flex-direction:column;align-items:flex-end"><span style="font-size:28px;font-weight:600;letter-spacing:-.5px">ABV</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;margin-top:30px;font-size:13px;color:#94A79D"><span>Lagos · 07:15</span><span>Abuja · 08:20</span></div>
+
+<sc-if value="{{landed}}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="margin-top:28px;border-radius:20px;background:#0C1913;border:1px solid #1B2E24;padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px">
+<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:#94A79D">Flight</span><span style="font-size:16px;font-weight:600">P4 7122</span></div>
+<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:#94A79D">Date</span><span style="font-size:16px;font-weight:600">Fri 12 Dec</span></div>
+<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:#94A79D">Seat</span><span style="font-size:16px;font-weight:600">14C</span></div>
+<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:#94A79D">Passenger</span><span style="font-size:16px;font-weight:600">T. Adebayo</span></div>
+<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:#94A79D">Booking ref</span><span style="font-size:16px;font-weight:600">HBX7Q2</span></div>
+<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:#94A79D">Paid</span><span style="font-size:16px;font-weight:600">₦86,500</span></div>
+</div>
+<span class="rise" style="animation-delay:.08s;margin-top:14px;font-size:13px;color:#94A79D">Air Peace · Economy · 1 checked bag. Sample data.</span>
+</sc-if>
+
+<sc-if value="{{landed}}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="animation-delay:.16s;margin-top:auto;display:flex;gap:10px">
+<button style="flex:1;height:52px;border-radius:14px;border:0;background:#13251C;color:#E9F1ED;font:600 15px 'Schibsted Grotesk',sans-serif;cursor:pointer">Add to calendar</button>
+<button style="flex:1;height:52px;border-radius:14px;border:0;background:#8AE2B9;color:#06100C;font:600 15px 'Schibsted Grotesk',sans-serif;cursor:pointer">View trip</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { t: 0, landed: false }; }
+  componentDidMount(){ this.fly(); }
+  componentWillUnmount(){ cancelAnimationFrame(this.raf); }
+  fly(){
+    cancelAnimationFrame(this.raf);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ t: 1, landed: true }); return; }
+    this.setState({ t: 0, landed: false });
+    const t0 = performance.now() + 300, dur = 1700;
+    const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const step = (now) => {
+      const k = Math.max(0, Math.min(1, (now - t0) / dur));
+      this.setState({ t: ease(k) });
+      if (k < 1) this.raf = requestAnimationFrame(step); else this.setState({ landed: true });
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  renderVals() {
+    const { t, landed } = this.state;
+    const P0 = [44, 190], P1 = [195, 10], P2 = [346, 190];
+    const x = (1 - t) * (1 - t) * P0[0] + 2 * (1 - t) * t * P1[0] + t * t * P2[0];
+    const y = (1 - t) * (1 - t) * P0[1] + 2 * (1 - t) * t * P1[1] + t * t * P2[1];
+    const dx = 2 * (1 - t) * (P1[0] - P0[0]) + 2 * t * (P2[0] - P1[0]);
+    const dy = 2 * (1 - t) * (P1[1] - P0[1]) + 2 * t * (P2[1] - P1[1]);
+    const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    const sc = 1.1 + 0.25 * Math.sin(Math.PI * t);
+    return {
+      landed, flying: !landed,
+      dash: t.toFixed(4) + ' 1',
+      planeT: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ') scale(' + sc.toFixed(2) + ')',
+      replay: () => this.fly()
+    };
+  }
+}
+</script>
+</body>
+</html>
