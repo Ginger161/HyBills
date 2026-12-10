@@ -225,7 +225,7 @@ export function BillFlow() {
   )
 }
 
-function BalanceRoll({ from, to }: { from: number; to: number }) {
+export function BalanceRoll({ from, to }: { from: number; to: number }) {
   const [v, setV] = useState(from)
   useEffect(() => { const t = setTimeout(() => setV(to), 250); return () => clearTimeout(t) }, [to])
   return <span style={{ fontWeight: 600 }}><Odometer kobo={v} size={15} /></span>

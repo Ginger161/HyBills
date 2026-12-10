@@ -48,7 +48,7 @@ export function TabScreen({ title, right, children }: { title: ReactNode; right?
 export function KV({ k, v, sweep }: { k: ReactNode; v: ReactNode; sweep?: boolean }) {
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', minHeight: 44, borderBottom: '1px solid var(--raised-2)', fontSize: 14, gap: 16 }}>
-      <span className="muted">{k}</span><span className={sweep ? 'sweep' : ''} style={{ fontWeight: 500, textAlign: 'right' }}>{v}</span>
+      <span className="muted" style={{ flex: 'none' }}>{k}</span><span className={sweep ? 'sweep' : ''} style={{ fontWeight: 500, textAlign: 'right', maxWidth: '68%', overflowWrap: 'anywhere' }}>{v}</span>
     </div>
   )
 }

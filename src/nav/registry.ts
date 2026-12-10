@@ -17,6 +17,7 @@ import { Cart } from '../screens/store/Cart'
 import { Orders } from '../screens/store/Orders'
 import { MeTab } from '../screens/me/MeTab'
 import { Appearance } from '../screens/me/Appearance'
+import { Transfer } from '../screens/transfer/Transfer'
 import { Profile, Security, NotifSettings, Support, Legal } from '../screens/me/MeScreens'
 import { VendorOverview, VendorOrders, VendorProducts, VendorPayouts } from '../screens/vendor/Vendor'
 
@@ -40,6 +41,7 @@ export const ROUTES: RouteMap = {
   support: Support,
   legal: Legal,
   appearance: Appearance,
+  transfer: Transfer,
   pay: PayTab, travel: TravelTab, store: StoreTab, me: MeTab,
   'v-overview': VendorOverview, 'v-orders': VendorOrders, 'v-products': VendorProducts, 'v-payouts': VendorPayouts,
 }

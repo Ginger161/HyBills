@@ -89,7 +89,7 @@ export function seedState(): DemoData {
     { id: 'r4', name: 'Chidi Eze', bankCode: '058', account: ACCT.chidi, saved: false, lastSentAt: h(20, 16, 30) },
     { id: 'r5', name: 'Mr Ajayi', bankCode: '057', account: ACCT.ajayi, saved: true, lastSentAt: h(27, 9, 0) },
   ]
-  const TR = (id: string, r: Recipient, bank: string, amount: number, at: number, note: string) => T({ id, kind: 'transfer', title: (amount < 0 ? 'To ' : 'From ') + r.name, meta: bank + (note ? ' · ' + note : ''), amount, fee: amount < 0 ? 1_000 : 0, status: 'success', at, icon: 'person', detail: { Recipient: r.name, Bank: bank, Account: r.account, Note: note, SessionID: '1000042612' + id.replace(/\D/g, '').padStart(6, '0') + '4417' } })
+  const TR = (id: string, r: Recipient, bank: string, amount: number, at: number, note: string) => T({ id, kind: 'transfer', title: (amount < 0 ? 'To ' : 'From ') + r.name, meta: bank + (note ? ' · ' + note : ''), amount, fee: amount < 0 ? 1_000 : 0, status: 'success', at, icon: 'person', detail: { Recipient: r.name, Bank: bank, Account: r.account, Note: note, 'Session ID': '1000042612' + id.replace(/\D/g, '').padStart(6, '0') + '4417' } })
   txns.push(
     TR('tr1', recipients[0], 'OPay', -4_500_000, h(0, 9, 41), 'Rent share'),
     TR('tr2', recipients[0], 'OPay', 1_500_000, h(2, 18, 20), 'Refund for tickets'),

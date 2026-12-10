@@ -28,7 +28,7 @@ export function ReceiptView({ txn, phase, title, amount, sub, statusText, after 
   const codeKey = txn && !failed ? CODE_KEYS.find(k => txn.detail[k]) : undefined
   const code = codeKey && txn ? txn.detail[codeKey] : undefined
   const waiting = phase === 'waiting'
-  const extra = txn && !failed ? Object.entries(txn.detail).filter(([k]) => k !== codeKey && !['Date', 'FromCity', 'ToCity', 'From', 'To'].includes(k) || (txn.kind !== 'flight' && ['From', 'To'].includes(k))) : []
+  const extra = txn && !failed ? Object.entries(txn.detail).filter(([, v]) => v !== '').filter(([k]) => k !== codeKey && !['Date', 'FromCity', 'ToCity', 'From', 'To'].includes(k) || (txn.kind !== 'flight' && ['From', 'To'].includes(k))) : []
   const copy = () => { if (!code) return; navigator.clipboard?.writeText(code.replace(/\s/g, '')).catch(() => {}); setCopied(true); setTimeout(() => setCopied(false), 1600) }
 
   return (

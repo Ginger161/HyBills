@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { Mark } from '../../design/Mark'
-import { Bell, Plus, Phone, Wifi, Bolt, Tv, More, ArrowUp, Check, Eye, EyeOff } from '../../design/icons'
+import { Bell, Plus, Phone, Wifi, Bolt, Bank, More, ArrowUp, Check, Eye, EyeOff } from '../../design/icons'
 import { Odometer } from '../../ui/Odometer'
 import { Button } from '../../ui/Button'
 import { ListRow } from '../../ui/ListRow'
@@ -19,7 +19,7 @@ const QUICK = [
   { label: 'Airtime', I: Phone, go: { name: 'bill', params: { service: 'airtime' } } },
   { label: 'Data', I: Wifi, go: { name: 'service', params: { key: 'data' } } },
   { label: 'Power', I: Bolt, go: { name: 'bill', params: { service: 'electricity' } } },
-  { label: 'TV', I: Tv, go: { name: 'service', params: { key: 'tv' } } },
+  { label: 'Withdraw', I: Bank, go: { name: 'withdraw' } },
   { label: 'More', I: More, go: null },
 ]
 
@@ -93,8 +93,8 @@ export function Home() {
             </div>
           </div>
           <div style={{ display: 'flex', gap: 10, marginTop: 18 }}>
-            <Button style={{ flex: 1, height: 48 }} onClick={() => nav.push({ name: 'add-money' })}><Plus size={18} strokeWidth={2} />Add money</Button>
-            <Button variant="secondary" style={{ flex: 1, height: 48 }} onClick={() => nav.push({ name: 'withdraw' })}>Withdraw</Button>
+            <Button style={{ flex: 1, height: 48 }} onClick={() => nav.push({ name: 'transfer' })}><ArrowUp size={18} strokeWidth={2} />Transfer</Button>
+            <Button variant="secondary" style={{ flex: 1, height: 48 }} onClick={() => nav.push({ name: 'add-money' })}><Plus size={18} strokeWidth={2} />Add money</Button>
           </div>
         </div>
 

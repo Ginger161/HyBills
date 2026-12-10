@@ -156,7 +156,7 @@ export const useDemo = create<Demo>()((set, get) => {
     async sendMoney({ recipient, amount, note = '', save, bankName }) {
       const bank = bankName ?? recipient.bankCode
       const session = '100004' + Date.now().toString().slice(-12) + Math.floor(Math.random() * 1e6).toString().padStart(6, '0')
-      const t = await get().pay({ kind: 'transfer', title: 'To ' + recipient.name, meta: bank + (note ? ' · ' + note : ''), amount, feeKey: 'transfer', icon: 'person', detail: { Recipient: recipient.name, Bank: bank, Account: recipient.account, Note: note, SessionID: session } })
+      const t = await get().pay({ kind: 'transfer', title: 'To ' + recipient.name, meta: bank + (note ? ' · ' + note : ''), amount, feeKey: 'transfer', icon: 'person', detail: { Recipient: recipient.name, Bank: bank, Account: recipient.account, Note: note, 'Session ID': session } })
       set(s => {
         const i = s.recipients.findIndex(r => r.account === recipient.account && r.bankCode === recipient.bankCode)
         const now = Date.now()
@@ -167,7 +167,7 @@ export const useDemo = create<Demo>()((set, get) => {
     },
 
     receiveTransfer(amount, from, bank) {
-      const t: Txn = { id: uid('t'), kind: 'transfer', title: 'From ' + from, meta: bank, amount, fee: 0, status: 'success', at: Date.now(), ref: refCode(), icon: 'person', detail: { Recipient: from, Bank: bank, SessionID: '100004' + Date.now() } }
+      const t: Txn = { id: uid('t'), kind: 'transfer', title: 'From ' + from, meta: bank, amount, fee: 0, status: 'success', at: Date.now(), ref: refCode(), icon: 'person', detail: { Recipient: from, Bank: bank, 'Session ID': '100004' + Date.now() } }
       set(s => ({ balance: s.balance + amount, txns: [t, ...s.txns] }))
       notify(formatNaira(amount) + ' received', 'From ' + from + ', ' + bank + '.')
       return t

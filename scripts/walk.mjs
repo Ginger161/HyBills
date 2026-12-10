@@ -84,6 +84,21 @@ const scenarios = {
     for (const d of ['2', '4', '6', '8']) await page.getByRole('button', { name: d, exact: true }).last().click()
     await wait(900); await shot('o6-phone-panel')
   },
+  async transfer() {
+    await page.goto(base + '?start=home'); await wait(800); await page.evaluate(() => window.__demo.getState().setBalance(15_000_000))
+    await page.getByRole('button', { name: 'Transfer' }).first().click(); await wait(700); await shot('tr1-start')
+    await page.getByLabel('Account number or name').last().fill('ad'); await wait(300); await shot('tr2-name')
+    await page.getByLabel('Account number or name').last().fill('0000000018'); await wait(400); await shot('tr3-banks')
+    await page.getByRole('button', { name: /^G\s*GTBank|GTBank/ }).last().click(); await wait(1000); await shot('tr4-name')
+    await page.getByRole('button', { name: 'Continue' }).last().click(); await wait(500)
+    for (const d of ['2', '5', '0', '0', '0']) await page.getByRole('button', { name: d, exact: true }).last().click()
+    await page.getByLabel("What's it for? (optional)").last().fill('Laptop repair'); await shot('tr5-amount')
+    await page.getByRole('button', { name: 'Continue' }).last().click(); await wait(500); await shot('tr6-review')
+    await slide(); await wait(700); await pin(); await wait(4400); await shot('tr7-done')
+    await page.getByRole('button', { name: 'Send again' }).last().click(); await wait(600); await shot('tr7b-again')
+    for (const d of ['2', '5', '0', '0', '0']) await page.getByRole('button', { name: d, exact: true }).last().click()
+    await page.getByRole('button', { name: 'Continue' }).last().click(); await wait(400); await slide(); await wait(700); await shot('tr8-dup')
+  },
   async pay() {
     await page.goto(base + '?start=pay'); await wait(800); await shot('p1-paytab')
     await page.getByRole('button', { name: /Premium Splits/ }).last().click(); await wait(700); await shot('p2-splits')
