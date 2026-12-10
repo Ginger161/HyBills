@@ -1,23 +1,36 @@
 import { create } from 'zustand'
 import { seedState, VENDOR } from './seed'
-import type { DemoData, FeeKey, Fees, Notif, Order, Outcome, PayInput, Txn } from './types'
+import type { DemoData, FeeKey, Fees, Notif, Order, Outcome, PayInput, Recipient, Txn } from './types'
 import { NOTIFY_KEY } from '../ui/Soon'
 import { formatNaira } from '../lib/money'
 
 export { seedState }
 export const STORAGE_KEY = 'hybills-demo'
 
+/** Saved data → current shape. v2 passes through; v1 keeps balance, txns and fees and gains recipients and the transfer fee; anything else is the seed. */
+export function migrate(raw: unknown): DemoData {
+  const seed = seedState()
+  const d = raw as (Omit<Partial<DemoData>, 'v'> & { v?: number }) | null
+  if (!d || typeof d !== 'object' || (d.v !== 1 && d.v !== 2) || typeof d.balance !== 'number' || !Array.isArray(d.txns)) return seed
+  const fees = { ...seed.fees, ...(d.fees ?? {}) }
+  return { ...seed, ...d, v: 2, fees, recipients: Array.isArray(d.recipients) ? d.recipients : seed.recipients, inFlight: null } as DemoData
+}
+
 export function loadInitial(): DemoData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return seedState()
-    const d = JSON.parse(raw)
-    if (!d || d.v !== 1 || typeof d.balance !== 'number' || !Array.isArray(d.txns)) return seedState()
-    return { ...seedState(), ...d, inFlight: null }
+    return raw ? migrate(JSON.parse(raw)) : seedState()
   } catch {
     return seedState()
   }
 }
+
+/** A successful transfer to this account for this amount in the last 2 minutes, if any. */
+export function isDuplicate(txns: Txn[], account: string, amount: number, now: number): Txn | undefined {
+  return txns.find(t => t.kind === 'transfer' && t.status === 'success' && t.amount === -amount && t.detail.Account === account && now - t.at <= 120_000 && now >= t.at)
+}
+
+export interface SendInput { recipient: Omit<Recipient, 'id' | 'lastSentAt'>; amount: number; note?: string; save?: boolean; bankName?: string }
 
 let seq = 0
 const uid = (p: string) => p + Date.now().toString(36).slice(-5) + (seq++).toString(36)
@@ -38,6 +51,8 @@ export interface Demo extends DemoData {
   setOutcome(o: Outcome): void
   setLatency(ms: number): void
   sendTransfer(amount: number, from: string): Promise<Txn>
+  sendMoney(input: SendInput): Promise<Txn>
+  receiveTransfer(amount: number, from: string, bank: string): Txn
   reset(): void
 }
 
@@ -137,6 +152,26 @@ export const useDemo = create<Demo>()((set, get) => {
     setOutcome(o) { set({ nextOutcome: o }) },
     setLatency(ms) { set({ latencyMs: ms }) },
     async sendTransfer(amount, from) { return get().fund(amount, from) },
+
+    async sendMoney({ recipient, amount, note = '', save, bankName }) {
+      const bank = bankName ?? recipient.bankCode
+      const session = '100004' + Date.now().toString().slice(-12) + Math.floor(Math.random() * 1e6).toString().padStart(6, '0')
+      const t = await get().pay({ kind: 'transfer', title: 'To ' + recipient.name, meta: bank + (note ? ' · ' + note : ''), amount, feeKey: 'transfer', icon: 'person', detail: { Recipient: recipient.name, Bank: bank, Account: recipient.account, Note: note, SessionID: session } })
+      set(s => {
+        const i = s.recipients.findIndex(r => r.account === recipient.account && r.bankCode === recipient.bankCode)
+        const now = Date.now()
+        if (i >= 0) return { recipients: s.recipients.map((r, k) => k === i ? { ...r, lastSentAt: now, saved: r.saved || !!save } : r) }
+        return { recipients: [{ ...recipient, id: uid('r'), saved: !!save, lastSentAt: now }, ...s.recipients] }
+      })
+      return t
+    },
+
+    receiveTransfer(amount, from, bank) {
+      const t: Txn = { id: uid('t'), kind: 'transfer', title: 'From ' + from, meta: bank, amount, fee: 0, status: 'success', at: Date.now(), ref: refCode(), icon: 'person', detail: { Recipient: from, Bank: bank, SessionID: '100004' + Date.now() } }
+      set(s => ({ balance: s.balance + amount, txns: [t, ...s.txns] }))
+      notify(formatNaira(amount) + ' received', 'From ' + from + ', ' + bank + '.')
+      return t
+    },
     reset() {
       try { localStorage.removeItem(NOTIFY_KEY) } catch { /* ignore */ }
       set({ ...seedState() })
@@ -146,10 +181,30 @@ export const useDemo = create<Demo>()((set, get) => {
 
 if (import.meta.env.DEV) (window as unknown as { __demo: typeof useDemo }).__demo = useDemo
 
+let applyingRemote = false
+const DATA_SKIP_WHEN_BUSY = ['balance', 'txns', 'cart', 'orders', 'products', 'notifs', 'recipients', 'vendor'] as const
+
+/** Keep tabs of this browser in step: another tab's saved state is applied here without a reload.
+ * While this tab has a payment in flight, only settings (fees, outcome, latency) are taken, so a held payment is never rolled back. */
+export function startSync(): () => void {
+  const on = (e: StorageEvent) => {
+    if (e.key !== STORAGE_KEY || !e.newValue) return
+    let incoming: DemoData
+    try { incoming = migrate(JSON.parse(e.newValue)) } catch { return }
+    const { inFlight, ...rest } = incoming; void inFlight
+    const patch: Partial<DemoData> = { ...rest }
+    if (useDemo.getState().inFlight) for (const k of DATA_SKIP_WHEN_BUSY) delete patch[k]
+    applyingRemote = true
+    try { useDemo.setState(patch) } finally { applyingRemote = false }
+  }
+  window.addEventListener('storage', on)
+  return () => window.removeEventListener('storage', on)
+}
+
 useDemo.subscribe(s => {
+  if (applyingRemote) return
   try {
-    const { pay, fund, addToCart, setQty, checkout, advanceOrder, withdrawPayout, markRead, setBalance, setFee, setOutcome, setLatency, sendTransfer, reset, ...data } = s
-    void pay; void fund; void addToCart; void setQty; void checkout; void advanceOrder; void withdrawPayout; void markRead; void setBalance; void setFee; void setOutcome; void setLatency; void sendTransfer; void reset
+    const data = Object.fromEntries(Object.entries(s).filter(([, v]) => typeof v !== 'function'))
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
   } catch { /* storage full or blocked: demo keeps running in memory */ }
 })

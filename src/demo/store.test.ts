@@ -115,3 +115,60 @@ describe('owner controls', () => {
     expect(s().notifs.length).toBe(n + 1)
   })
 })
+
+describe('v2: transfers, migration, sync', () => {
+  const ada = () => s().recipients.find(r => r.name === 'Ada Okafor')!
+  it('migrates v1 saved state to v2, keeping balance and txns', async () => {
+    const { migrate } = await import('./store')
+    const x = { id: 'zz', kind: 'bill', title: 'Old', meta: '', amount: -100, fee: 0, status: 'success', at: 1, ref: 'R', icon: 'bolt', detail: {} }
+    const d = migrate({ v: 1, balance: 100_000, txns: [x], fees: { electricity: 1 } })
+    expect(d.v).toBe(2)
+    expect(d.balance).toBe(100_000)
+    expect(d.txns.some(t => t.id === 'zz')).toBe(true)
+    expect(d.recipients.length).toBe(5)
+    expect(d.fees.transfer).toBe(1_000)
+    expect(d.fees.electricity).toBe(1)
+    expect(migrate('garbage').balance).toBe(seedState().balance)
+  })
+  it('sendMoney charges amount plus the transfer fee and records the recipient', async () => {
+    const before = s().balance
+    const r = ada()
+    const t = await settle(s().sendMoney({ recipient: { name: r.name, bankCode: r.bankCode, account: r.account, saved: false }, amount: 4_500_000, note: 'Rent share' }))
+    expect(s().balance).toBe(before - 4_501_000)
+    expect(t.kind).toBe('transfer'); expect(t.amount).toBe(-4_500_000); expect(t.fee).toBe(1_000)
+    expect(t.detail.Note).toBe('Rent share')
+    expect(ada().lastSentAt).toBeGreaterThan(Date.now() - 20_000)
+  })
+  it('a failed transfer is refunded', async () => {
+    const before = s().balance; s().setOutcome('fail'); const r = ada()
+    await settle(s().sendMoney({ recipient: { name: r.name, bankCode: r.bankCode, account: r.account, saved: false }, amount: 100_000 }))
+    expect(s().balance).toBe(before)
+  })
+  it('a second concurrent transfer is rejected as BUSY', async () => {
+    const r = ada(); const rec = { name: r.name, bankCode: r.bankCode, account: r.account, saved: false }
+    const a = s().sendMoney({ recipient: rec, amount: 100_000 }); const b = s().sendMoney({ recipient: rec, amount: 100_000 })
+    await expect(settle(b)).rejects.toThrow('BUSY'); await settle(a)
+  })
+  it('isDuplicate finds the same recipient and amount within 2 minutes', async () => {
+    const { isDuplicate } = await import('./store')
+    const t = { id: 'd', kind: 'transfer', title: '', meta: '', amount: -500_000, fee: 0, status: 'success', at: 1_000_000, ref: '', icon: '', detail: { Account: '0000000018' } } as const
+    expect(isDuplicate([t as never], '0000000018', 500_000, 1_060_000)).toBeTruthy()
+    expect(isDuplicate([t as never], '0000000018', 500_000, 1_121_000)).toBeUndefined()
+    expect(isDuplicate([t as never], '0000000018', 400_000, 1_060_000)).toBeUndefined()
+  })
+  it('sync from another tab applies settings but not balance while a payment is in flight', async () => {
+    const { startSync } = await import('./store')
+    const stop = startSync()
+    const p = s().pay(elec(100_000)) // sets inFlight, holds money
+    const held = s().balance
+    const other = { ...JSON.parse(localStorage.getItem(STORAGE_KEY)!), balance: 99, nextOutcome: 'fail', inFlight: null }
+    window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEY, newValue: JSON.stringify(other) }))
+    expect(s().nextOutcome).toBe('fail')
+    expect(s().balance).toBe(held)
+    expect(s().inFlight).not.toBeNull()
+    await settle(p)
+    window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEY, newValue: JSON.stringify({ ...other, nextOutcome: 'success', balance: 12_345 }) }))
+    expect(s().balance).toBe(12_345)
+    stop()
+  })
+})

@@ -1,6 +1,8 @@
-import type { DemoData, Order, Product, Txn } from './types'
+import type { DemoData, Order, Product, Recipient, Txn } from './types'
 
 const DAY = 86_400_000
+/** Seed account numbers (10 digits). Task 3 makes these NUBAN-valid. */
+export const ACCT = { ada: '9048215530', kunle: '2034567810', mum: '3011220450', chidi: '0123456789', ajayi: '1019302741' }
 export const VENDOR = "Tolu's Gadgets"
 
 function startOfToday() { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime() }
@@ -78,11 +80,32 @@ export function seedState(): DemoData {
     T({ id: 'x8', kind: 'fund', title: 'Money in from Access Bank', meta: 'Salary', amount: 18_500_000, status: 'success', at: h(12, 8, 0), icon: 'in' }),
     T({ id: 'x9', kind: 'bill', title: 'Glo Data', meta: '10 GB · 30 days', amount: -500_000, status: 'success', at: h(14, 21, 10), icon: 'wifi' }),
   ]
+  // Recipients: accounts are NUBAN-valid for their bank (checked in banks.test.ts).
+  const recipients: Recipient[] = [
+    { id: 'r1', name: 'Ada Okafor', bankCode: '100004', account: ACCT.ada, saved: false, lastSentAt: h(0, 9, 41) },
+    { id: 'r2', name: 'Kunle Bello', bankCode: '090267', account: ACCT.kunle, saved: false, lastSentAt: h(5, 14, 3) },
+    { id: 'r3', name: 'Mum', bankCode: '011', account: ACCT.mum, saved: true, lastSentAt: h(8, 10, 0) },
+    { id: 'r4', name: 'Chidi Eze', bankCode: '058', account: ACCT.chidi, saved: false, lastSentAt: h(20, 16, 30) },
+    { id: 'r5', name: 'Mr Ajayi', bankCode: '057', account: ACCT.ajayi, saved: true, lastSentAt: h(27, 9, 0) },
+  ]
+  const TR = (id: string, r: Recipient, bank: string, amount: number, at: number, note: string) => T({ id, kind: 'transfer', title: (amount < 0 ? 'To ' : 'From ') + r.name, meta: bank + (note ? ' · ' + note : ''), amount, fee: amount < 0 ? 1_000 : 0, status: 'success', at, icon: 'person', detail: { Recipient: r.name, Bank: bank, Account: r.account, Note: note, SessionID: '1000042612' + id.replace(/\D/g, '').padStart(6, '0') + '4417' } })
+  txns.push(
+    TR('tr1', recipients[0], 'OPay', -4_500_000, h(0, 9, 41), 'Rent share'),
+    TR('tr2', recipients[0], 'OPay', 1_500_000, h(2, 18, 20), 'Refund for tickets'),
+    TR('tr3', recipients[1], 'Kuda', -800_000, h(5, 14, 3), 'Suya and drinks'),
+    TR('tr4', recipients[2], 'First Bank', -3_000_000, h(8, 10, 0), 'Upkeep'),
+    TR('tr5', recipients[0], 'OPay', -1_250_000, h(16, 20, 15), 'Owambe'),
+    TR('tr6', recipients[3], 'GTBank', -2_500_000, h(20, 16, 30), 'Laptop repair'),
+    TR('tr7', recipients[4], 'Zenith', -35_000_000, h(27, 9, 0), 'December rent'),
+    TR('tr8', recipients[2], 'First Bank', -2_000_000, h(38, 12, 0), 'Upkeep'),
+  )
+  txns.sort((a, b) => b.at - a.at)
   return {
-    v: 1,
+    v: 2,
+    recipients,
     balance: 4_825_000,
     txns,
-    fees: { electricity: 10_000, airtime: 0, data: 0, tv: 10_000, flight: 150_000, bus: 0, delivery: 150_000, withdraw: 0, storeCommissionPct: 5, payoutFee: 5_000 },
+    fees: { electricity: 10_000, airtime: 0, data: 0, tv: 10_000, flight: 150_000, bus: 0, delivery: 150_000, withdraw: 0, transfer: 1_000, storeCommissionPct: 5, payoutFee: 5_000 },
     nextOutcome: 'success',
     latencyMs: 1400,
     products: PRODUCTS.map(p => ({ ...p })),
