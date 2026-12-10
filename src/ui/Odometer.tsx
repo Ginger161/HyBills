@@ -14,7 +14,7 @@ export function Odometer({ kobo, size, color = 'var(--ink)', koboColor = 'var(--
   const digitCount = chars.filter(c => /\d/.test(c)).length
   let seen = 0
   return (
-    <span aria-label={hidden ? 'Balance hidden' : label} role="img" style={{ display: 'inline-flex', alignItems: 'baseline', fontSize: size, lineHeight: lh + 'px', color, fontVariantNumeric: 'tabular-nums', filter: hidden ? 'blur(9px)' : 'none', transition: 'filter .3s var(--ease)' }}>
+    <span aria-label={hidden ? 'Balance hidden' : label} role="img" style={{ display: 'inline-flex', alignItems: 'baseline', fontSize: size, lineHeight: lh + 'px', color, filter: hidden ? 'blur(9px)' : 'none', transition: 'filter .3s var(--ease)' }}>
       {chars.map((ch, i) => {
         if (!/\d/.test(ch)) return <span key={'s' + i} aria-hidden>{ch}</span>
         const fromRight = digitCount - 1 - seen++

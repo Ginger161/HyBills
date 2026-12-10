@@ -51,3 +51,8 @@
 .mint { color: var(--mint); }
 .muted { color: var(--ink-2); }
 .faint { color: var(--ink-3); }
+.quick { border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--ink); font: 500 12px var(--font); cursor: pointer; transition: transform .12s var(--ease); }
+.quick:active { transform: scale(.96); }
+.quick-tile { width: 56px; height: 56px; border-radius: 18px; background: var(--raised); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--mint); }
+.trip-card { margin-top: 28px; width: 100%; text-align: left; display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 14px; cursor: pointer; color: var(--ink); transition: transform .12s var(--ease); }
+.trip-card:active { transform: scale(.985); }

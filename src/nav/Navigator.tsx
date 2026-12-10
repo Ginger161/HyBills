@@ -31,11 +31,11 @@ function rootFor(mode: Mode, tab: string) {
   return (list.find(t => t.id === tab) ?? list[0]).route
 }
 
-export function Navigator({ routes, initialMode = 'customer', overlay }: { routes: RouteMap; initialMode?: Mode; overlay?: ReactNode }) {
+export function Navigator({ routes, initialMode = 'customer', overlay, devStart, devParams }: { routes: RouteMap; initialMode?: Mode; overlay?: ReactNode; devStart?: string; devParams?: string }) {
   const [mode, setModeState] = useState<Mode>(initialMode)
-  const [activeTab, setActiveTab] = useState<string>(initialMode === 'vendor' ? 'overview' : 'home')
+  const [activeTab, setActiveTab] = useState<string>(() => CUSTOMER_TABS.find(t => t.route === devStart)?.id ?? (initialMode === 'vendor' ? 'overview' : 'home'))
   const [tabDir, setTabDir] = useState(0)
-  const [stack, setStack] = useState<Layer[]>([])
+  const [stack, setStack] = useState<Layer[]>(() => devStart && !CUSTOMER_TABS.some(t => t.route === devStart) && !VENDOR_TABS.some(t => t.route === devStart) ? [{ key: keySeq++, route: { name: devStart, params: devParams ? JSON.parse(devParams) : undefined } }] : [])
   const stackRef = useRef(stack); stackRef.current = stack
   const layerEls = useRef(new Map<number, HTMLElement>())
   const rootEl = useRef<HTMLDivElement>(null)
