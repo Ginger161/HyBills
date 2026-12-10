@@ -11,7 +11,7 @@ const shot = async n => { await page.screenshot({ path: `${OUT}/${n}.png` }); co
 const wait = ms => page.waitForTimeout(ms)
 const click = async (sel) => { await page.locator(sel).first().click(); }
 const slide = async () => {
-  const s = page.getByRole('slider'); const b = await s.boundingBox()
+  const s = page.locator('[role="slider"]').last(); const b = await s.boundingBox()
   await page.mouse.move(b.x + 28, b.y + b.height / 2); await page.mouse.down()
   for (let i = 1; i <= 12; i++) await page.mouse.move(b.x + 28 + (b.width - 40) * i / 12, b.y + b.height / 2)
   await page.mouse.up()
@@ -64,6 +64,25 @@ const scenarios = {
     await page.getByRole('button', { name: 'Start packing' }).first().click(); await wait(900); await shot('m5-orders')
     await page.getByRole('tab', { name: 'Payouts' }).click(); await wait(800); await shot('m6-payouts')
     await page.getByRole('button', { name: /^Pay out/ }).last().click(); await wait(500); await shot('m7-sending'); await wait(1600); await shot('m8-sent')
+  },
+  async owner() {
+    await page.setViewportSize({ width: 1440, height: 940 })
+    await page.goto(base + '?start=home'); await wait(1000); await shot('o1-desk')
+    const bal = page.getByLabel('Balance', { exact: true }); await bal.fill('250000'); await bal.press('Enter'); await wait(500); await shot('o2-rolling'); await wait(900)
+    await page.getByRole('radio', { name: /Fails/ }).click()
+    await page.mouse.wheel(0, 1400); await wait(400); await shot('o3-lower')
+    await page.mouse.wheel(0, -3000)
+    await page.getByRole('button', { name: 'Power' }).click(); await wait(700)
+    await page.getByRole('button', { name: /Ikeja Electric/ }).last().click(); await wait(400)
+    await page.getByRole('button', { name: /Home · Ikeja/ }).click(); await wait(900)
+    await page.getByRole('button', { name: 'Continue' }).last().click(); await wait(400)
+    for (const d of ['5', '0', '0', '0']) await page.getByRole('button', { name: d, exact: true }).last().click()
+    await page.getByRole('button', { name: 'Continue' }).last().click(); await wait(500)
+    await slide(); await wait(700); await pin(); await wait(2600); await shot('o4-failed')
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(base + '#/owner'); await wait(800); await shot('o5-phone-gate')
+    for (const d of ['2', '4', '6', '8']) await page.getByRole('button', { name: d, exact: true }).last().click()
+    await wait(900); await shot('o6-phone-panel')
   },
   async pay() {
     await page.goto(base + '?start=pay'); await wait(800); await shot('p1-paytab')

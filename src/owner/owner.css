@@ -1,0 +1,25 @@
+.own { display: flex; flex-direction: column; gap: 12px; color: var(--ink); padding-bottom: 40px; }
+.own-head p { margin: 6px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.own-kicker { font-size: 20px; font-weight: 600; letter-spacing: -.3px; }
+.own-sec { background: var(--raised); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.own-sec h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.own-sec header p { margin: 2px 0 0; font-size: 12px; color: var(--ink-3); }
+.own-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.own-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-2); }
+.own-input { min-width: 0; display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); color: var(--ink-3); font-size: 14px; }
+.own-input:focus-within { border-color: var(--mint); }
+.own-input input { flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: var(--ink); font: 500 14px var(--font); font-variant-numeric: tabular-nums; }
+.own-field input[type=range] { accent-color: var(--mint); width: 100%; }
+.own-btn { height: 40px; border-radius: 12px; border: 0; background: var(--mint); color: var(--on-mint); font: 600 13px var(--font); cursor: pointer; padding: 0 14px; transition: transform .15s var(--ease), opacity .2s; }
+.own-btn:active { transform: scale(.97); }
+.own-btn:disabled { opacity: .6; cursor: default; }
+.own-btn.ghost { background: var(--raised-2); color: var(--ink); }
+.own-btn.danger { background: var(--amber); color: #1A1206; }
+.own-seg { display: flex; flex-direction: column; gap: 6px; }
+.own-seg button { height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-2); font: 500 13px var(--font); text-align: left; padding: 0 12px; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.own-seg button[aria-checked=true] { background: var(--raised-2); color: var(--ink); border-color: var(--mint); }
+.own-role { text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; gap: 6px; font: 600 14px var(--font); }
+.own-role > span { display: flex; justify-content: space-between; align-items: center; }
+.own-role small { font-weight: 400; font-size: 12px; color: var(--ink-3); line-height: 1.4; }
+.own-note { margin: 0; font-size: 12px; color: var(--ink-3); }
+.own-page { position: fixed; inset: 0; overflow-y: auto; background: var(--bg); padding: 20px 16px; box-sizing: border-box; }
