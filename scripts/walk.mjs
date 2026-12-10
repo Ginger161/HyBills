@@ -34,6 +34,14 @@ const scenarios = {
     if (fail) { await wait(2600); await shot('e8-refunded') }
   },
   async efail() { await scenarios.electricity(true) },
+  async pay() {
+    await page.goto(base + '?start=pay'); await wait(800); await shot('p1-paytab')
+    await page.getByRole('button', { name: /Premium Splits/ }).last().click(); await wait(700); await shot('p2-splits')
+    await page.getByRole('button', { name: 'Join this plan' }).last().click(); await wait(900); await shot('p3-soon')
+    await page.goto(base + '?start=add-money'); await wait(7600); await shot('p4-addmoney')
+    await page.goto(base + '?start=assistant'); await wait(600)
+    await page.getByRole('button', { name: 'Cheapest 10 GB data?' }).click(); await wait(1600); await shot('p5-assistant')
+  },
 }
 await scenarios[process.argv[2]]()
 console.log(errors.length ? 'ERRORS:\n' + errors.join('\n') : 'no console errors')

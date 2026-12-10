@@ -1,0 +1,3 @@
+import { Phone, Wifi, Bolt, Tv, Book, Game, Gift, Transit, Users, Megaphone, Sms, Chart, Printer, Plane, Bus, Train, Bed, Sim, Card, Bank, Shield, Tag } from '../../design/icons'
+const M: Record<string, typeof Phone> = { phone: Phone, wifi: Wifi, bolt: Bolt, tv: Tv, book: Book, game: Game, gift: Gift, transit: Transit, users: Users, megaphone: Megaphone, sms: Sms, chart: Chart, printer: Printer, plane: Plane, bus: Bus, train: Train, bed: Bed, sim: Sim, card: Card, bank: Bank, shield: Shield, tag: Tag }
+export function SvcIcon({ name, size = 18 }: { name: string; size?: number }) { const I = M[name] ?? Bolt; return <I size={size} /> }
