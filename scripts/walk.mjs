@@ -45,6 +45,14 @@ const scenarios = {
     await wait(2600); await shot('t7-booked')
     await page.getByRole('button', { name: 'View trip' }).last().click(); await wait(800); await shot('t8-trip')
   },
+  async store() {
+    await page.goto(base + '?start=store'); await wait(800); await shot('s1-tab')
+    await page.getByRole('button', { name: /Power bank/ }).last().click(); await wait(700); await shot('s2-product')
+    await page.getByRole('button', { name: 'Add to cart' }).last().click(); await wait(350); await shot('s3-flying'); await wait(700)
+    await page.getByRole('button', { name: /^Cart/ }).last().click(); await wait(700); await shot('s4-cart')
+    await slide(); await wait(700); await pin(); await wait(2600); await shot('s5-placed')
+    await page.getByRole('button', { name: 'Track order' }).last().click(); await wait(700); await shot('s6-orders')
+  },
   async pay() {
     await page.goto(base + '?start=pay'); await wait(800); await shot('p1-paytab')
     await page.getByRole('button', { name: /Premium Splits/ }).last().click(); await wait(700); await shot('p2-splits')

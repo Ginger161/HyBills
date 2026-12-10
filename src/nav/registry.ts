@@ -12,6 +12,10 @@ import { Withdraw } from '../screens/wallet/Withdraw'
 import { TravelTab } from '../screens/travel/TravelTab'
 import { FlightFlow } from '../screens/travel/FlightFlow'
 import { Trip } from '../screens/travel/Trip'
+import { StoreTab } from '../screens/store/StoreTab'
+import { Product } from '../screens/store/Product'
+import { Cart } from '../screens/store/Cart'
+import { Orders } from '../screens/store/Orders'
 
 export const ROUTES: RouteMap = {
   home: Home,
@@ -24,6 +28,9 @@ export const ROUTES: RouteMap = {
   withdraw: Withdraw,
   flights: FlightFlow,
   trip: Trip,
-  pay: PayTab, travel: TravelTab, store: Placeholder, me: Placeholder,
+  product: Product,
+  cart: Cart,
+  orders: Orders,
+  pay: PayTab, travel: TravelTab, store: StoreTab, me: Placeholder,
   'v-overview': Placeholder, 'v-orders': Placeholder, 'v-products': Placeholder, 'v-payouts': Placeholder,
 }
