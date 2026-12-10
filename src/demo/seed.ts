@@ -1,8 +1,9 @@
+import { makeNuban } from '../lib/banks'
 import type { DemoData, Order, Product, Recipient, Txn } from './types'
 
 const DAY = 86_400_000
-/** Seed account numbers (10 digits). Task 3 makes these NUBAN-valid. */
-export const ACCT = { ada: '9048215530', kunle: '2034567810', mum: '3011220450', chidi: '0123456789', ajayi: '1019302741' }
+/** Seed account numbers, NUBAN-valid for each recipient's bank. */
+export const ACCT = { ada: makeNuban('100004', '904821553'), kunle: makeNuban('090267', '203456781'), mum: makeNuban('011', '301122045'), chidi: makeNuban('058', '012345678'), ajayi: makeNuban('057', '101930274') }
 export const VENDOR = "Tolu's Gadgets"
 
 function startOfToday() { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime() }
