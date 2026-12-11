@@ -3,7 +3,7 @@ import { chromium } from 'playwright-core'
 import { readFileSync } from 'node:fs'
 const AXE = readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8')
 const axeHits = {}
-const OUT = '/tmp/claude-1000/-home-ginger/9f9cd358-7183-484f-bab8-66c4276e06ea/scratchpad/shots/sweep'
+const OUT = (process.env.SHOTS ?? '/tmp/hb-sweep')
 const SIZES = (process.argv[2] ?? '360x740').split(',').map(z => z.split('x').map(Number))
 const [w, h] = SIZES[0]
 import { mkdirSync } from 'node:fs'

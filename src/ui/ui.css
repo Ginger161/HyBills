@@ -61,3 +61,5 @@ input[type=search]::-webkit-search-cancel-button { -webkit-appearance: none; app
 .chip-select[data-on="true"] { background: var(--raised-2); border-color: var(--line-strong); color: var(--accent-ink); }
 .chip-select select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font: inherit; }
 .chip-select:has(select:focus-visible) { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.screen-body:focus { outline: none; }
+.screen-body:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }

@@ -28,7 +28,7 @@ export function Screen({ title, children, footer, close, right, onBack, pad = tr
   return (
     <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', paddingTop: 'max(16px, var(--safe-top))' }}>
       <div style={{ padding: '0 20px' }}><Header title={title} close={close} right={right} onBack={onBack} /></div>
-      <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', overscrollBehavior: 'contain', padding: pad ? '8px 20px 24px' : 0 }}>{children}</div>
+      <div className="screen-body" tabIndex={0} style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', overscrollBehavior: 'contain', padding: pad ? '8px 20px 24px' : 0 }}>{children}</div>
       {footer && <div style={{ padding: '12px 20px calc(16px + var(--safe-bottom))', borderTop: '1px solid var(--line)', background: 'var(--bg)' }}>{footer}</div>}
     </div>
   )
