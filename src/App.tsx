@@ -7,7 +7,7 @@ import { ROUTES } from './nav/registry'
 import { LaunchCtx } from './shell/launch'
 import { Toaster } from './shell/Toaster'
 import { useTier } from './nav/tier'
-import { OwnerPage } from './owner/OwnerPage'
+import { Ops } from './owner/ops/Ops'
 
 export default function App() {
   const dev = import.meta.env.DEV ? new URLSearchParams(location.search) : null
@@ -16,7 +16,7 @@ export default function App() {
   const [ownerRoute, setOwnerRoute] = useState(() => location.hash === '#/owner')
   useEffect(() => { const on = () => setOwnerRoute(location.hash === '#/owner'); window.addEventListener('hashchange', on); return () => window.removeEventListener('hashchange', on) }, [])
   const { tier } = useTier()
-  if (ownerRoute) return <OwnerPage />
+  if (ownerRoute) return <Ops />
   return (
     <Frame tier={tier}>
       <LaunchCtx.Provider value={{ justLaunched }}>
