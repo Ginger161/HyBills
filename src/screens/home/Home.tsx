@@ -1,3 +1,4 @@
+import { OrbitBg } from '../../design/OrbitBg'
 import { useMemo, useRef, useState } from 'react'
 import { Mark } from '../../design/Mark'
 import { Bell, Plus, Phone, Wifi, Bolt, Bank, More, ArrowUp, Check, Eye, EyeOff } from '../../design/icons'
@@ -62,6 +63,7 @@ export function Home() {
         </div>
       </div>
       <div style={{ padding: '0 20px 28px', transform: `translateY(${pull.pull}px)`, position: 'relative', zIndex: 1, background: 'var(--bg)' }}>
+        <OrbitBg height={360} />
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: 44 }}>
           <span data-launch-slot style={{ width: 46, display: 'flex', opacity: justLaunched ? 0 : 1, animation: justLaunched ? 'fadeIn .01s linear 750ms both' : undefined }}><Mark mode="static" width={46} /></span>
           <span style={{ flex: 1, fontSize: 16, fontWeight: 600, display: 'flex', alignItems: 'baseline', gap: 8 }}>

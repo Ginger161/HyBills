@@ -1,5 +1,6 @@
 import { Home as HomeI, ArrowUp, Pay, Clock, Travel, Store, Me, Chart, Box, Tag, Wallet, Swap, Plus } from '../../design/icons'
 import { Mark } from '../../design/Mark'
+import { OrbitBg } from '../../design/OrbitBg'
 import { Button } from '../../ui/Button'
 import { useDemo } from '../../demo/store'
 import { formatNaira } from '../../lib/money'
@@ -16,6 +17,7 @@ export function Sidebar({ mode, section, onGo, onMode, onAddMoney }: NavProps) {
   const shop = useDemo(s => s.vendor.name)
   return (
     <div className="ws-side">
+      <OrbitBg faint height="45%" />
       <div className="ws-brand"><Mark width={30} /><span>{mode === 'vendor' ? shop : 'HyBills'}</span></div>
       <nav aria-label="Sections" className="ws-nav">
         {list.map(s => { const I = SECTION_ICON[s.id]; return (

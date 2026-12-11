@@ -1,0 +1,3 @@
+.orbit-drift { animation: orbitDrift 60s linear infinite; transform-origin: 62% 30%; transform-box: view-box; }
+@keyframes orbitDrift { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .orbit-drift { animation: none; } }

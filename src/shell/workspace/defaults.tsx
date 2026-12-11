@@ -6,12 +6,14 @@ import { useDemo } from '../../demo/store'
 import { formatNaira } from '../../lib/money'
 import { PayoutCard } from '../../screens/vendor/Vendor'
 import { Pay, Box, Tag } from '../../design/icons'
+import { OrbitBg } from '../../design/OrbitBg'
 import type { Route } from '../../nav/routes'
 import type { Section } from '../../nav/sections'
 
 function Empty({ icon: I, title, sub }: { icon: typeof Pay; title: string; sub: string }) {
   return (
-    <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, textAlign: 'center', padding: 32 }}>
+    <div style={{ position: 'absolute', inset: 0, isolation: 'isolate', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, textAlign: 'center', padding: 32 }}>
+      <OrbitBg faint height="60%" />
       <span className="row-icon" style={{ width: 52, height: 52, borderRadius: 16 }}><I size={24} /></span>
       <h2 style={{ margin: '6px 0 0', fontSize: 18 }}>{title}</h2>
       <p className="muted" style={{ margin: 0, fontSize: 14, maxWidth: 300, lineHeight: 1.5 }}>{sub}</p>

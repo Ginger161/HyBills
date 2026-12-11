@@ -5,7 +5,7 @@
 .ws-tablet.ws-wide-list { grid-template-columns: var(--ws-nav) minmax(0, 1fr) 360px; }
 .ws-sheetmode { grid-template-columns: var(--ws-nav) minmax(0, 1fr) !important; }
 
-.ws-side, .ws-rail { display: flex; flex-direction: column; gap: 18px; padding: 20px 12px 16px; border-right: 1px solid var(--line); min-height: 0; position: relative; z-index: 1; }
+.ws-side, .ws-rail { isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 18px; padding: 20px 12px 16px; border-right: 1px solid var(--line); min-height: 0; position: relative; z-index: 1; }
 .ws-rail { align-items: center; padding: 18px 0 16px; gap: 14px; }
 .ws-brand { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; font-weight: 700; font-size: 17px; letter-spacing: -.3px; }
 .ws-rail .ws-brand { padding: 0; }
