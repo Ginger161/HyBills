@@ -62,3 +62,7 @@ npm run build
 ```
 
 Every push to `main` deploys to GitHub Pages.
+
+## Walkthrough video
+
+`node scripts/record.mjs [url] [framesDir]` drives the live app on a phone-sized screen (taps and swipes shown as a fingertip) and saves frames; `node scripts/encode.mjs <framesDir> <out.mp4>` turns them into an MP4 using Chrome's own encoder, so no ffmpeg is needed. Re-record after changes; the steps are labelled in record.mjs.
