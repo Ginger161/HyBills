@@ -12,13 +12,16 @@ export function Gate({ onDone }: { onDone: () => void }) {
   const first = !sessionStorage.getItem(SEEN)
   const [soon, setSoon] = useState(false)
   const [stage, setStage] = useState<'intro' | 'dock' | 'pin' | 'out'>(first && !prefersReducedMotion() ? 'intro' : 'pin')
+  const intro = stage === 'intro'
   useEffect(() => {
-    if (stage !== 'intro') return
+    if (!intro) return
     sessionStorage.setItem(SEEN, '1')
+    // Both steps are scheduled once, on mount: keyed on the stage itself, moving to 'dock' would cancel the PIN step.
     const a = setTimeout(() => setStage('dock'), 2400)
     const b = setTimeout(() => setStage('pin'), 2400 + 450)
     return () => { clearTimeout(a); clearTimeout(b) }
-  }, [stage])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const docked = stage !== 'intro'
   return (
     <div style={{ position: 'absolute', inset: 0, background: 'var(--bg)', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: 'max(16px, var(--safe-top)) 20px calc(20px + var(--safe-bottom))', zIndex: 100,
