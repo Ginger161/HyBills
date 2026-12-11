@@ -12,7 +12,7 @@ import { when, monthLabel } from '../../lib/format'
 import { TxnIcon } from '../../lib/txnIcon'
 import { searchTxns, highlight, activeFilterCount, ANY_FILTERS } from '../../lib/search'
 import { useActivity } from './activityState'
-import { FilterGroups, TYPE_CHIPS } from './ActivityFilters'
+import { FilterGroups, CompactFilters, TYPE_CHIPS } from './ActivityFilters'
 import type { Txn } from '../../demo/types'
 
 const DAY = 86_400_000
@@ -72,7 +72,7 @@ export function ActivityBody({ inline = false, onOpen, selectedId }: { inline?: 
       <div style={{ display: 'flex', gap: 8, overflowX: inline ? 'visible' : 'auto', flexWrap: inline ? 'wrap' : 'nowrap', margin: inline ? '12px 0 0' : '12px -20px 0', padding: inline ? 0 : '0 20px' }}>
         {TYPE_CHIPS.map(([k, l]) => <button key={k} className="chip" aria-pressed={filters.type === k} onClick={() => setFilter('type', k)}>{l}</button>)}
       </div>
-      {inline && <div style={{ marginTop: 14 }}><FilterGroups /></div>}
+      {inline && <div style={{ marginTop: 8 }}><CompactFilters /></div>}
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '14px 0 0', fontSize: 12, minHeight: 20 }} aria-live="polite">
         <span className="muted">{filtered ? `${results.length} result${results.length === 1 ? '' : 's'} · ${formatNaira(out, { kobo: false })} out · ${formatNaira(inn, { kobo: false })} in` : `${results.length} transactions`}</span>

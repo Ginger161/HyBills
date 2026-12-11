@@ -24,3 +24,24 @@ export function FilterGroups() {
     </div>
   )
 }
+
+/** Workspace: date, amount and status as compact dropdown chips on one row. */
+export function CompactFilters() {
+  const { filters, setFilter } = useActivity()
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      {GROUPS.map(g => {
+        const on = filters[g.k] !== 'any'
+        return (
+          <label key={g.k} className="chip chip-select" data-on={on} style={{ position: 'relative', paddingRight: 28 }}>
+            <span aria-hidden>{on ? g.opts.find(o => o[0] === filters[g.k])?.[1] : g.k === 'date' ? 'Any time' : g.k === 'amount' ? 'Any amount' : 'Any status'}</span>
+            <select aria-label={g.l} value={filters[g.k]} onChange={e => setFilter(g.k, e.target.value as never)}>
+              {g.opts.map(([v, l]) => <option key={v} value={v}>{v === 'any' ? (g.k === 'date' ? 'Any time' : `Any ${g.l.toLowerCase()}`) : l}</option>)}
+            </select>
+            <span aria-hidden style={{ position: 'absolute', right: 11, top: '50%', transform: 'translateY(-50%)', fontSize: 10 }}>▾</span>
+          </label>
+        )
+      })}
+    </div>
+  )
+}

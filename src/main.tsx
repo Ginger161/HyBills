@@ -9,7 +9,7 @@ import { startSync } from './demo/store'
 initTheme()
 startSync()
 const dev = import.meta.env.DEV ? new URLSearchParams(location.search) : null
-initNav(dev?.get('start') ?? undefined, dev?.get('p') ?? undefined)
+initNav(dev?.get('start') ?? undefined, dev?.get('p') ?? undefined, dev?.get('section') ?? undefined)
 startHashSync()
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)

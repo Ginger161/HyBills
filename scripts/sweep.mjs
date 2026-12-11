@@ -4,15 +4,21 @@ import { readFileSync } from 'node:fs'
 const AXE = readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8')
 const axeHits = {}
 const OUT = '/tmp/claude-1000/-home-ginger/9f9cd358-7183-484f-bab8-66c4276e06ea/scratchpad/shots/sweep'
-const [w, h] = (process.argv[2] ?? '360x740').split('x').map(Number)
+const SIZES = (process.argv[2] ?? '360x740').split(',').map(z => z.split('x').map(Number))
+const [w, h] = SIZES[0]
+import { mkdirSync } from 'node:fs'
 const base = 'http://localhost:5179/HyBills/'
-const R = [['home'], ['activity'], ['notifications'], ['receipt', { txnId: 'x1' }], ['bill', { service: 'electricity' }], ['bill', { service: 'airtime' }], ['service', { key: 'data' }], ['service', { key: 'tv' }], ['service', { key: 'splits' }], ['assistant'], ['add-money'], ['withdraw'], ['pay'], ['travel'], ['flights'], ['trip', { txnId: 'x4' }], ['store'], ['product', { id: 'p5' }], ['cart'], ['orders'], ['me'], ['profile'], ['security'], ['notif-settings'], ['support'], ['legal'], ['v-overview'], ['v-orders'], ['v-products'], ['v-payouts']]
+const R = [['home'], ['activity'], ['transfer'], ['notifications'], ['receipt', { txnId: 'x1' }], ['bill', { service: 'electricity' }], ['bill', { service: 'airtime' }], ['service', { key: 'data' }], ['service', { key: 'tv' }], ['service', { key: 'splits' }], ['assistant'], ['add-money'], ['withdraw'], ['pay'], ['travel'], ['flights'], ['trip', { txnId: 'x4' }], ['store'], ['product', { id: 'p5' }], ['cart'], ['orders'], ['me'], ['profile'], ['security'], ['notif-settings'], ['support'], ['legal'], ['v-overview'], ['v-orders'], ['v-products'], ['v-payouts']]
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] })
 const page = await browser.newPage({ viewport: { width: w, height: h }, reducedMotion: 'reduce' })
 if (process.argv[4]) await page.addInitScript(t => localStorage.setItem('hb-theme', t), process.argv[4])
 const errors = []
 page.on('pageerror', e => errors.push(String(e)))
 page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
+for (const [w, h] of SIZES) {
+await page.setViewportSize({ width: w, height: h })
+const dir = SIZES.length > 1 ? `${OUT}/${w}x${h}` : OUT
+mkdirSync(dir, { recursive: true })
 for (const [name, p] of R) {
   const before = errors.length
   await page.goto(base + `?start=${name}` + (p ? `&p=${encodeURIComponent(JSON.stringify(p))}` : '')); await page.waitForTimeout(500)
@@ -23,9 +29,10 @@ for (const [name, p] of R) {
     for (const x of v) { axeHits[x.id] ??= { routes: [], eg: x.t }; axeHits[x.id].routes.push(name) }
   }
   const hs = await page.evaluate(() => document.scrollingElement.scrollWidth > innerWidth)
-  await page.screenshot({ path: `${OUT}/${name}${p ? '-' + Object.values(p)[0] : ''}.png` })
-  if (over.length || hs || errors.length > before) console.log(name, JSON.stringify(p ?? ''), hs ? 'PAGE-HSCROLL' : '', over.join(' | '), errors.slice(before).join(' ; '))
+  await page.screenshot({ path: `${dir}/${name}${p ? '-' + Object.values(p)[0] : ''}.png` })
+  if (over.length || hs || errors.length > before) console.log(w + 'x' + h, name, JSON.stringify(p ?? ''), hs ? 'PAGE-HSCROLL' : '', over.join(' | '), errors.slice(before).join(' ; '))
+}
 }
 console.log(JSON.stringify(axeHits, null, 1))
-console.log('swept', R.length, 'routes at', w + 'x' + h)
+console.log('swept', R.length, 'routes at', SIZES.map(z => z.join('x')).join(', '))
 await browser.close()

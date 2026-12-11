@@ -1,3 +1,4 @@
+import { usePane } from '../../shell/workspace/panes'
 import { useMemo, useState } from 'react'
 import { TabScreen } from '../common'
 import { Search, Cart } from '../../design/icons'
@@ -9,6 +10,7 @@ import { formatNaira } from '../../lib/money'
 const CATS = ['All', 'Electronics', 'Fashion', 'Home', 'Groceries']
 
 export function StoreTab() {
+  const pane = usePane()
   const nav = useNav()
   const products = useDemo(s => s.products)
   const cart = useDemo(s => s.cart.reduce((a, c) => a + c.qty, 0))
@@ -38,7 +40,7 @@ export function StoreTab() {
         </div>
       </>)}
       <div className="section-h"><h2>{q ? `Results for “${q}”` : cat === 'All' ? 'Popular this week' : cat}</h2></div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: pane.list ? 'repeat(auto-fill, minmax(168px, 1fr))' : '1fr 1fr', gap: pane.list ? 18 : 12 }}>
         {list.map(p => (
           <button key={p.id} onClick={() => nav.push({ name: 'product', params: { id: p.id } })} style={{ border: 0, background: 'transparent', padding: 0, textAlign: 'left', color: 'var(--ink)', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 8 }} className="quick">
             <ProductArt art={p.art} />

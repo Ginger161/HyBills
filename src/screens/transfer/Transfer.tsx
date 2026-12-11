@@ -21,6 +21,7 @@ import { matchRecipients } from './match'
 import { useTransferDraft, type TransferStep } from './draft'
 import type { Recipient, Txn } from '../../demo/types'
 import '../../ui/anim.css'
+import { usePane } from '../../shell/workspace/panes'
 
 const groupAcct = (d: string) => [d.slice(0, 3), d.slice(3, 6), d.slice(6, 10)].filter(Boolean).join(' ')
 
@@ -28,6 +29,8 @@ export function Transfer() {
   const nav = useNav()
   const { params } = useRoute<{ account?: string; bankCode?: string; amount?: string }>()
   const d = useTransferDraft()
+  const pane = usePane()
+  const inPane = pane.inPane && !pane.list
   const recipients = useDemo(s => s.recipients)
   const balance = useDemo(s => s.balance)
   const fee = useDemo(s => s.fees.transfer)
@@ -108,7 +111,7 @@ export function Transfer() {
     switch (d.step) {
       case 'account': return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          {!typed && recents.length > 0 && (
+          {!inPane && !typed && recents.length > 0 && (
             <div>
               <div className="label" style={{ marginBottom: 8 }}>Recent</div>
               <div style={{ display: 'flex', gap: 14, overflowX: 'auto', margin: '0 -20px', padding: '0 20px 4px' }}>
@@ -160,7 +163,7 @@ export function Transfer() {
             </div>
           )}
 
-          {!typed && saved.length > 0 && (
+          {!inPane && !typed && saved.length > 0 && (
             <div><div className="label" style={{ marginBottom: 4 }}>Saved</div>{saved.map(r => <PersonRow key={r.id} r={r} onClick={() => pick(r)} />)}</div>
           )}
         </div>
@@ -225,7 +228,7 @@ export function Transfer() {
 
   const title = { account: 'Transfer', amount: 'Amount', review: 'Review', dup: '', pin: '', result: 'Transfer' }[d.step]
   return (
-    <Screen title={title} onBack={back} close={d.step === 'result'} footer={footer}>
+    <Screen title={title} onBack={inPane && d.step === 'account' ? undefined : back} close={d.step === 'result'} footer={footer}>
       <div key={d.step} style={{ animation: 'stepIn .34s cubic-bezier(.2,.8,.2,1) both' }}>{body}</div>
       <AllBanks open={allBanks} onClose={() => setAllBanks(false)} onPick={code => { setAllBanks(false); choose(digits, code) }} />
     </Screen>

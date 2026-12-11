@@ -7,7 +7,7 @@ export function ListRow({ icon, title, sub, end, onClick, chevron, soon }: {
 }) {
   const Tag = onClick ? 'button' : 'div'
   return (
-    <Tag className="row" onClick={onClick}>
+    <Tag className="row" onClick={onClick} data-row={onClick ? '' : undefined}>
       {icon && <span className="row-icon">{icon}</span>}
       <span className="row-main"><span className="row-title">{title}</span>{sub && <span className="row-sub">{sub}</span>}</span>
       {soon && <span className="soon">Soon</span>}

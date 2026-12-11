@@ -11,6 +11,7 @@ interface NavState {
   mode: Mode; section: Section; stacks: Stacks
   push(route: Route, opts: { wide: boolean; from?: DOMRect }): void
   back(): void
+  select(route: Route): void
   replace(route: Route): void
   popTo(name: string): void
   go(section: Section, opts?: { reset?: boolean }): void
@@ -30,6 +31,13 @@ export const useNavModel = create<NavState>((set, get) => ({
     const target = ROUTE_SECTION[route.name]
     if (wide && target && target !== section && !target.startsWith('v-')) { set({ section: target, stacks: { ...stacks, [target]: [layer] } }); return }
     set({ stacks: { ...stacks, [section]: [...stacks[section], layer] } })
+  },
+  /** A pick from the list pane: it replaces what the detail pane shows (in the owning section, if the route has one). */
+  select(route) {
+    const { section, stacks } = get()
+    const target = ROUTE_SECTION[route.name]
+    const to = target && target !== section && !target.startsWith('v-') ? target : section
+    set({ section: to, stacks: { ...stacks, [to]: [{ key: keySeq++, route }] } })
   },
   back() {
     const { section, stacks } = get()
@@ -59,7 +67,7 @@ const SECTION_KEY = -1000
 export function phoneView(s: Pick<NavState, 'section' | 'stacks'>): { tab: string; layers: Layer[] } {
   const tab = phoneTabOf(s.section)
   const own = s.stacks[s.section]
-  if (isPhoneTab(s.section)) return { tab, layers: own }
+  if (isPhoneTab(s.section) || own[0]?.route.name === s.section) return { tab, layers: own }
   return { tab, layers: [{ key: SECTION_KEY - ALL_SECTIONS.indexOf(s.section), route: { name: s.section } }, ...own] }
 }
 

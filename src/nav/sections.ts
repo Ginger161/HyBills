@@ -19,6 +19,7 @@ export const ROUTE_SECTION: Partial<Record<string, Section>> = {
 
 const PHONE_TABS: Section[] = ['home', 'pay', 'travel', 'store', 'me']
 /** The phone tab that shows a section. Transfer and Activity live under Home on a phone. */
+export const SECTION_LABEL = Object.fromEntries([...CUSTOMER_SECTIONS, ...VENDOR_SECTIONS].map(s => [s.id, s.label])) as Record<Section, string>
 export const phoneTabOf = (s: Section): Tab | string => s.startsWith('v-') ? s.slice(2) : PHONE_TABS.includes(s) ? s as Tab : 'home'
 export const isPhoneTab = (s: Section) => s.startsWith('v-') || PHONE_TABS.includes(s)
-export const sectionOfTab = (tab: string, vendor: boolean): Section => (vendor ? 'v-' + tab : tab) as Section
+export const sectionOfTab = (tab: string, vendor: boolean): Section => (vendor && !tab.startsWith('v-') ? 'v-' + tab : tab) as Section

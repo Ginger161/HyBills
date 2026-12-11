@@ -3,10 +3,15 @@ import { CUSTOMER_TABS, VENDOR_TABS } from './routes'
 import { ALL_SECTIONS, type Section } from './sections'
 
 /** Start the model from the URL: a section link (#/activity/receipt?p=…) or the dev `?start=` route. */
-export function initNav(devStart?: string, devParams?: string) {
+export function initNav(devStart?: string, devParams?: string, devSection?: string) {
   const m = useNavModel.getState()
   const fromUrl = fromHash(location.hash)
   if (fromUrl) { m.restore(fromUrl); return }
+  if (devSection && (ALL_SECTIONS as string[]).includes(devSection)) {
+    m.restore({ section: devSection as Section })
+    if (devStart && devStart !== devSection) { let p; try { p = devParams ? JSON.parse(devParams) : undefined } catch { p = undefined } m.select({ name: devStart, params: p }) }
+    return
+  }
   if (!devStart) return
   const tab = [...CUSTOMER_TABS, ...VENDOR_TABS].find(t => t.route === devStart)
   if (tab || (ALL_SECTIONS as string[]).includes(devStart)) { m.restore({ section: devStart as Section }); return }

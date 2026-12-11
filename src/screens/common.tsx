@@ -1,16 +1,20 @@
 import type { ReactNode } from 'react'
 import { Back, Close } from '../design/icons'
 import { useNav } from '../nav/Navigator'
+import { usePane } from '../shell/workspace/panes'
 import '../ui/ui.css'
 import '../ui/anim.css'
 
 export function Header({ title, close, right, onBack }: { title?: ReactNode; close?: boolean; right?: ReactNode; onBack?: () => void }) {
   const nav = useNav()
+  const pane = usePane()
+  // In a workspace pane the first screen has nowhere to go back to: no button, unless the screen steps back itself.
+  const noBack = pane.inPane && pane.depth <= 1 && !onBack
   return (
     <div style={{ display: 'flex', alignItems: 'center', height: 44, gap: 8, flex: 'none' }}>
-      <button className="icon-btn bare" style={{ marginLeft: -10 }} aria-label={close ? 'Close' : 'Back'} onClick={onBack ?? nav.back}>
+      {noBack ? <span style={{ width: 34 }} /> : <button className="icon-btn bare" style={{ marginLeft: -10 }} aria-label={close ? 'Close' : 'Back'} onClick={onBack ?? nav.back}>
         {close ? <Close size={20} /> : <Back size={22} />}
-      </button>
+      </button>}
       <span style={{ flex: 1, textAlign: 'center', fontSize: 15, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{title}</span>
       <span style={{ minWidth: 34, display: 'flex', justifyContent: 'flex-end', marginRight: -6 }}>{right}</span>
     </div>

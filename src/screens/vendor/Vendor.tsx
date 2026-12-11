@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { TabScreen } from '../common'
+import { TabScreen, Screen, KV } from '../common'
 import { Button } from '../../ui/Button'
 import { ListRow } from '../../ui/ListRow'
 import { Odometer } from '../../ui/Odometer'
@@ -8,7 +8,7 @@ import { SalesChart } from './SalesChart'
 import { ProductArt } from '../store/ProductArt'
 import { StatusTrack } from '../store/Orders'
 import { useDemo } from '../../demo/store'
-import { useNav } from '../../nav/Navigator'
+import { useNav, useRoute } from '../../nav/Navigator'
 import { formatNaira } from '../../lib/money'
 import { when, dayMonth } from '../../lib/format'
 import type { Order } from '../../demo/types'
@@ -51,17 +51,19 @@ export function VendorOverview() {
 }
 
 function OrderLine({ o }: { o: Order }) {
+  const nav = useNav()
   const art = useDemo(s => s.products.find(p => p.id === o.productId)?.art ?? '')
   return (
-    <div style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--line)' }}>
+    <button data-row onClick={() => nav.push({ name: 'v-order', params: { id: o.id } })} style={{ width: '100%', display: 'flex', gap: 12, alignItems: 'center', padding: '10px 0', border: 0, borderBottom: '1px solid var(--line)', background: 'transparent', color: 'var(--ink)', textAlign: 'left', cursor: 'pointer' }}>
       <ProductArt art={art} size={44} radius={10} />
       <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}><span style={{ fontSize: 14, fontWeight: 500 }}>{o.title}{o.qty > 1 ? ` × ${o.qty}` : ''}</span><span className="muted" style={{ fontSize: 12 }}>{o.buyer} · {o.city} · {when(o.at)}</span></span>
       <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 2 }}><span style={{ fontSize: 14, fontWeight: 600 }}>{formatNaira(o.total, { kobo: false })}</span><span style={{ fontSize: 11, color: o.status === 'pending' ? 'var(--amber-ink)' : o.status === 'processing' ? 'var(--ink-2)' : 'var(--accent-ink)' }}>{o.status === 'pending' ? 'New' : o.status === 'processing' ? 'Packing' : 'Shipped'}</span></span>
-    </div>
+    </button>
   )
 }
 
 export function VendorOrders() {
+  const nav = useNav()
   const mine = useMine()
   const advance = useDemo(s => s.advanceOrder)
   const [f, setF] = useState<'open' | 'done'>('open')
@@ -76,7 +78,7 @@ export function VendorOrders() {
         {list.map(o => (
           <div key={o.id} className="card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
-              <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}><span style={{ fontSize: 15, fontWeight: 500 }}>{o.title}{o.qty > 1 ? ` × ${o.qty}` : ''}</span><span className="muted" style={{ fontSize: 12 }}>{o.id} · {o.buyer}, {o.city} · {formatNaira(o.total, { kobo: false })}</span></span>
+              <button data-row onClick={() => nav.push({ name: 'v-order', params: { id: o.id } })} style={{ display: 'flex', flexDirection: 'column', gap: 2, border: 0, background: 'transparent', padding: 0, color: 'var(--ink)', textAlign: 'left', cursor: 'pointer' }}><span style={{ fontSize: 15, fontWeight: 500 }}>{o.title}{o.qty > 1 ? ` × ${o.qty}` : ''}</span><span className="muted" style={{ fontSize: 12 }}>{o.id} · {o.buyer}, {o.city} · {formatNaira(o.total, { kobo: false })}</span></button>
               {o.status !== 'fulfilled' && <button className="btn btn-secondary" style={{ height: 36, fontSize: 13, padding: '0 12px', flex: 'none' }} onClick={() => { advance(o.id); navigator.vibrate?.(10) }}>{o.status === 'pending' ? 'Start packing' : 'Mark shipped'}</button>}
             </div>
             <StatusTrack status={o.status} />
@@ -110,7 +112,7 @@ export function VendorProducts() {
   )
 }
 
-export function VendorPayouts() {
+export function PayoutCard() {
   const v = useDemo(s => s.vendor)
   const fee = useDemo(s => s.fees.payoutFee)
   const withdraw = useDemo(s => s.withdrawPayout)
@@ -121,7 +123,7 @@ export function VendorPayouts() {
     try { await withdraw(); setState('sent'); navigator.vibrate?.(20) } catch { setState('idle') }
   }
   return (
-    <TabScreen title="Payouts" right={<SwitchBack />}>
+    <>
       <div className="card" style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 14 }}>
         <span className="muted" style={{ fontSize: 12 }}>Available to pay out</span>
         <span style={{ fontWeight: 600 }}><Odometer kobo={v.available} size={34} /></span>
@@ -136,9 +138,44 @@ export function VendorPayouts() {
         </div>
         <Button block disabled={v.available <= 0 || state === 'sending'} onClick={go}>{state === 'sending' ? 'Sending…' : v.available <= 0 ? 'Nothing to pay out yet' : `Pay out ${formatNaira(v.available, { kobo: false })}`}</Button>
       </div>
+    </>
+  )
+}
+
+function PayoutHistory() {
+  const v = useDemo(s => s.vendor)
+  return (
+    <>
       <div className="section-h"><h2>History</h2></div>
       {v.payouts.map(p => <ListRow key={p.id} icon={<Bank size={18} />} title={formatNaira(p.amount)} sub={`${dayMonth(p.at)} · ${p.id}`} end={<span className="mint" style={{ fontSize: 12 }}>Paid</span>} />)}
       <p className="faint" style={{ fontSize: 12, marginTop: 12 }}>Sales settle here once an order is marked shipped, less the store commission.</p>
-    </TabScreen>
+    </>
+  )
+}
+
+export function VendorPayouts() {
+  return <TabScreen title="Payouts" right={<SwitchBack />}><PayoutCard /><PayoutHistory /></TabScreen>
+}
+/** Workspace list pane: history only; the card sits in the detail pane. */
+export function VendorPayoutHistory() {
+  return <TabScreen title="Payouts" right={<SwitchBack />}><PayoutHistory /></TabScreen>
+}
+
+export function VendorOrder() {
+  const { params } = useRoute<{ id?: string }>()
+  const mine = useMine()
+  const advance = useDemo(s => s.advanceOrder)
+  const o = mine.find(x => x.id === params.id) ?? mine[0]
+  const art = useDemo(s => s.products.find(p => p.id === o?.productId)?.art ?? '')
+  if (!o) return <Screen title="Order"><p className="muted">No orders yet.</p></Screen>
+  return (
+    <Screen title={o.id} footer={o.status !== 'fulfilled' && <Button block onClick={() => { advance(o.id); navigator.vibrate?.(10) }}>{o.status === 'pending' ? 'Start packing' : 'Mark shipped'}</Button>}>
+      <div style={{ display: 'flex', gap: 16, alignItems: 'center', margin: '8px 0 20px' }}>
+        <ProductArt art={art} size={72} radius={16} />
+        <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}><span style={{ fontSize: 18, fontWeight: 600 }}>{o.title}{o.qty > 1 ? ` × ${o.qty}` : ''}</span><span className="muted" style={{ fontSize: 13 }}>{o.buyer} · {o.city} · {when(o.at)}</span></span>
+      </div>
+      <StatusTrack status={o.status} />
+      <div style={{ marginTop: 20 }}><KV k="Order total" v={formatNaira(o.total)} /><KV k="Buyer" v={o.buyer} /><KV k="Ship to" v={o.city} /></div>
+    </Screen>
   )
 }

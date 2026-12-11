@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Frame } from './shell/Frame'
 import { Gate } from './shell/Gate'
 import { Navigator } from './nav/Navigator'
+import { Workspace } from './shell/workspace/Workspace'
 import { ROUTES } from './nav/registry'
 import { LaunchCtx } from './shell/launch'
 import { Toaster } from './shell/Toaster'
@@ -19,7 +20,7 @@ export default function App() {
   return (
     <Frame tier={tier}>
       <LaunchCtx.Provider value={{ justLaunched }}>
-        {inApp && <Navigator routes={ROUTES} overlay={<Toaster />}/>}
+        {inApp && (tier === 'phone' ? <Navigator routes={ROUTES} overlay={<Toaster />} /> : <Workspace variant={tier} routes={ROUTES} overlay={<Toaster />} />)}
         {!inApp && <Gate onDone={() => { setJust(true); setInApp(true); setTimeout(() => setJust(false), 1500) }} />}
       </LaunchCtx.Provider>
     </Frame>

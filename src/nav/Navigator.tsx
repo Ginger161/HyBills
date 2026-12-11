@@ -88,7 +88,7 @@ export function Navigator({ routes, overlay }: { routes: RouteMap; overlay?: Rea
 
   const tab = useCallback((t: string) => {
     const list = (mode === 'vendor' ? VENDOR_TABS : CUSTOMER_TABS).map(x => x.id as string)
-    setTabDir(Math.sign(list.indexOf(t) - list.indexOf(activeTab)))
+    setTabDir(Math.sign(list.indexOf(t.replace(/^v-/, '')) - list.indexOf(activeTab)))
     setExiting([])
     useNavModel.getState().go(sectionOfTab(t, mode === 'vendor'), { reset: true })
   }, [mode, activeTab])
