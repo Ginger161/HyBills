@@ -17,6 +17,7 @@ interface NavState {
   go(section: Section, opts?: { reset?: boolean }): void
   setMode(m: Mode): void
   restore(h: { section: Section; top?: Route }): void
+  followUrl(h: { section: Section; top?: Route }): void
   reset(): void
 }
 
@@ -59,8 +60,23 @@ export const useNavModel = create<NavState>((set, get) => ({
     const mode: Mode = section.startsWith('v-') ? 'vendor' : 'customer'
     set({ mode, section, stacks: { ...get().stacks, [section]: top ? [{ key: keySeq++, route: top }] : [] } })
   },
+  /** Browser back/forward: show what the URL names, keeping the screens under it when they are already open. */
+  followUrl({ section, top }) {
+    const mode: Mode = section.startsWith('v-') ? 'vendor' : 'customer'
+    const st = get(); const cur = st.mode === mode ? st.stacks : emptyStacks()
+    const own = cur[section]
+    let next: Layer[] = []
+    if (top) {
+      const i = own.map(l => sameRoute(l.route, top)).lastIndexOf(true)
+      next = i >= 0 ? own.slice(0, i + 1) : [{ key: keySeq++, route: top }]
+    }
+    set({ mode, section, stacks: { ...cur, [section]: next } })
+  },
   reset() { set(initial()) },
 }))
+
+const norm = (p?: Record<string, unknown>) => JSON.stringify(p && Object.keys(p).length ? p : {})
+export const sameRoute = (a: Route, b: Route) => a.name === b.name && norm(a.params) === norm(b.params)
 
 const SECTION_KEY = -1000
 /** What the phone shows: the tab, and the layers above that tab's root. */

@@ -193,12 +193,37 @@ export function startSync(): () => void {
     try { incoming = migrate(JSON.parse(e.newValue)) } catch { return }
     const { inFlight, ...rest } = incoming; void inFlight
     const patch: Partial<DemoData> = { ...rest }
-    if (useDemo.getState().inFlight) for (const k of DATA_SKIP_WHEN_BUSY) delete patch[k]
+    if (useDemo.getState().inFlight) {
+      for (const k of DATA_SKIP_WHEN_BUSY) delete patch[k]
+      deferred = incoming // merged in when the payment finishes, so the other tab's action isn't lost
+    }
     applyingRemote = true
     try { useDemo.setState(patch) } finally { applyingRemote = false }
   }
+  // Remember the state just before a payment holds money: the other tab's changes are measured against it.
+  const unsub = useDemo.subscribe((st, prev) => {
+    if (st.inFlight && !prev.inFlight) { base = prev; deferred = null }
+    if (!st.inFlight && prev.inFlight && deferred && base) { const d = deferred; deferred = null; useDemo.setState(mergeDeferred(st, base, d)) }
+  })
   window.addEventListener('storage', on)
-  return () => window.removeEventListener('storage', on)
+  return () => { window.removeEventListener('storage', on); unsub() }
+}
+
+let deferred: DemoData | null = null
+let base: DemoData | null = null
+/** Another tab changed data while this tab was paying. Apply what it did, on top of the payment:
+ * its balance change, its new transactions and notifications. A reset there (our history gone) wins outright. */
+export function mergeDeferred(local: DemoData, before: DemoData, remote: DemoData): Partial<DemoData> {
+  const remoteIds = new Set(remote.txns.map(t => t.id))
+  if (before.txns.length && !remoteIds.has(before.txns[0].id)) { const { inFlight, ...r } = remote; void inFlight; return r }
+  const localIds = new Set(local.txns.map(t => t.id))
+  const added = remote.txns.filter(t => !localIds.has(t.id))
+  const notifIds = new Set(local.notifs.map(n => n.id))
+  return {
+    balance: Math.max(0, local.balance + (remote.balance - before.balance)),
+    txns: [...added, ...local.txns].sort((a, b) => b.at - a.at),
+    notifs: [...remote.notifs.filter(n => !notifIds.has(n.id)), ...local.notifs],
+  }
 }
 
 useDemo.subscribe(s => {

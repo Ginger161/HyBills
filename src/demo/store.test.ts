@@ -156,6 +156,24 @@ describe('v2: transfers, migration, sync', () => {
     expect(isDuplicate([t as never], '0000000018', 500_000, 1_121_000)).toBeUndefined()
     expect(isDuplicate([t as never], '0000000018', 400_000, 1_060_000)).toBeUndefined()
   })
+  it('an ops action made during a payment lands once the payment finishes, in both tabs', async () => {
+    const { startSync } = await import('./store')
+    const stop = startSync()
+    const start = s().balance
+    const p = s().pay(elec(100_000))
+    const opsView = JSON.parse(localStorage.getItem(STORAGE_KEY)!)
+    // what the ops tab saved after "Send Tolu a ₦20,000 transfer": its own copy, before the app's payment completes
+    const gift = { id: 't-gift', kind: 'transfer', title: 'From Ada Okafor', meta: 'GTBank', amount: 2_000_000, fee: 0, status: 'success', at: Date.now(), ref: 'HB-GIFT', icon: 'person', detail: {} }
+    const fromOps = { ...opsView, balance: start + 2_000_000, txns: [gift, ...opsView.txns], inFlight: null }
+    window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEY, newValue: JSON.stringify(fromOps) }))
+    await settle(p)
+    const paid = s().txns.find(t => t.kind === 'bill')!
+    expect(s().txns.some(t => t.id === 't-gift')).toBe(true)
+    expect(s().balance).toBe(start - 100_000 - paid.fee + 2_000_000)
+    // and the merged state is what gets saved, so the ops tab keeps its transfer too
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).txns.some((t: { id: string }) => t.id === 't-gift')).toBe(true)
+    stop()
+  })
   it('sync from another tab applies settings but not balance while a payment is in flight', async () => {
     const { startSync } = await import('./store')
     const stop = startSync()

@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { CUSTOMER_TABS, VENDOR_TABS, type Mode, type Route, type RouteMap } from './routes'
 import { useNavModel, phoneView, type Layer } from './model'
 import { sectionOfTab } from './sections'
+import { setBackAnimator } from './url'
 import { TabBar } from './TabBar'
 import { prefersReducedMotion } from '../motion/reduced'
 import './nav.css'
@@ -78,9 +79,8 @@ export function Navigator({ routes, overlay }: { routes: RouteMap; overlay?: Rea
 
   const backRef = useRef(back); backRef.current = back
   useEffect(() => {
-    const onPop = () => { if (location.hash !== '#/owner') backRef.current() }
-    window.addEventListener('popstate', onPop)
-    return () => window.removeEventListener('popstate', onPop)
+    setBackAnimator(() => backRef.current())
+    return () => setBackAnimator(null)
   }, [])
 
   const replace = useCallback((route: Route) => useNavModel.getState().replace(route), [])
@@ -129,10 +129,10 @@ export function Navigator({ routes, overlay }: { routes: RouteMap; overlay?: Rea
           <div className="layer" ref={rootEl} key={mode + ':' + activeTab}>
             <RouteCtx.Provider value={rootRoute}>{Root ? <Root /> : null}</RouteCtx.Provider>
           </div>
-          {stack.map(l => {
+          {stack.map((l, i) => {
             const C = routes[l.route.name]
             return (
-              <div key={l.key} className="layer" style={{ zIndex: 10 + l.key }} aria-hidden={l.exiting || undefined}
+              <div key={l.key} className="layer" style={{ zIndex: 10 + i }} aria-hidden={l.exiting || undefined}
                 ref={el => { if (el) layerEls.current.set(l.key, el); else layerEls.current.delete(l.key) }}>
                 <RouteCtx.Provider value={l.route}>{C ? <C /> : <Missing name={l.route.name} />}</RouteCtx.Provider>
               </div>

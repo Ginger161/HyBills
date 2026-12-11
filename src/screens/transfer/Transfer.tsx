@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Screen, KV } from '../common'
 import { Keypad } from '../../ui/Keypad'
 import { SlideToPay } from '../../ui/SlideToPay'
@@ -13,15 +13,19 @@ import { ReceiptView, type ReceiptPhase } from '../ReceiptView'
 import { BalanceRoll } from '../pay/BillFlow'
 import { receiptRoll, failedCopy } from '../pay/receipt'
 import { useDemo, isDuplicate } from '../../demo/store'
-import { useNav, useRoute } from '../../nav/Navigator'
+import { useNav, useRoute, RouteCtx } from '../../nav/Navigator'
 import { BANKS, bankByCode, digitsOnly, lookupName, rankBanks } from '../../lib/banks'
 import { formatNaira } from '../../lib/money'
 import { when } from '../../lib/format'
 import { matchRecipients } from './match'
+import { transferStatusText } from './status'
 import { useTransferDraft, type TransferStep } from './draft'
 import type { Recipient, Txn } from '../../demo/types'
 import '../../ui/anim.css'
 import { usePane } from '../../shell/workspace/panes'
+
+/** Route objects whose params have already filled the draft. The navigation model keeps the same object across remounts. */
+const seeded = new WeakSet<object>()
 
 const groupAcct = (d: string) => [d.slice(0, 3), d.slice(3, 6), d.slice(6, 10)].filter(Boolean).join(' ')
 
@@ -45,14 +49,18 @@ export function Transfer() {
   const lookupSeq = useRef(0)
 
   // "Send again" and recipient taps arrive with params: start from them.
+  const routeObj = useContext(RouteCtx)
   useEffect(() => {
     if (!params.account || !params.bankCode) return
+    // Fill the person in once per opened screen. A remount (resize across a layout, rotate, unfold) keeps what was typed.
+    if (seeded.has(routeObj)) return
+    seeded.add(routeObj)
     const r = recipients.find(x => x.account === params.account && x.bankCode === params.bankCode)
     d.clear()
     d.set({ query: params.account, account: params.account, bankCode: params.bankCode, name: r?.name.toUpperCase() ?? '', amount: params.amount ?? '', step: r ? 'amount' : 'account' })
     if (!r) choose(params.account, params.bankCode)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params.account, params.bankCode, params.amount])
+  }, [routeObj, params.account, params.bankCode, params.amount])
 
   const typed = d.query
   const digits = digitsOnly(typed)
@@ -203,7 +211,7 @@ export function Transfer() {
       case 'pin': return <div style={{ display: 'flex', flexDirection: 'column', minHeight: 520, paddingTop: 24 }}><PinPad title="Confirm with your PIN" sub={`${formatNaira(total)} to ${recipientName}`} check={p => p !== '0000'} onComplete={submit} /></div>
       case 'result': return (
         <ReceiptView txn={phase === 'waiting' ? undefined : txn} phase={phase} title={recipientName} amount={-kobo} sub={`${bank?.short} · ${groupAcct(d.account)}`}
-          statusText={phase === 'waiting' ? 'Sending to ' + bank?.short : phase === 'failed' ? 'Transfer didn’t go through' : phase === 'refunded' ? formatNaira(total) + ' refunded' : 'Sent'}
+          statusText={transferStatusText(phase, txn?.status, bank?.short ?? 'the bank', total)}
           after={phase === 'failed' ? <p className="rise-sm muted" style={{ textAlign: 'center', fontSize: 14, lineHeight: 1.5, margin: '16px 8px 0' }}>{failedCopy(bank?.short ?? 'The bank', total)}</p> : (phase === 'done' || phase === 'refunded') && (
             <div className="rise" style={{ marginTop: 14, display: 'flex', alignItems: 'center', gap: 8, padding: '6px 12px', borderRadius: 12, background: 'var(--raised)', animationDelay: '250ms' }}>
               <span className="muted" style={{ fontSize: 13 }}>{phase === 'refunded' ? 'Back in your wallet' : 'Wallet balance'}</span>

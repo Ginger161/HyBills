@@ -15,13 +15,21 @@ function Probe() {
     </div>
   )
 }
-const routes: RouteMap = { home: Probe, pay: Probe, travel: Probe, store: Probe, me: Probe, detail: Probe, 'v-overview': Probe, 'v-orders': Probe, 'v-products': Probe, 'v-payouts': Probe }
+const routes: RouteMap = { activity: () => <span>activity-screen</span>, home: Probe, pay: Probe, travel: Probe, store: Probe, me: Probe, detail: Probe, 'v-overview': Probe, 'v-orders': Probe, 'v-products': Probe, 'v-payouts': Probe }
 
 const top = () => screen.getAllByTestId('cur').at(-1)!.textContent
 
 beforeEach(() => useNavModel.getState().reset())
 
 describe('Navigator', () => {
+  it('a section without its own tab (Activity) shows above Home on a phone', () => {
+    act(() => useNavModel.getState().go('activity'))
+    const { container } = render(<Navigator routes={routes} />)
+    const layers = [...container.querySelectorAll<HTMLElement>('.layer')]
+    const z = (el: HTMLElement) => Number(el.style.zIndex || 0)
+    const top = layers.reduce((a, b) => (z(b) >= z(a) ? b : a))
+    expect(top.textContent).toContain('activity-screen')
+  })
   it('a flow survives swapping the phone shell for another one', () => {
     const { unmount } = render(<Navigator routes={routes} />)
     act(() => screen.getAllByText('push').at(-1)!.click())
