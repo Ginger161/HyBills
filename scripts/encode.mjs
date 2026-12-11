@@ -9,7 +9,8 @@ const frames = JSON.parse(readFileSync(`${DIR}/frames.json`, 'utf8'))
 const t0 = frames[0].t
 const list = frames.map(f => ({ f: f.f, ms: Math.round((f.t - t0) * 1000) }))
 
-const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required'] })
+// Headless Chrome caps redraws near 28/s; vsync off and no frame-rate limit let the replay draw every captured frame.
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=gl', '--disable-gpu-vsync', '--disable-frame-rate-limit'] })
 const page = await b.newPage({ viewport: { width: 800, height: 600 } })
 await page.route('http://frames.local/**', r => {
   const name = new URL(r.request().url()).pathname.slice(1)
@@ -34,19 +35,29 @@ const result = await page.evaluate(async list => {
     let s = ''; const u = new Uint8Array(ab); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000))
     return window.chunk(btoa(s))
   })) }
-  // Load ahead of the playhead so every frame is decoded before its moment.
+  // Decode ahead of the playhead, then draw on each screen refresh whichever frame is due: no timer drift.
+  const AHEAD = 90
   const cache = new Map(); let next = 1
-  const fill = () => { while (next < list.length && next - [...cache.keys()].reduce((a, k) => Math.min(a, k), next) < 40) { const i = next++; cache.set(i, load(list[i].f)) } }
-  fill()
+  const fill = lo => { while (next < list.length && next < lo + AHEAD) { const i = next; cache.set(i, load(list[i].f).then(im => im.decode().then(() => im))); next++ } }
+  fill(1)
   await Promise.all([...cache.values()])
   rec.start(1000)
-  const start = performance.now(); let late = 0
-  for (let i = 1; i < list.length; i++) {
-    const img = await cache.get(i); cache.delete(i); fill()
-    const due = start + list[i].ms - performance.now()
-    if (due > 0) await new Promise(r => setTimeout(r, due)); else late = Math.max(late, -due)
-    g.drawImage(img, 0, 0)
-  }
+  const start = performance.now(); let shown = 0, late = 0
+  await new Promise(done => {
+    const tick = async () => {
+      const now = performance.now() - start
+      let i = shown
+      while (i + 1 < list.length && list[i + 1].ms <= now) i++
+      if (i > shown) {
+        const img = await cache.get(i)
+        if (img) { g.drawImage(img, 0, 0); late = Math.max(late, now - list[i].ms) }
+        for (let k = shown + 1; k <= i; k++) cache.delete(k)
+        shown = i; fill(i + 1)
+      }
+      if (shown >= list.length - 1) done(); else requestAnimationFrame(tick)
+    }
+    requestAnimationFrame(tick)
+  })
   await new Promise(r => setTimeout(r, 1500))           // hold the last frame
   await new Promise(r => { rec.onstop = r; rec.stop() })
   await Promise.all(pending)
