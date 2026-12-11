@@ -1,6 +1,7 @@
 import { act, render, screen } from '@testing-library/react'
 import { Navigator, useNav } from './Navigator'
 import type { RouteMap } from './routes'
+import { useNavModel } from './model'
 
 function Probe() {
   const nav = useNav()
@@ -18,7 +19,17 @@ const routes: RouteMap = { home: Probe, pay: Probe, travel: Probe, store: Probe,
 
 const top = () => screen.getAllByTestId('cur').at(-1)!.textContent
 
+beforeEach(() => useNavModel.getState().reset())
+
 describe('Navigator', () => {
+  it('a flow survives swapping the phone shell for another one', () => {
+    const { unmount } = render(<Navigator routes={routes} />)
+    act(() => screen.getAllByText('push').at(-1)!.click())
+    unmount()
+    function Stub() { const s = useNavModel(); return <span data-testid="stub">{s.stacks[s.section][0]?.route.name}</span> }
+    render(<Stub />)
+    expect(screen.getByTestId('stub').textContent).toBe('detail')
+  })
   it('push then back returns to the screen you came from', async () => {
     render(<Navigator routes={routes} />)
     expect(top()).toBe('home')

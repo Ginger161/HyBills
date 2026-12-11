@@ -21,7 +21,7 @@ export function ReceiptView({ txn, phase, title, amount, sub, statusText, after 
     : phase === 'refunded' ? 'Refunded to your wallet'
     : txn?.status === 'pending' ? 'Pending with ' + title
     : txn?.status === 'failed' ? 'Failed · refunded'
-    : txn && txn.amount > 0 ? 'Money received' : 'Payment complete')
+    : txn && txn.amount > 0 ? 'Money received' : txn?.kind === 'transfer' ? 'Sent' : 'Payment complete')
   const statusColor = phase === 'failed' || txn?.status === 'pending' || (phase === 'static' && txn?.status === 'failed') ? 'var(--amber-ink)' : phase === 'waiting' ? 'var(--ink-2)' : 'var(--accent-ink)'
   const split = splitNaira(Math.abs(amount))
   const failed = phase === 'failed' || phase === 'refunded' || txn?.status === 'failed'
