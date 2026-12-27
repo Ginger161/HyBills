@@ -1,0 +1,198 @@
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes riseSm {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes fill {
+  0% {
+    transform: scale(0);
+  }
+  65% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translateX(-10px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+@keyframes okHop {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+@keyframes wash {
+  from {
+    background-color: rgba(138, 226, 185, 0.14);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+@keyframes drop {
+  0% {
+    transform: translateY(-120%);
+  }
+  70% {
+    transform: translateY(6px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.rise {
+  animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.rise-sm {
+  animation: riseSm 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.shake {
+  animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+.sweep {
+  animation: sweep 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.skel {
+  background: linear-gradient(90deg, #13251c 0%, #1a3127 50%, #13251c 100%);
+  background-size: 200% 100%;
+  border-radius: 6px;
+  animation: shimmer 1.8s linear infinite;
+}
+.wash {
+  animation: wash 1.6s ease-out both;
+}
+.fade-in {
+  animation: fadeIn 0.35s ease-out both;
+}
+.pin-key {
+  transition:
+    background-color 0.12s,
+    transform 0.12s var(--ease);
+}
+.pin-key:active {
+  background: var(--raised) !important;
+  transform: scale(0.94);
+}
+@keyframes stepIn {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes stepBack {
+  from {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes waveSweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+.wave-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(47, 117, 96, 0) 20%,
+    rgba(78, 158, 130, 0.35) 50%,
+    rgba(138, 226, 185, 0.18) 62%,
+    transparent 80%
+  );
+  animation: waveSweep 1.1s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes pulseRing {
+  from {
+    r: 5;
+    opacity: 0.9;
+  }
+  to {
+    r: 22;
+    opacity: 0;
+  }
+}
+.pulse-ring {
+  animation: pulseRing 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}

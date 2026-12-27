@@ -1,0 +1,96 @@
+:root,
+:root[data-theme='dark'] {
+  --bg: #06100c;
+  --raised: #0c1913;
+  --raised-2: #13251c;
+  --line: #1b2e24;
+  --line-strong: #2b4a3b;
+  --ink: #e9f1ed;
+  --ink-2: #94a79d;
+  --ink-3: #7a8e83;
+  --mint: #8ae2b9;
+  --amber: #e6b260;
+  --on-mint: #06100c;
+  --accent-ink: #8ae2b9;
+  --amber-ink: #e6b260;
+  --deco: #8ae2b9;
+  --key-idle: #3e5248;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --art-bg: #0f2019;
+  --art-shadow: #0a1712;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: #f3f6f4;
+  --raised: #ffffff;
+  --raised-2: #e9f0ec;
+  --line: #dce5df;
+  --line-strong: #bfd0c6;
+  --ink: #0b1a13;
+  --ink-2: #4a5e53;
+  --ink-3: #5f7368;
+  --mint: #8ae2b9;
+  --amber: #e6b260;
+  --on-mint: #06100c;
+  --accent-ink: #17714f;
+  --amber-ink: #8a5a06;
+  --deco: #17714f;
+  --key-idle: #a9b8b0;
+  --shadow: rgba(11, 26, 19, 0.12);
+  --art-bg: #dce8e1;
+  --art-shadow: #c5d6cc;
+  color-scheme: light;
+}
+:root {
+  --font: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-morph: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-over: cubic-bezier(0.3, 1.55, 0.5, 1);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+.mono,
+.money {
+  font-variant-numeric: tabular-nums;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+input,
+textarea,
+select {
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
